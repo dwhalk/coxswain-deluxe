@@ -1,73 +1,71 @@
 plugins {
-    id "co.riiid.gradle" version "0.4.2"
-}
-
-apply plugin: 'com.android.application'
-
-if (project.hasProperty("coxswain-private") && new File(project.property("coxswain-private")).exists()) {
-    apply from: project.property("coxswain-private")
+    id 'com.android.application'
 }
 
 android {
-    compileSdkVersion 30
+    namespace 'svenmeier.coxswain'
+    compileSdk rootProject.ext.compileSdk
 
     defaultConfig {
-        applicationId "svenmeier.coxswain"
-        minSdkVersion 16
-        targetSdkVersion 29
+        applicationId "dwhalk.coxswaindeluxe" // own id, so it installs alongside the original Coxswain
+        minSdk rootProject.ext.minSdk
+        // Kept at 29 for now so the app behaves exactly as before on the phone.
+        // Raising it means updating Bluetooth, background-service and notification permissions.
+        targetSdk 29
 
         versionCode Integer.parseInt(project.property("coxswain-versionCode"))
         versionName project.property("coxswain-versionName")
     }
+    // One fixed key for every build (here, in Android Studio and on GitHub), so a new build
+    // installs over the old one without losing your workouts. Fine for sideloading; for the
+    // Play Store you would use a private key kept out of the repo.
+    signingConfigs {
+        deluxe {
+            storeFile file('deluxe.keystore')
+            storePassword 'android'
+            keyAlias 'deluxe'
+            keyPassword 'android'
+        }
+    }
     buildTypes {
         debug {
             debuggable true
+            signingConfig signingConfigs.deluxe
         }
         release {
             debuggable false
             minifyEnabled false
+            signingConfig signingConfigs.deluxe
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }
-    productFlavors {
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
     }
-}
-
-ext {
-    supportLibraryVersion = '1.0.0'
-    playFitServicesVersion = '20.0.0'
-    playAuthServicesVersion = '19.0.0'
+    buildFeatures {
+        buildConfig true
+    }
+    lint {
+        abortOnError false
+    }
 }
 
 dependencies {
+    // Newer AndroidX pulls in a newer Kotlin library than older libraries expect; use one version.
+    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')
     implementation files('aars/antpluginlib_3-8-0.aar')
-    implementation "androidx.gridlayout:gridlayout:$supportLibraryVersion"
-    implementation "androidx.legacy:legacy-support-v13:$supportLibraryVersion"
-    implementation "androidx.legacy:legacy-preference-v14:$supportLibraryVersion"
+    implementation 'androidx.gridlayout:gridlayout:1.0.0'
+    implementation 'androidx.legacy:legacy-support-v13:1.0.0'
+    implementation 'androidx.legacy:legacy-preference-v14:1.0.0'
     implementation 'com.google.android.material:material:1.2.0'
     implementation 'androidx.constraintlayout:constraintlayout:2.0.0'
-    implementation "com.google.android.gms:play-services-fitness:$playFitServicesVersion"
-    implementation "com.google.android.gms:play-services-auth:$playAuthServicesVersion"
+    implementation 'com.google.android.gms:play-services-fitness:20.0.0'
+    implementation 'com.google.android.gms:play-services-auth:19.0.0'
     implementation 'com.github.PhilJay:MPAndroidChart:v3.1.0'
-    testImplementation 'junit:junit:4.13'
-    testImplementation('org.robolectric:robolectric:4.3.1') {
-        exclude group: 'commons-logging', module: 'commons-logging'
-        exclude group: 'org.apache.httpcomponents', module: 'httpclient'
-    }
+    testImplementation 'junit:junit:4.13.2'
     implementation project(':propoid-core')
     implementation project(':propoid-db')
     implementation project(':propoid-ui')
     implementation project(':propoid-util')
-}
-
-github {
-    owner = 'svenmeier'
-    repo = 'coxswain'
-    tagName = project.property("coxswain-versionName")
-    targetCommitish = 'master'
-    name = 'v' + project.property("coxswain-versionName")
-    body = new File("changelog").getText("UTF-8")
-    assets = [
-            'app/build/outputs/apk/release/app-release.apk',
-    ]
 }

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">Coxswain</string>
+    <string name="app_name" translatable="false">Coxswain Deluxe</string>
 
     <string name="action_mock">Mock</string>
     <string name="action_help">Help</string>
