@@ -177,7 +177,7 @@ public class MainActivity extends AbstractActivity {
         transaction.commitNowAllowingStateLoss();
 
         // home and profile have their own header
-        boolean toolbar = (id == R.id.nav_history || id == R.id.nav_stats);
+        boolean toolbar = (id == R.id.nav_history);
         appBar.setVisibility(toolbar ? View.VISIBLE : View.GONE);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setTitle(id == R.id.nav_history ? R.string.nav_history : R.string.nav_stats);

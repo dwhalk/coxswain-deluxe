@@ -568,4 +568,26 @@
     <string name="history_delete_hint">Removes it with all details</string>
     <string name="diagnostics_share">Share diagnostic log</string>
     <string name="diagnostics_share_hint">What the app did, to troubleshoot problems</string>
+    <string name="stats_last_days">Last %d days</string>
+    <string name="stats_last_weeks">Last %d weeks</string>
+    <string name="stats_last_months">Last %d months</string>
+    <string name="stats_today">Today</string>
+    <string name="stats_this_week">This week</string>
+    <string name="stats_this_month">This month</string>
+    <string name="stats_vs_yesterday">vs yesterday</string>
+    <string name="stats_vs_last_week">vs last week</string>
+    <string name="stats_vs_last_month">vs last month</string>
+    <string name="stats_by_day">By day</string>
+    <string name="stats_by_week">By week</string>
+    <string name="stats_by_month">By month</string>
+    <string name="stats_so_far">so far</string>
+    <string name="stats_percent">%1$s%% %2$s</string>
+    <string name="stats_minutes">%1$s min %2$s</string>
+    <string name="stats_count">%1$s %2$s</string>
+    <string name="stats_same">same %s</string>
+    <string name="stats_time">Time</string>
+    <string name="stats_workouts">Workouts</string>
+    <string name="stats_split">Avg split</string>
+    <string name="stats_show_older">Show older</string>
+    <string name="stats_filtered">Only %s, the selected program</string>
 </resources>

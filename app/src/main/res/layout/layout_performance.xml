@@ -1,13 +1,124 @@
-<androidx.recyclerview.widget.RecyclerView
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    tools:context=".MainActivity"
-    android:id="@+id/charts"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?attr/cx_bg"
-    android:paddingTop="6dp"
-    android:paddingBottom="12dp"
-    android:clipToPadding="false"
->
-</androidx.recyclerview.widget.RecyclerView>
+    >
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="16dp"
+        >
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            >
+            <TextView
+                style="@style/Cx.Headline"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/nav_stats"
+                />
+            <LinearLayout
+                android:id="@+id/stats_periods"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_pill"
+                android:backgroundTint="?attr/cx_card"
+                android:orientation="horizontal"
+                android:padding="3dp"
+                >
+                <TextView android:id="@+id/stats_day" style="@style/Cx.Segment" android:text="@string/action_day" />
+                <TextView android:id="@+id/stats_week" style="@style/Cx.Segment" android:text="@string/action_week" />
+                <TextView android:id="@+id/stats_month" style="@style/Cx.Segment" android:text="@string/action_month" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/stats_filter"
+            style="@style/Cx.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:visibility="gone"
+            />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="14dp"
+            >
+            <TextView
+                android:id="@+id/stats_headline"
+                style="@style/Cx.Overline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                />
+            <TextView
+                android:id="@+id/stats_total"
+                style="@style/Cx.Number"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="32sp"
+                />
+            <TextView
+                style="@style/Cx.Small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/history_distance"
+                />
+            <LinearLayout
+                android:id="@+id/stats_bars"
+                android:layout_width="match_parent"
+                android:layout_height="136dp"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal"
+                />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/stats_kpis"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="vertical"
+            />
+
+        <TextView
+            android:id="@+id/stats_table_title"
+            style="@style/Cx.Section"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            />
+        <LinearLayout
+            android:id="@+id/stats_table"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_card"
+            android:divider="@drawable/divider"
+            android:orientation="vertical"
+            android:showDividers="middle"
+            />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/stats_older"
+            style="@style/Cx.Button.Soft"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="10dp"
+            android:text="@string/stats_show_older"
+            />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

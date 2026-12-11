@@ -473,4 +473,26 @@
     <string name="history_delete_hint">Entfernt es mit allen Details</string>
     <string name="diagnostics_share">Diagnoseprotokoll teilen</string>
     <string name="diagnostics_share_hint">Was die App getan hat, zur Fehlersuche</string>
+    <string name="stats_last_days">Letzte %d Tage</string>
+    <string name="stats_last_weeks">Letzte %d Wochen</string>
+    <string name="stats_last_months">Letzte %d Monate</string>
+    <string name="stats_today">Heute</string>
+    <string name="stats_this_week">Diese Woche</string>
+    <string name="stats_this_month">Dieser Monat</string>
+    <string name="stats_vs_yesterday">ggü. gestern</string>
+    <string name="stats_vs_last_week">ggü. letzter Woche</string>
+    <string name="stats_vs_last_month">ggü. letztem Monat</string>
+    <string name="stats_by_day">Nach Tag</string>
+    <string name="stats_by_week">Nach Woche</string>
+    <string name="stats_by_month">Nach Monat</string>
+    <string name="stats_so_far">bisher</string>
+    <string name="stats_percent">%1$s %% %2$s</string>
+    <string name="stats_minutes">%1$s min %2$s</string>
+    <string name="stats_count">%1$s %2$s</string>
+    <string name="stats_same">gleich %s</string>
+    <string name="stats_time">Zeit</string>
+    <string name="stats_workouts">Trainings</string>
+    <string name="stats_split">Ø Split</string>
+    <string name="stats_show_older">Ältere anzeigen</string>
+    <string name="stats_filtered">Nur %s, das gewählte Programm</string>
 </resources>

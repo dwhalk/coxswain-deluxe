@@ -473,4 +473,26 @@
     <string name="history_delete_hint">Le supprime avec tous les détails</string>
     <string name="diagnostics_share">Partager le journal de diagnostic</string>
     <string name="diagnostics_share_hint">Ce que l\'application a fait, pour le dépannage</string>
+    <string name="stats_last_days">%d derniers jours</string>
+    <string name="stats_last_weeks">%d dernières semaines</string>
+    <string name="stats_last_months">%d derniers mois</string>
+    <string name="stats_today">Aujourd\'hui</string>
+    <string name="stats_this_week">Cette semaine</string>
+    <string name="stats_this_month">Ce mois-ci</string>
+    <string name="stats_vs_yesterday">vs hier</string>
+    <string name="stats_vs_last_week">vs semaine dernière</string>
+    <string name="stats_vs_last_month">vs mois dernier</string>
+    <string name="stats_by_day">Par jour</string>
+    <string name="stats_by_week">Par semaine</string>
+    <string name="stats_by_month">Par mois</string>
+    <string name="stats_so_far">jusqu\'ici</string>
+    <string name="stats_percent">%1$s %% %2$s</string>
+    <string name="stats_minutes">%1$s min %2$s</string>
+    <string name="stats_count">%1$s %2$s</string>
+    <string name="stats_same">identique %s</string>
+    <string name="stats_time">Temps</string>
+    <string name="stats_workouts">Entraînements</string>
+    <string name="stats_split">Split moyen</string>
+    <string name="stats_show_older">Afficher plus ancien</string>
+    <string name="stats_filtered">Seulement %s, le programme sélectionné</string>
 </resources>
