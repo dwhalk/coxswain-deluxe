@@ -41,6 +41,7 @@
         <item name="cx_race">@color/light_race</item>
         <item name="cx_race_soft">@color/light_race_soft</item>
         <item name="cx_you_soft">@color/light_you_soft</item>
+        <item name="cx_dim">#B3F2F3F5</item>
         <item name="cx_appbar_theme">@style/ThemeOverlay.MaterialComponents.Light</item>
 
         <item name="bottomSheetDialogTheme">@style/SheetDialog.Light</item>
@@ -86,6 +87,7 @@
         <item name="cx_race">@color/dark_race</item>
         <item name="cx_race_soft">@color/dark_race_soft</item>
         <item name="cx_you_soft">@color/dark_you_soft</item>
+        <item name="cx_dim">#B30B0E13</item>
         <item name="cx_appbar_theme">@style/ThemeOverlay.MaterialComponents.Dark</item>
 
         <item name="bottomSheetDialogTheme">@style/SheetDialog.Dark</item>

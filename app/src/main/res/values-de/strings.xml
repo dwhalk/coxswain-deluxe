@@ -443,4 +443,20 @@
     <string name="bests_reset_done">Bestleistungen zurückgesetzt</string>
     <string name="preference_countdown_sound_title">Countdown-Ton</string>
     <string name="preference_countdown_sound_summary">Ton des 5-Sekunden-Countdowns: %s</string>
+    <string name="workout_close">Zurück</string>
+    <string name="workout_pip">Bild-im-Bild</string>
+    <string name="workout_stop">Training beenden</string>
+    <string name="workout_stop_title">Training beenden?</string>
+    <string name="workout_stop_message">Das bisher Geruderte bleibt im Verlauf.</string>
+    <string name="workout_keep_rowing">Weiterrudern</string>
+    <string name="workout_finished">Fertig</string>
+    <string name="workout_segment_of">Abschnitt %1$d von %2$d</string>
+    <string name="workout_limit_ok">Halte %s</string>
+    <string name="workout_limit_low">Zu niedrig: halte %s</string>
+    <string name="workout_race_title">Rennen gegen Bestleistung</string>
+    <string name="workout_race_you">Du</string>
+    <string name="workout_race_best">Best</string>
+    <string name="workout_race_ahead">+%s m vorn</string>
+    <string name="workout_race_behind">−%s m hinten</string>
+    <string name="workout_race_level">Gleichauf</string>
 </resources>

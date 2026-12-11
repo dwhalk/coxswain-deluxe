@@ -538,4 +538,20 @@
     <string name="bests_reset_done">Bests reset, counting from now</string>
     <string name="preference_countdown_sound_title">Countdown sound</string>
     <string name="preference_countdown_sound_summary">Sound of the 5 second countdown: %s</string>
+    <string name="workout_close">Back</string>
+    <string name="workout_pip">Picture-in-picture</string>
+    <string name="workout_stop">End workout</string>
+    <string name="workout_stop_title">End this workout?</string>
+    <string name="workout_stop_message">What you rowed so far is kept in History.</string>
+    <string name="workout_keep_rowing">Keep rowing</string>
+    <string name="workout_finished">Finished</string>
+    <string name="workout_segment_of">Segment %1$d of %2$d</string>
+    <string name="workout_limit_ok">Keep %s</string>
+    <string name="workout_limit_low">Too low: keep %s</string>
+    <string name="workout_race_title">Race your best</string>
+    <string name="workout_race_you">You</string>
+    <string name="workout_race_best">Best</string>
+    <string name="workout_race_ahead">+%s m ahead</string>
+    <string name="workout_race_behind">−%s m behind</string>
+    <string name="workout_race_level">Level</string>
 </resources>

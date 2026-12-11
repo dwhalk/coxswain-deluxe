@@ -1,0 +1,53 @@
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="horizontal"
+    android:layout_height="match_parent"
+    android:layout_width="match_parent"
+    android:background="?attr/cx_bg"
+    android:padding="8dp"
+>
+    <FrameLayout
+        android:layout_width="16dp"
+        android:layout_height="match_parent"
+        android:layout_marginRight="4dp"
+        >
+        <svenmeier.coxswain.view.SegmentsView
+            android:id="@+id/workout_segments"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:drawable="@drawable/segment"
+            app:segments_orientation="vertical"
+            />
+        <svenmeier.coxswain.view.LevelView
+            android:id="@+id/workout_progress"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/progress_vertical"
+            />
+    </FrameLayout>
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="3"
+        >
+        <LinearLayout
+            android:id="@+id/workout_header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="4dp"
+            android:paddingRight="4dp"
+            >
+            <include layout="@layout/layout_workout_top" />
+        </LinearLayout>
+    </ScrollView>
+
+    <androidx.gridlayout.widget.GridLayout
+        android:id="@+id/workout_grid"
+        android:layout_width="0dp"
+        android:layout_weight="5"
+        android:layout_height="match_parent"
+    />
+</LinearLayout>

@@ -565,6 +565,13 @@ public class Gym {
         fireChanged(null);
     }
 
+    /**
+     * The last measurement.
+     */
+    public Measurement getMeasurement() {
+        return measurement;
+    }
+
     public Program newProgram() {
         Program program = new Program(context.getString(R.string.program_name_new));
         mergeProgram(program);

@@ -443,4 +443,20 @@
     <string name="bests_reset_done">Records réinitialisés</string>
     <string name="preference_countdown_sound_title">Son du compte à rebours</string>
     <string name="preference_countdown_sound_summary">Son du compte à rebours de 5 s : %s</string>
+    <string name="workout_close">Retour</string>
+    <string name="workout_pip">Image dans l\'image</string>
+    <string name="workout_stop">Terminer</string>
+    <string name="workout_stop_title">Terminer cet entraînement ?</string>
+    <string name="workout_stop_message">Ce que vous avez ramé est conservé dans l\'historique.</string>
+    <string name="workout_keep_rowing">Continuer</string>
+    <string name="workout_finished">Terminé</string>
+    <string name="workout_segment_of">Segment %1$d sur %2$d</string>
+    <string name="workout_limit_ok">Maintenir %s</string>
+    <string name="workout_limit_low">Trop bas : maintenir %s</string>
+    <string name="workout_race_title">Course contre votre record</string>
+    <string name="workout_race_you">Vous</string>
+    <string name="workout_race_best">Record</string>
+    <string name="workout_race_ahead">+%s m devant</string>
+    <string name="workout_race_behind">−%s m derrière</string>
+    <string name="workout_race_level">À égalité</string>
 </resources>

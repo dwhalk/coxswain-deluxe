@@ -60,6 +60,7 @@
         <attr name="cx_race" format="color" />
         <attr name="cx_race_soft" format="color" />
         <attr name="cx_you_soft" format="color" />
+        <attr name="cx_dim" format="color" />
         <attr name="cx_appbar_theme" format="reference" />
     </declare-styleable>
 

@@ -24,6 +24,8 @@ import android.os.Bundle;
 import android.util.DisplayMetrics;
 import android.view.View;
 import android.view.WindowManager;
+import android.widget.ProgressBar;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.gridlayout.widget.GridLayout;
@@ -44,6 +46,7 @@ import svenmeier.coxswain.view.BindingView;
 import svenmeier.coxswain.view.LevelView;
 import svenmeier.coxswain.view.SegmentsData;
 import svenmeier.coxswain.view.SegmentsView;
+import svenmeier.coxswain.view.Ui;
 import svenmeier.coxswain.view.ValueBinding;
 
 
@@ -90,6 +93,18 @@ public class WorkoutActivity extends AbstractActivity implements View.OnSystemUi
 
 	private LevelView progressView;
 
+	private View headerView;
+
+	private TextView titleView, subtitleView, zoneView, targetView, remainingView, limitView;
+
+	private ProgressBar segmentProgressView;
+
+	private View raceView;
+
+	private TextView raceDeltaView, raceYouValueView, raceBestValueView;
+
+	private ProgressBar raceYouView, raceBestView;
+
 	private Runnable returnToLeanBack = new Runnable() {
 		@Override
 		public void run() {
@@ -111,13 +126,203 @@ public class WorkoutActivity extends AbstractActivity implements View.OnSystemUi
 		getWindow().getDecorView().setSystemUiVisibility(LEAN_BACK);
 		getWindow().getDecorView().setOnSystemUiVisibilityChangeListener(this);
 
+		inflate();
+
+		writeToGrid();
+	}
+
+	/**
+	 * Inflate the layout, again when the orientation changes (handled by this activity itself).
+	 */
+	private void inflate() {
 		setContentView(R.layout.layout_workout);
 		segmentsView = findViewById(R.id.workout_segments);
 		segmentsView.setData(new SegmentsData(gym.program));
 		progressView = findViewById(R.id.workout_progress);
 		gridView = findViewById(R.id.workout_grid);
 
-		writeToGrid();
+		headerView = findViewById(R.id.workout_header);
+		titleView = findViewById(R.id.workout_title);
+		subtitleView = findViewById(R.id.workout_subtitle);
+		zoneView = findViewById(R.id.workout_zone);
+		targetView = findViewById(R.id.workout_target);
+		remainingView = findViewById(R.id.workout_remaining);
+		segmentProgressView = findViewById(R.id.workout_segment_progress);
+		limitView = findViewById(R.id.workout_limit);
+		raceView = findViewById(R.id.workout_race);
+		raceDeltaView = findViewById(R.id.workout_race_delta);
+		raceYouView = findViewById(R.id.workout_race_you);
+		raceBestView = findViewById(R.id.workout_race_best);
+		raceYouValueView = findViewById(R.id.workout_race_you_value);
+		raceBestValueView = findViewById(R.id.workout_race_best_value);
+
+		findViewById(R.id.workout_close).setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View v) {
+				// keep rowing in the background, the program stays selected
+				finish();
+			}
+		});
+		findViewById(R.id.workout_stop).setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View v) {
+				confirmStop();
+			}
+		});
+		View pip = findViewById(R.id.workout_pip);
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && getPackageManager().hasSystemFeature(android.content.pm.PackageManager.FEATURE_PICTURE_IN_PICTURE)) {
+			pip.setOnClickListener(new View.OnClickListener() {
+				@Override
+				public void onClick(View v) {
+					enterPictureInPictureMode();
+				}
+			});
+		} else {
+			pip.setVisibility(View.GONE);
+		}
+
+		updatePictureInPicture();
+		updateHeader(gym.getMeasurement());
+	}
+
+	private void confirmStop() {
+		leanBack(false);
+		new androidx.appcompat.app.AlertDialog.Builder(this)
+				.setTitle(R.string.workout_stop_title)
+				.setMessage(R.string.workout_stop_message)
+				.setPositiveButton(R.string.workout_stop, new android.content.DialogInterface.OnClickListener() {
+					@Override
+					public void onClick(android.content.DialogInterface dialog, int which) {
+						gym.deselect();
+					}
+				})
+				.setNegativeButton(R.string.workout_keep_rowing, null)
+				.setOnDismissListener(new android.content.DialogInterface.OnDismissListener() {
+					@Override
+					public void onDismiss(android.content.DialogInterface dialog) {
+						leanBack(true);
+					}
+				})
+				.show();
+	}
+
+	private boolean inPictureInPicture() {
+		return Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && isInPictureInPictureMode();
+	}
+
+	private void updatePictureInPicture() {
+		if (headerView != null) {
+			headerView.setVisibility(inPictureInPicture() ? View.GONE : View.VISIBLE);
+		}
+	}
+
+	@Override
+	public void onPictureInPictureModeChanged(boolean isInPictureInPictureMode, Configuration newConfig) {
+		super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig);
+
+		updatePictureInPicture();
+	}
+
+	/**
+	 * Show the program, the current segment and the race.
+	 */
+	private void updateHeader(Measurement measurement) {
+		if (titleView == null) {
+			return;
+		}
+
+		Program program = gym.program;
+		Gym.Progress progress = gym.progress;
+
+		titleView.setText(program == null ? "" : program.name.get());
+
+		if (program == null || progress == null) {
+			subtitleView.setText(gym.current == null ? R.string.main_waiting_for_stroke : R.string.workout_finished);
+			zoneView.setVisibility(View.GONE);
+			targetView.setText(program == null ? "" : Ui.describeTotal(this, program));
+			remainingView.setText("");
+			segmentProgressView.setProgress(0);
+			limitView.setVisibility(View.GONE);
+		} else {
+			int index = program.getSegments().indexOf(progress.segment);
+			int count = program.getSegmentsCount();
+			if (gym.current == null) {
+				subtitleView.setText(R.string.main_waiting_for_stroke);
+			} else if (count > 1) {
+				subtitleView.setText(getString(R.string.workout_segment_of, index + 1, count));
+			} else {
+				subtitleView.setText(Ui.describeTotal(this, program));
+			}
+
+			Segment segment = progress.segment;
+			int zone = Ui.zone(this, segment.difficulty.get());
+			zoneView.setVisibility(View.VISIBLE);
+			zoneView.setText(Ui.difficultyLabel(segment.difficulty.get()));
+			zoneView.getBackground().mutate().setTint(zone);
+
+			String target = progress.describeTarget();
+			targetView.setText(target.isEmpty() ? getString(R.string.ui_no_target) : target);
+
+			remainingView.setText(remaining(segment, progress, measurement));
+			segmentProgressView.setProgress(Math.round(progress.completion() * 1000));
+			segmentProgressView.setProgressTintList(android.content.res.ColorStateList.valueOf(zone));
+
+			String limit = progress.describeLimit();
+			if (limit.isEmpty()) {
+				limitView.setVisibility(View.GONE);
+			} else {
+				boolean inLimit = gym.current == null || progress.inLimit();
+				limitView.setVisibility(View.VISIBLE);
+				limitView.setText(getString(inLimit ? R.string.workout_limit_ok : R.string.workout_limit_low, limit));
+				limitView.setTextColor(Ui.color(this, inLimit ? R.attr.cx_good : R.attr.cx_danger));
+			}
+		}
+
+		updateRace(measurement);
+	}
+
+	private String remaining(Segment segment, Gym.Progress progress, Measurement measurement) {
+		int left = Math.max(0, segment.getTarget() - progress.achieved());
+		if (segment.distance.get() > 0) {
+			return Ui.meters(this, left);
+		} else if (segment.strokes.get() > 0) {
+			return String.format(getString(R.string.strokes_count), left);
+		} else if (segment.energy.get() > 0) {
+			return String.format(getString(R.string.energy_kilocalories), left);
+		} else if (segment.duration.get() > 0) {
+			return Ui.duration(left);
+		}
+		// no target: show the time rowed
+		return Ui.duration(measurement.getDuration());
+	}
+
+	private void updateRace(Measurement measurement) {
+		if (gym.pace == null || (paceBoat instanceof WorkoutPaceBoat) == false || inPictureInPicture()) {
+			raceView.setVisibility(View.GONE);
+			return;
+		}
+		raceView.setVisibility(View.VISIBLE);
+
+		int you = measurement.getDistance();
+		int delta = gym.current == null ? 0 : paceBoat.getDistanceDelta(measurement);
+		int best = Math.max(0, you - delta);
+		int max = Math.max(1, Math.max(gym.pace.distance.get(), Math.max(you, best)));
+
+		raceYouView.setProgress(you * 1000 / max);
+		raceBestView.setProgress(best * 1000 / max);
+		raceYouValueView.setText(Ui.meters(this, you));
+		raceBestValueView.setText(Ui.meters(this, best));
+
+		if (delta > 0) {
+			raceDeltaView.setText(getString(R.string.workout_race_ahead, Ui.number(delta)));
+			raceDeltaView.setTextColor(Ui.color(this, R.attr.cx_good));
+		} else if (delta < 0) {
+			raceDeltaView.setText(getString(R.string.workout_race_behind, Ui.number(-delta)));
+			raceDeltaView.setTextColor(Ui.color(this, R.attr.cx_danger));
+		} else {
+			raceDeltaView.setText(R.string.workout_race_level);
+			raceDeltaView.setTextColor(Ui.color(this, R.attr.cx_text));
+		}
 	}
 
 	private void writeToGrid() {
@@ -190,10 +395,11 @@ public class WorkoutActivity extends AbstractActivity implements View.OnSystemUi
 			}
 			return 4;
 		} else {
-			if (size <= 8) {
+			// two columns of big tiles below the segment card
+			if (size <= 3) {
 				return 1;
 			}
-			if (size <= 24) {
+			if (size <= 16) {
 				return 2;
 			}
 			return 3;
@@ -213,7 +419,13 @@ public class WorkoutActivity extends AbstractActivity implements View.OnSystemUi
 	public void onConfigurationChanged(Configuration newConfig) {
 		super.onConfigurationChanged(newConfig);
 
-		writeToGrid();
+		List<ValueBinding> bindings = readFromGrid();
+		inflate();
+		if (bindings.isEmpty()) {
+			writeToGrid();
+		} else {
+			writeToGrid(bindings);
+		}
 	}
 
 	@Override
@@ -265,6 +477,7 @@ public class WorkoutActivity extends AbstractActivity implements View.OnSystemUi
 			if (gym.program != null) {
 				updateLevel();
 			}
+			updateHeader((Measurement)scope);
 		}
 	}
 
@@ -388,7 +601,13 @@ public class WorkoutActivity extends AbstractActivity implements View.OnSystemUi
 		@Override
 		public int getDistanceDelta(Measurement measurement) {
 			if (snapshots.isEmpty()) {
-				return 0;
+				// no details of the pace workout, assume an even pace
+				Workout pace = gym.pace;
+				if (pace == null || pace.duration.get() <= 0) {
+					return 0;
+				}
+				long paceDistance = Math.min((long) pace.distance.get(), (long) pace.distance.get() * measurement.getDuration() / pace.duration.get());
+				return measurement.getDistance() - (int) paceDistance;
 			}
 
 			int from = distanceAt(measurement.getDuration());

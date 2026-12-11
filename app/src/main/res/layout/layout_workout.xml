@@ -4,39 +4,50 @@
     android:orientation="vertical"
     android:layout_height="match_parent"
     android:layout_width="match_parent"
+    android:background="?attr/cx_bg"
+    android:paddingLeft="8dp"
+    android:paddingRight="8dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="8dp"
 >
-
     <LinearLayout
-        android:layout_height="match_parent"
+        android:id="@+id/workout_header"
         android:layout_width="match_parent"
-        android:orientation="horizontal"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="4dp"
+        android:paddingRight="4dp"
         >
-
-        <FrameLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            >
-            <svenmeier.coxswain.view.SegmentsView
-                android:id="@+id/workout_segments"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                app:drawable="@drawable/segment"
-                app:segments_orientation="vertical"
-                />
-            <svenmeier.coxswain.view.LevelView
-                android:id="@+id/workout_progress"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="@drawable/progress"
-                />
-        </FrameLayout>
-
-        <androidx.gridlayout.widget.GridLayout
-            android:id="@+id/workout_grid"
-            android:layout_width="0dp"
-            android:layout_weight="8"
-            android:layout_height="match_parent"
-        />
+        <include layout="@layout/layout_workout_top" />
     </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="16dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginLeft="4dp"
+        android:layout_marginRight="4dp"
+        >
+        <svenmeier.coxswain.view.SegmentsView
+            android:id="@+id/workout_segments"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:drawable="@drawable/segment"
+            app:segments_orientation="horizontal"
+            />
+        <svenmeier.coxswain.view.LevelView
+            android:id="@+id/workout_progress"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/progress_horizontal"
+            />
+    </FrameLayout>
+
+    <androidx.gridlayout.widget.GridLayout
+        android:id="@+id/workout_grid"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="4dp"
+    />
 </LinearLayout>
