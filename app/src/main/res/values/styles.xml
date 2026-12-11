@@ -1,32 +1,113 @@
-<resources>
-    <style name="LightTheme" parent="Theme.AppCompat.Light.NoActionBar">
-        <item name="colorPrimary">@color/primary</item>
-        <item name="colorPrimaryDark">@color/primary_dark</item>
-        <item name="colorAccent">@color/accent</item>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Light and dark themes: chosen by the "Dark theme" setting (AbstractActivity). -->
+    <style name="LightTheme" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/light_accent_text</item>
+        <item name="colorPrimaryDark">@color/light_bg</item>
+        <item name="colorPrimaryVariant">@color/light_accent_text</item>
+        <item name="colorOnPrimary">@color/light_card</item>
+        <item name="colorAccent">@color/light_accent_text</item>
+        <item name="colorSecondary">@color/light_accent_text</item>
+        <item name="colorOnSecondary">@color/light_card</item>
+        <item name="colorSurface">@color/light_card</item>
+        <item name="colorOnSurface">@color/light_text</item>
+        <item name="android:colorBackground">@color/light_bg</item>
+        <item name="android:windowBackground">@color/light_bg</item>
+        <item name="android:statusBarColor">@color/light_bg</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
+        <item name="android:navigationBarColor">@color/light_nav</item>
+        <item name="android:textColorPrimary">@color/light_text</item>
+        <item name="android:textColorSecondary">@color/light_muted</item>
 
         <item name="preferenceTheme">@style/PreferenceThemeOverlay</item>
 
         <item name="icon_more">@drawable/ic_more_vert_black_24dp</item>
         <item name="icon_share">@drawable/ic_share_black_24dp</item>
         <item name="icon_duplicate">@drawable/baseline_filter_none_black_24</item>
+
+        <item name="cx_bg">@color/light_bg</item>
+        <item name="cx_card">@color/light_card</item>
+        <item name="cx_card2">@color/light_card2</item>
+        <item name="cx_nav">@color/light_nav</item>
+        <item name="cx_text">@color/light_text</item>
+        <item name="cx_muted">@color/light_muted</item>
+        <item name="cx_line">@color/light_line</item>
+        <item name="cx_accent">@color/lime</item>
+        <item name="cx_on_accent">@color/on_lime</item>
+        <item name="cx_accent_text">@color/light_accent_text</item>
+        <item name="cx_accent_soft">@color/light_accent_soft</item>
+        <item name="cx_accent_line">@color/light_accent_line</item>
+        <item name="cx_danger">@color/light_danger</item>
+        <item name="cx_good">@color/light_good</item>
+        <item name="cx_race">@color/light_race</item>
+        <item name="cx_race_soft">@color/light_race_soft</item>
+        <item name="cx_you_soft">@color/light_you_soft</item>
+        <item name="cx_appbar_theme">@style/ThemeOverlay.MaterialComponents.Light</item>
+
+        <item name="bottomSheetDialogTheme">@style/SheetDialog.Light</item>
     </style>
 
-    <style name="DarkTheme" parent="Theme.AppCompat.NoActionBar">
-        <item name="colorPrimary">@color/primary</item>
-        <item name="colorPrimaryDark">@color/primary_dark</item>
-        <item name="colorAccent">@color/accent</item>
+    <style name="DarkTheme" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="colorPrimary">@color/lime</item>
+        <item name="colorPrimaryDark">@color/dark_bg</item>
+        <item name="colorPrimaryVariant">@color/lime</item>
+        <item name="colorOnPrimary">@color/on_lime</item>
+        <item name="colorAccent">@color/lime</item>
+        <item name="colorSecondary">@color/lime</item>
+        <item name="colorOnSecondary">@color/on_lime</item>
+        <item name="colorSurface">@color/dark_card</item>
+        <item name="colorOnSurface">@color/dark_text</item>
+        <item name="android:colorBackground">@color/dark_bg</item>
+        <item name="android:windowBackground">@color/dark_bg</item>
+        <item name="android:statusBarColor">@color/dark_bg</item>
+        <item name="android:navigationBarColor">@color/dark_nav</item>
+        <item name="android:textColorPrimary">@color/dark_text</item>
+        <item name="android:textColorSecondary">@color/dark_muted</item>
 
         <item name="preferenceTheme">@style/PreferenceThemeOverlay</item>
 
         <item name="icon_more">@drawable/ic_more_vert_white_24dp</item>
         <item name="icon_share">@drawable/ic_share_white_24dp</item>
         <item name="icon_duplicate">@drawable/baseline_filter_none_white_24</item>
+
+        <item name="cx_bg">@color/dark_bg</item>
+        <item name="cx_card">@color/dark_card</item>
+        <item name="cx_card2">@color/dark_card2</item>
+        <item name="cx_nav">@color/dark_nav</item>
+        <item name="cx_text">@color/dark_text</item>
+        <item name="cx_muted">@color/dark_muted</item>
+        <item name="cx_line">@color/dark_line</item>
+        <item name="cx_accent">@color/lime</item>
+        <item name="cx_on_accent">@color/on_lime</item>
+        <item name="cx_accent_text">@color/dark_accent_text</item>
+        <item name="cx_accent_soft">@color/dark_accent_soft</item>
+        <item name="cx_accent_line">@color/dark_accent_line</item>
+        <item name="cx_danger">@color/dark_danger</item>
+        <item name="cx_good">@color/dark_good</item>
+        <item name="cx_race">@color/dark_race</item>
+        <item name="cx_race_soft">@color/dark_race_soft</item>
+        <item name="cx_you_soft">@color/dark_you_soft</item>
+        <item name="cx_appbar_theme">@style/ThemeOverlay.MaterialComponents.Dark</item>
+
+        <item name="bottomSheetDialogTheme">@style/SheetDialog.Dark</item>
+    </style>
+
+    <style name="SheetDialog.Light" parent="ThemeOverlay.MaterialComponents.Light.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/SheetStyle</item>
+    </style>
+
+    <style name="SheetDialog.Dark" parent="ThemeOverlay.MaterialComponents.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/SheetStyle</item>
+    </style>
+
+    <style name="SheetStyle" parent="Widget.MaterialComponents.BottomSheet.Modal">
+        <item name="android:background">@drawable/bg_sheet</item>
+        <item name="backgroundTint">@null</item>
     </style>
 
     <style name="DialogTheme" parent="Theme.AppCompat.Light.Dialog">
-        <item name="colorPrimary">@color/primary</item>
-        <item name="colorPrimaryDark">@color/primary_dark</item>
-        <item name="colorAccent">@color/accent</item>
+        <item name="colorPrimary">@color/light_accent_text</item>
+        <item name="colorPrimaryDark">@color/light_accent_text</item>
+        <item name="colorAccent">@color/light_accent_text</item>
         <item name="android:windowMinWidthMinor">75%</item>
         <item name="android:windowMinWidthMajor">75%</item>
         <item name="windowFixedHeightMajor">75%</item>
@@ -34,20 +115,37 @@
     </style>
 
     <style name="AppBar">
-        <item name="android:theme">@style/ThemeOverlay.AppCompat.Dark</item>
+        <item name="android:theme">?attr/cx_appbar_theme</item>
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">?attr/cx_bg</item>
+        <item name="elevation">0dp</item>
     </style>
 
-    <style name="Toolbar" parent="Base.Widget.AppCompat.Toolbar">
+    <style name="Toolbar" parent="Widget.MaterialComponents.Toolbar">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="popupTheme">@style/ThemeOverlay.AppCompat.Light</item>
+        <item name="android:background">?attr/cx_bg</item>
+        <item name="titleTextColor">?attr/cx_text</item>
+        <item name="titleTextAppearance">@style/TextAppearance.Toolbar</item>
     </style>
 
-    <style name="TabLayout" parent="Base.Widget.Design.TabLayout">
+    <style name="TextAppearance.Toolbar" parent="TextAppearance.MaterialComponents.Headline6">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+
+    <style name="TabLayout" parent="Widget.MaterialComponents.TabLayout">
         <item name="tabIndicatorHeight">4dp</item>
         <item name="tabGravity">fill</item>
+    </style>
+
+    <style name="BottomNav" parent="Widget.MaterialComponents.BottomNavigationView">
+        <item name="android:background">?attr/cx_nav</item>
+        <item name="itemIconTint">@color/nav_item</item>
+        <item name="itemTextColor">@color/nav_item</item>
+        <item name="labelVisibilityMode">labeled</item>
+        <item name="elevation">0dp</item>
     </style>
 
     <style name="TimelineView">
@@ -55,7 +153,7 @@
     </style>
 
     <style name="TimelineTitle">
-        <item name="android:textColor">#ff3567ed</item>
+        <item name="android:textColor">?attr/cx_accent_text</item>
         <item name="android:textSize">20dp</item>
         <item name="android:gravity">center</item>
         <item name="android:padding">3dp</item>
@@ -67,6 +165,8 @@
         <item name="android:layout_height">0dp</item>
         <item name="layout_columnWeight">1</item>
         <item name="layout_rowWeight">1</item>
+        <item name="android:layout_margin">4dp</item>
+        <item name="android:padding">8dp</item>
     </style>
 
     <style name="LabelView">
@@ -78,11 +178,13 @@
         <item name="android:layout_margin">0dp</item>
     </style>
 
-    <style name="MenuButton" parent="Base.Widget.AppCompat.Button.Borderless">
+    <style name="MenuButton" parent="Widget.AppCompat.Button.Borderless">
         <item name="android:layout_gravity">center</item>
-        <item name="android:layout_width">40dp</item>
-        <item name="android:layout_height">match_parent</item>
-        <item name="android:background">#16909090</item>
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="tint">?attr/cx_muted</item>
     </style>
 
     <style name="TableCell">
@@ -93,5 +195,127 @@
         <item name="android:textSize">20dp</item>
         <item name="android:editable">false</item>
         <item name="android:background">@android:color/transparent</item>
+    </style>
+
+    <!-- text -->
+    <style name="Cx" />
+
+    <style name="Cx.Headline">
+        <item name="android:textSize">26sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/cx_text</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+
+    <style name="Cx.Section">
+        <item name="android:textSize">19sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/cx_text</item>
+    </style>
+
+    <style name="Cx.Title">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/cx_text</item>
+    </style>
+
+    <style name="Cx.Body">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">?attr/cx_text</item>
+    </style>
+
+    <style name="Cx.Muted">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">?attr/cx_muted</item>
+    </style>
+
+    <style name="Cx.Small">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">?attr/cx_muted</item>
+    </style>
+
+    <style name="Cx.Overline">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.1</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">?attr/cx_muted</item>
+    </style>
+
+    <style name="Cx.Number">
+        <item name="android:fontFamily">@font/barlow_bold</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:textColor">?attr/cx_text</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="Cx.Number.Big">
+        <item name="android:fontFamily">@font/barlow_extrabold</item>
+        <item name="android:textSize">48sp</item>
+    </style>
+
+    <!-- containers -->
+    <style name="Cx.Card">
+        <item name="android:background">@drawable/bg_card</item>
+        <item name="android:padding">16dp</item>
+    </style>
+
+    <style name="Cx.Row">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">8dp</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingBottom">6dp</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+    </style>
+
+    <!-- buttons -->
+    <style name="Cx.Button" parent="Widget.MaterialComponents.Button.UnelevatedButton">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="cornerRadius">28dp</item>
+        <item name="backgroundTint">?attr/cx_accent</item>
+        <item name="android:textColor">?attr/cx_on_accent</item>
+        <item name="iconTint">?attr/cx_on_accent</item>
+    </style>
+
+    <style name="Cx.Button.Outline" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="cornerRadius">28dp</item>
+        <item name="strokeColor">?attr/cx_line</item>
+        <item name="android:textColor">?attr/cx_text</item>
+    </style>
+
+    <style name="Cx.Button.Soft" parent="Widget.MaterialComponents.Button.UnelevatedButton">
+        <item name="android:minHeight">44dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="cornerRadius">22dp</item>
+        <item name="backgroundTint">?attr/cx_card2</item>
+        <item name="android:textColor">?attr/cx_accent_text</item>
+        <item name="iconTint">?attr/cx_text</item>
+    </style>
+
+    <style name="Cx.Chip" parent="Widget.MaterialComponents.Chip.Choice">
+        <item name="chipBackgroundColor">@color/chip_bg</item>
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="chipStrokeColor">@color/chip_stroke</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="chipMinHeight">36dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
     </style>
 </resources>

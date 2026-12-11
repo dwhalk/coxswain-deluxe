@@ -1,60 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
-<level-list xmlns:android="http://schemas.android.com/apk/res/android"
-    >
+<!-- one level per Difficulty: NONE, REST, EASY, MEDIUM, HARD, PEAK -->
+<level-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:maxLevel="0">
-        <shape>
-            <solid android:color="#16909090"
-                />
-        </shape>
+        <inset android:insetLeft="1dp" android:insetRight="1dp" android:insetTop="1dp" android:insetBottom="1dp">
+            <shape>
+                <solid android:color="@color/zone_none" />
+                <corners android:radius="4dp" />
+            </shape>
+        </inset>
     </item>
     <item android:maxLevel="1">
-        <shape>
-            <stroke
-                android:color="#8EA8ED"
-                android:width="1dp"
-                />
-            <solid android:color="#A6B9ED"
-                />
-        </shape>
+        <inset android:insetLeft="1dp" android:insetRight="1dp" android:insetTop="1dp" android:insetBottom="1dp">
+            <shape>
+                <solid android:color="@color/zone_rest" />
+                <corners android:radius="4dp" />
+            </shape>
+        </inset>
     </item>
     <item android:maxLevel="2">
-        <shape>
-            <stroke
-                android:color="#FFBBEE00"
-                android:width="1dp"
-                />
-            <solid android:color="#FFCCFF00"
-                />
-        </shape>
+        <inset android:insetLeft="1dp" android:insetRight="1dp" android:insetTop="1dp" android:insetBottom="1dp">
+            <shape>
+                <solid android:color="@color/zone_easy" />
+                <corners android:radius="4dp" />
+            </shape>
+        </inset>
     </item>
     <item android:maxLevel="3">
-        <shape>
-            <stroke
-                android:color="#FFEEEE00"
-                android:width="1dp"
-                />
-            <solid android:color="#FFFFFF00"
-                />
-        </shape>
+        <inset android:insetLeft="1dp" android:insetRight="1dp" android:insetTop="1dp" android:insetBottom="1dp">
+            <shape>
+                <solid android:color="@color/zone_medium" />
+                <corners android:radius="4dp" />
+            </shape>
+        </inset>
     </item>
     <item android:maxLevel="4">
-        <shape>
-            <stroke
-                android:color="#FFEEBB00"
-                android:width="1dp"
-                />
-            <solid android:color="#FFFFCC00"
-                />
-        </shape>
+        <inset android:insetLeft="1dp" android:insetRight="1dp" android:insetTop="1dp" android:insetBottom="1dp">
+            <shape>
+                <solid android:color="@color/zone_hard" />
+                <corners android:radius="4dp" />
+            </shape>
+        </inset>
     </item>
     <item android:maxLevel="5">
-        <shape>
-            <stroke
-                android:color="#FF5900"
-                android:width="1dp"
-                />
-            <solid android:color="#FF7429"
-                />
-        </shape>
+        <inset android:insetLeft="1dp" android:insetRight="1dp" android:insetTop="1dp" android:insetBottom="1dp">
+            <shape>
+                <solid android:color="@color/zone_peak" />
+                <corners android:radius="4dp" />
+            </shape>
+        </inset>
     </item>
 </level-list>

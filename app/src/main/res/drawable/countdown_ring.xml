@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape android:shape="ring" android:innerRadiusRatio="2.3" android:thickness="10dp" android:useLevel="false">
+            <solid android:color="?attr/cx_card2" />
+        </shape>
+    </item>
+    <item android:id="@android:id/progress">
+        <rotate android:fromDegrees="270" android:toDegrees="270" android:pivotX="50%" android:pivotY="50%">
+            <shape android:shape="ring" android:innerRadiusRatio="2.3" android:thickness="10dp" android:useLevel="true">
+                <solid android:color="?attr/cx_accent" />
+            </shape>
+        </rotate>
+    </item>
+</layer-list>

@@ -39,6 +39,7 @@ import propoid.db.cascading.DefaultCascading;
 import propoid.util.content.Preference;
 import svenmeier.coxswain.gym.Difficulty;
 import svenmeier.coxswain.gym.Measurement;
+import svenmeier.coxswain.gym.Presets;
 import svenmeier.coxswain.gym.Program;
 import svenmeier.coxswain.gym.Segment;
 import svenmeier.coxswain.gym.Snapshot;
@@ -87,6 +88,21 @@ public class Gym {
      */
     public Progress progress;
 
+    /**
+     * Scope of {@link #fireChanged(Object)} when the rower connection changed.
+     */
+    public static final Object CONNECTION = new Object();
+
+    /**
+     * Name of the connected rower, {@code null} if none is connected.
+     */
+    public String connection;
+
+    /**
+     * Is a rower connecting right now.
+     */
+    public boolean connecting;
+
     private Gym(final Context context) {
 
         this.context = context;
@@ -121,6 +137,32 @@ public class Gym {
         Snapshot snapshotIndex = new Snapshot();
         repository.index(snapshotIndex, false, Order.ascending(snapshotIndex.workout));
         
+        ensurePresets();
+    }
+
+    /**
+     * Insert each preset that is missing, e.g. on first start or after it was deleted.
+     * Programs of the user (with no preset) are never touched.
+     */
+    private void ensurePresets() {
+        java.util.Set<String> existing = new java.util.HashSet<>();
+        for (Program program : repository.query(new Program()).list()) {
+            if (program.preset.get() != null) {
+                existing.add(program.preset.get());
+            }
+        }
+        for (Presets.Preset preset : Presets.all()) {
+            if (existing.contains(preset.key) == false) {
+                repository.insert(preset.create(context));
+            }
+        }
+    }
+
+    /**
+     * The default programs of earlier versions, no longer created since presets replace them.
+     */
+    @SuppressWarnings("unused")
+    private void legacyDefaults() {
         Match<Program> query = repository.query(new Program());
         if (query.count() == 0) {
             repository.insert(Program.meters(String.format(context.getString(R.string.distance_meters), 500), 500, Difficulty.EASY));
@@ -164,8 +206,25 @@ public class Gym {
                     Where.lessEqual(workout.start, calendar.getTimeInMillis()),
                         Where.is(snapshot.workout, Where.any())
                 );
-        for (Workout compact : repository.query(workout, where).list(Range.limit(count), Order.ascending(workout.start))) {
+        // personal bests always keep their details, so they can be raced
+        java.util.Set<Long> bests = new java.util.HashSet<>();
+        for (Program program : getPrograms().list()) {
+            Bests.Result best = Bests.of(this, program, Bests.since(context), false);
+            if (best.best != null) {
+                bests.add(Row.getID(best.best));
+            }
+        }
+
+        int compacted = 0;
+        for (Workout compact : repository.query(workout, where).list(Order.ascending(workout.start))) {
+            if (compacted >= count) {
+                break;
+            }
+            if (bests.contains(Row.getID(compact))) {
+                continue;
+            }
             repository.query(snapshot, Where.equal(snapshot.workout, compact)).delete();
+            compacted++;
         }
 
         repository.vacuum();
@@ -450,6 +509,62 @@ public class Gym {
         return bestLocation;
     }
 
+    /**
+     * The rower connection changed.
+     *
+     * @param name name of the connected rower or {@code null}
+     * @param connecting is a rower still connecting
+     */
+    public void setConnection(String name, boolean connecting) {
+        this.connection = name;
+        this.connecting = connecting;
+
+        fireChanged(CONNECTION);
+    }
+
+    /**
+     * All workouts, independent from the selected program.
+     */
+    public Match<Workout> getAllWorkouts() {
+        return repository.query(new Workout());
+    }
+
+    /**
+     * All workouts of a program, independent from the selected program.
+     */
+    public Match<Workout> getWorkouts(Program program) {
+        Workout prototype = new Workout();
+
+        return repository.query(prototype, Where.equal(prototype.program, program));
+    }
+
+    /**
+     * Get the program to row freely, without target.
+     */
+    public Program getFreeRow() {
+        Program prototype = new Program();
+        Program program = repository.query(prototype, Where.equal(prototype.preset, Presets.FREE_ROW)).first();
+        if (program == null) {
+            program = Presets.get(Presets.FREE_ROW).create(context);
+            repository.insert(program);
+        }
+        return program;
+    }
+
+    /**
+     * Race a previous workout of a program, i.e. use it as pace boat.
+     */
+    public void race(Program program, Workout best) {
+        this.pace = best;
+        this.program = program;
+
+        this.measurement = new Measurement();
+        this.current = null;
+        this.progress = null;
+
+        fireChanged(null);
+    }
+
     public Program newProgram() {
         Program program = new Program(context.getString(R.string.program_name_new));
         mergeProgram(program);
@@ -491,8 +606,12 @@ public class Gym {
         }
 
         public float completion() {
-            float achieved = achieved();
             float target = segment.getTarget();
+            if (target <= 0) {
+                // no target, e.g. a free row: never completes by itself
+                return 0f;
+            }
+            float achieved = achieved();
 
             return Math.min(achieved / target, 1.0f);
         }
@@ -582,7 +701,8 @@ public class Gym {
     }
 
     private void fireChanged(Object scope) {
-        for (Listener listener : listeners) {
+        // copy, so listeners can remove themselves
+        for (Listener listener : new ArrayList<>(listeners)) {
             listener.changed(scope);
         }
     }

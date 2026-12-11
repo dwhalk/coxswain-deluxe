@@ -41,4 +41,26 @@
         </attr>
     </declare-styleable>
 
+    <!-- Coxswain Deluxe theme colours, set by LightTheme and DarkTheme -->
+    <declare-styleable name="CoxswainTheme">
+        <attr name="cx_bg" format="color" />
+        <attr name="cx_card" format="color" />
+        <attr name="cx_card2" format="color" />
+        <attr name="cx_nav" format="color" />
+        <attr name="cx_text" format="color" />
+        <attr name="cx_muted" format="color" />
+        <attr name="cx_line" format="color" />
+        <attr name="cx_accent" format="color" />
+        <attr name="cx_on_accent" format="color" />
+        <attr name="cx_accent_text" format="color" />
+        <attr name="cx_accent_soft" format="color" />
+        <attr name="cx_accent_line" format="color" />
+        <attr name="cx_danger" format="color" />
+        <attr name="cx_good" format="color" />
+        <attr name="cx_race" format="color" />
+        <attr name="cx_race_soft" format="color" />
+        <attr name="cx_you_soft" format="color" />
+        <attr name="cx_appbar_theme" format="reference" />
+    </declare-styleable>
+
 </resources>

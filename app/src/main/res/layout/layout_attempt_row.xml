@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="52dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingLeft="14dp"
+    android:paddingRight="14dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp"
+    android:foreground="?attr/selectableItemBackground"
+    >
+    <TextView
+        android:id="@+id/attempt_date"
+        style="@style/Cx.Body"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        />
+    <TextView
+        android:id="@+id/attempt_badge"
+        style="@style/Cx.Small"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginRight="10dp"
+        android:background="@drawable/bg_pill"
+        android:paddingLeft="8dp"
+        android:paddingRight="8dp"
+        android:textColor="?attr/cx_on_accent"
+        android:backgroundTint="?attr/cx_accent"
+        android:text="@string/detail_best_badge"
+        android:visibility="gone"
+        />
+    <TextView
+        android:id="@+id/attempt_value"
+        style="@style/Cx.Title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        />
+</LinearLayout>
