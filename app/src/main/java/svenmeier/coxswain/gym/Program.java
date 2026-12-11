@@ -30,6 +30,13 @@ public class Program extends Propoid {
 
     public final Property<List<Segment>> segments = property();
 
+    /**
+     * Key of the built-in preset this program was created from, {@code null} for the user's own programs.
+     *
+     * @see Presets
+     */
+    public final Property<String> preset = property();
+
     public Program() {
     }
 
@@ -63,6 +70,38 @@ public class Program extends Propoid {
 
     public void addSegment(Segment segment) {
         segments.get().add(segment);
+    }
+
+    public boolean isPreset() {
+        return preset.get() != null;
+    }
+
+    /**
+     * Is every segment of this program a timed one, i.e. is the best result the longest distance.
+     */
+    public boolean isTimed() {
+        boolean timed = false;
+        for (Segment segment : segments.get()) {
+            if (segment.distance.get() > 0 || segment.strokes.get() > 0 || segment.energy.get() > 0) {
+                return false;
+            }
+            if (segment.duration.get() > 0) {
+                timed = true;
+            }
+        }
+        return timed;
+    }
+
+    /**
+     * Has this program no target at all, i.e. it is a free row.
+     */
+    public boolean isOpen() {
+        for (Segment segment : segments.get()) {
+            if (segment.getTarget() > 0) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public int asDuration() {

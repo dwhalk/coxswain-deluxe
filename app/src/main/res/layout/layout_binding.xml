@@ -8,7 +8,8 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="5"
-        android:fontFamily="@font/coxswain"
+        android:fontFamily="@font/barlow_bold"
+        android:textColor="?attr/cx_text"
     />
     <TextView
         android:id="@+id/label"
@@ -17,5 +18,6 @@
         android:layout_height="0dp"
         android:layout_weight="2"
         android:textAllCaps="true"
+        android:textColor="?attr/cx_muted"
     />
 </svenmeier.coxswain.view.BindingView>

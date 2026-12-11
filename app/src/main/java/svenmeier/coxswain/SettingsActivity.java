@@ -35,6 +35,20 @@ public class SettingsActivity extends AbstractActivity {
         FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
         transaction.replace(R.id.settings_fragment, new SettingsFragment(), "settings");
         transaction.commit();
+
+        if (savedInstanceState == null && getIntent().getBooleanExtra(EXTRA_DEVICES, false)) {
+            FragmentTransaction devices = getSupportFragmentManager().beginTransaction();
+            devices.replace(R.id.settings_fragment, new svenmeier.coxswain.view.DevicesFragment());
+            devices.commit();
+        }
+    }
+
+    public static final String EXTRA_DEVICES = "devices";
+
+    public static Intent createDevicesIntent(Context context) {
+        Intent intent = new Intent(context, SettingsActivity.class);
+        intent.putExtra(EXTRA_DEVICES, true);
+        return intent;
     }
 
     public static Intent createIntent(Context context) {

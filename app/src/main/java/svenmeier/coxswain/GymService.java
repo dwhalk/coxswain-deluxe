@@ -111,6 +111,8 @@ public class GymService extends Service implements Gym.Listener, Rower.Callback,
 
         gym.addListener(this);
 
+        gym.setConnection(null, true);
+
         rower.open();
 
         return true;
@@ -134,6 +136,8 @@ public class GymService extends Service implements Gym.Listener, Rower.Callback,
         this.program = null;
 
         gym.removeListener(this);
+
+        gym.setConnection(null, false);
 
         // do not keep program
         gym.deselect();
@@ -163,6 +167,8 @@ public class GymService extends Service implements Gym.Listener, Rower.Callback,
         this.heart = Heart.create(GymService.this, rower.getMeasurement(), this);
 
         foreground.connected();
+
+        gym.setConnection(rower.getName(), false);
 
         this.program = gym.program;
         if (this.program != null) {

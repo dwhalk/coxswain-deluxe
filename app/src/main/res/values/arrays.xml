@@ -25,4 +25,16 @@
         <item>ft</item>
         <item>m</item>
     </string-array>
+
+    <string-array name="countdown_sounds">
+        <item>@string/countdown_sound_silent</item>
+        <item>@string/countdown_sound_beep</item>
+        <item>@string/countdown_sound_voice</item>
+    </string-array>
+
+    <string-array name="countdown_sound_values" translatable="false">
+        <item>silent</item>
+        <item>beep</item>
+        <item>voice</item>
+    </string-array>
 </resources>

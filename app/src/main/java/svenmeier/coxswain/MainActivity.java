@@ -20,7 +20,6 @@ import android.hardware.usb.UsbDevice;
 import android.hardware.usb.UsbManager;
 import android.net.Uri;
 import android.os.Bundle;
-import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
@@ -28,32 +27,38 @@ import android.view.WindowManager;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
-import androidx.fragment.app.FragmentStatePagerAdapter;
-import androidx.viewpager.widget.ViewPager;
+import androidx.fragment.app.FragmentTransaction;
 
-import com.google.android.material.appbar.AppBarLayout;
-import com.google.android.material.tabs.TabLayout;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import svenmeier.coxswain.gym.Program;
 import svenmeier.coxswain.io.ImportIntention;
+import svenmeier.coxswain.view.HomeFragment;
 import svenmeier.coxswain.view.PerformanceFragment;
-import svenmeier.coxswain.view.ProgramsFragment;
+import svenmeier.coxswain.view.ProfileFragment;
 import svenmeier.coxswain.view.WorkoutsFragment;
 
-
+/**
+ * Home, History, Stats and Profile in a bottom navigation.
+ */
 public class MainActivity extends AbstractActivity {
 
     public static String TAG = "coxswain";
 
     private static final int REQUEST_IMPORT = 42;
 
+    private static final String STATE_TAB = "tab";
+
+    private static final int[] TABS = {R.id.nav_home, R.id.nav_history, R.id.nav_stats, R.id.nav_profile};
+
     private Gym gym;
 
-    private ViewPager pager;
+    private BottomNavigationView navigation;
 
-    private AppBarLayout appBar;
+    private View appBar;
 
     private ViewGroup programView;
 
@@ -63,25 +68,51 @@ public class MainActivity extends AbstractActivity {
 
     private Gym.Listener listener;
 
+    private int tab = R.id.nav_home;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        getSupportFragmentManager().registerFragmentLifecycleCallbacks(new androidx.fragment.app.FragmentManager.FragmentLifecycleCallbacks() {
+            @Override
+            public void onFragmentViewCreated(@NonNull androidx.fragment.app.FragmentManager fm, @NonNull androidx.fragment.app.Fragment f, @NonNull View v, Bundle savedInstanceState) {
+                Diagnostics.log(f.getClass().getSimpleName() + " view created");
+            }
+
+            @Override
+            public void onFragmentResumed(@NonNull androidx.fragment.app.FragmentManager fm, @NonNull androidx.fragment.app.Fragment f) {
+                Diagnostics.log(f.getClass().getSimpleName() + " resumed");
+            }
+        }, true);
 
         gym = Gym.instance(this);
 
         setContentView(R.layout.layout_main);
 
-        onNewIntent(getIntent());
+        appBar = findViewById(R.id.main_appbar);
 
-        pager = (ViewPager) findViewById(R.id.main_pager);
-        pager.setAdapter(new MainAdapter(getSupportFragmentManager()));
+        navigation = findViewById(R.id.main_nav);
+        navigation.setOnNavigationItemSelectedListener(new BottomNavigationView.OnNavigationItemSelectedListener() {
+            @Override
+            public boolean onNavigationItemSelected(@NonNull MenuItem item) {
+                showTab(item.getItemId());
+                return true;
+            }
+        });
+        navigation.setOnNavigationItemReselectedListener(new BottomNavigationView.OnNavigationItemReselectedListener() {
+            @Override
+            public void onNavigationItemReselected(@NonNull MenuItem item) {
+            }
+        });
 
-        TabLayout tabLayout = (TabLayout)findViewById(R.id.tabs);
-        tabLayout.setupWithViewPager(pager);
+        if (savedInstanceState != null) {
+            tab = savedInstanceState.getInt(STATE_TAB, R.id.nav_home);
+        }
+        showTab(tab);
+        navigation.setSelectedItemId(tab);
 
-        appBar = (AppBarLayout) findViewById(R.id.main_appbar);
-
-        programView = (ViewGroup) findViewById(R.id.main_program);
+        programView = findViewById(R.id.main_program);
         programView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -89,8 +120,8 @@ public class MainActivity extends AbstractActivity {
             }
         });
 
-        programNameView = (TextView) findViewById(R.id.main_program_name);
-        programCurrentView = (TextView) findViewById(R.id.main_program_current);
+        programNameView = findViewById(R.id.main_program_name);
+        programCurrentView = findViewById(R.id.main_program_current);
 
         findViewById(R.id.main_current_stop).setOnClickListener(new View.OnClickListener() {
             @Override
@@ -98,6 +129,64 @@ public class MainActivity extends AbstractActivity {
                 Gym.instance(MainActivity.this).deselect();
             }
         });
+
+        onNewIntent(getIntent());
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+
+        outState.putInt(STATE_TAB, tab);
+    }
+
+    private Fragment createTab(int id) {
+        if (id == R.id.nav_history) {
+            return new WorkoutsFragment();
+        } else if (id == R.id.nav_stats) {
+            return new PerformanceFragment();
+        } else if (id == R.id.nav_profile) {
+            return new ProfileFragment();
+        } else {
+            return new HomeFragment();
+        }
+    }
+
+    /**
+     * Show one of the tabs, keeping the others alive but hidden.
+     */
+    private void showTab(int id) {
+        Diagnostics.log("show tab " + getResources().getResourceEntryName(id));
+        this.tab = id;
+
+        FragmentManager manager = getSupportFragmentManager();
+        FragmentTransaction transaction = manager.beginTransaction();
+        for (int other : TABS) {
+            String tag = "tab" + other;
+            Fragment fragment = manager.findFragmentByTag(tag);
+            if (other == id) {
+                if (fragment == null) {
+                    transaction.add(R.id.main_content, createTab(other), tag);
+                } else {
+                    transaction.show(fragment);
+                }
+            } else if (fragment != null) {
+                transaction.hide(fragment);
+            }
+        }
+        transaction.commitNowAllowingStateLoss();
+
+        // home and profile have their own header
+        boolean toolbar = (id == R.id.nav_history);
+        appBar.setVisibility(toolbar ? View.VISIBLE : View.GONE);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle(id == R.id.nav_history ? R.string.nav_history : R.string.nav_stats);
+        }
+        invalidateOptionsMenu();
+    }
+
+    public void selectTab(int id) {
+        navigation.setSelectedItemId(id);
     }
 
     @Override
@@ -124,24 +213,20 @@ public class MainActivity extends AbstractActivity {
     }
 
     private void updateProgram() {
-        // AppBarLayout messes up its layout when a child changes to
-        // Visibility.GONE, so we remove programView instead
-
         Program program = gym.program;
         if (program == null) {
-            if (programView.getParent() != null) {
-                appBar.removeView(programView);;
-            }
+            programView.setVisibility(View.GONE);
         } else {
-            if (programView.getParent() == null) {
-                appBar.addView(programView, 1); //
-            }
+            programView.setVisibility(View.VISIBLE);
 
-            programNameView.setText(gym.program.name.get());
+            programNameView.setText(program.name.get());
 
-            String description = getString(R.string.gym_ready);
+            String description = getString(R.string.main_waiting_for_stroke);
             if (gym.progress != null) {
                 description = gym.progress.describe();
+                if (description.isEmpty()) {
+                    description = getString(R.string.main_rowing);
+                }
             }
             programCurrentView.setText(description);
         }
@@ -159,9 +244,9 @@ public class MainActivity extends AbstractActivity {
                 GymService.start(this, device);
 
                 if (gym.program == null) {
-                    if (pager != null) {
-                        // views are already created, so switch to workouts
-                        pager.setCurrentItem(0, true);
+                    if (navigation != null) {
+                        // views are already created, so switch to home
+                        selectTab(R.id.nav_home);
                     }
                     // try to unlock device - has no effect if this activity is already running :/
                     getWindow().addFlags(WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON |
@@ -201,91 +286,35 @@ public class MainActivity extends AbstractActivity {
         }
     }
 
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.menu_main, menu);
-        return true;
+    /**
+     * The actions of the former main menu, reachable from Home's menu and from Profile.
+     */
+    public void openSettings() {
+        startActivity(SettingsActivity.createIntent(this));
     }
 
-    @Override
-    public boolean onPrepareOptionsMenu(Menu menu) {
-        super.onPrepareOptionsMenu(menu);
+    public void importFile() {
+        Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+        intent.setType("*/*");
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
 
-        if (BuildConfig.DEBUG == false) {
-            menu.findItem(R.id.action_mock).setVisible(false);
+        try {
+            startActivityForResult(Intent.createChooser(intent, getString(R.string.action_import)), REQUEST_IMPORT);
+        } catch (android.content.ActivityNotFoundException ex) {
+            Toast.makeText(this, getString(R.string.import_chooser), Toast.LENGTH_LONG).show();
         }
-
-        return true;
     }
 
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        int id = item.getItemId();
-
-        if (id == R.id.action_mock) {
-            GymService.start(this, GymService.CONNECTOR_MOCK);
-
-            return true;
-        } else if (id == R.id.action_help) {
-            Intent browser = new Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.help_url)));
-            startActivity(browser);
-
-            return true;
-        } else if (id == R.id.action_bluetooth) {
-            GymService.start(this, GymService.CONNECTOR_BLUETOOTH);
-
-            return true;
-        } else if (id == R.id.action_import) {
-            Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
-            intent.setType("*/*");
-            intent.addCategory(Intent.CATEGORY_OPENABLE);
-
-            try {
-                startActivityForResult(Intent.createChooser(intent, getString(R.string.action_import)), REQUEST_IMPORT);
-            } catch (android.content.ActivityNotFoundException ex) {
-                Toast.makeText(this, getString(R.string.import_chooser), Toast.LENGTH_LONG).show();
-            }
-
-            return true;
-        } else if (id == R.id.action_settings) {
-            startActivity(SettingsActivity.createIntent(this));
-            return true;
-        }
-
-        return super.onOptionsItemSelected(item);
+    public void connectBluetooth() {
+        GymService.start(this, GymService.CONNECTOR_BLUETOOTH);
     }
 
-    private class MainAdapter extends FragmentStatePagerAdapter {
+    public void connectMock() {
+        GymService.start(this, GymService.CONNECTOR_MOCK);
+    }
 
-        public MainAdapter(FragmentManager fm) {
-            super(fm);
-        }
-
-        @Override
-        public int getCount() {
-            return 3;
-        }
-
-        @Override
-        public CharSequence getPageTitle(int position) {
-            if (position == 0) {
-                return getString(R.string.programs);
-            } else if (position == 1) {
-                return getString(R.string.workouts);
-            } else {
-                return getString(R.string.performance);
-            }
-        }
-
-        @Override
-        public Fragment getItem(int position) {
-            if (position == 0) {
-                return new ProgramsFragment();
-            } else if (position == 1) {
-                return new WorkoutsFragment();
-            } else {
-                return new PerformanceFragment();
-            }
-        }
+    public void openHelp() {
+        Intent browser = new Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.help_url)));
+        startActivity(browser);
     }
 }

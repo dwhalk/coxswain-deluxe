@@ -5,6 +5,6 @@
     <item
         android:id="@+id/action_unit" android:title="@string/action_day"
         android:orderInCategory="100" app:showAsAction="always|withText"
-        android:icon="@drawable/baseline_today_white_24"
+        android:icon="@drawable/ic_cx_day"
     />
 </menu>

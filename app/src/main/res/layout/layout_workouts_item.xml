@@ -1,63 +1,148 @@
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:coxswain="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/workouts_item"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:background="?android:attr/selectableItemBackground"
-    android:id="@+id/workouts_item"
+    android:layout_marginLeft="16dp"
+    android:layout_marginRight="16dp"
+    android:layout_marginTop="5dp"
+    android:layout_marginBottom="5dp"
+    android:background="@drawable/bg_card"
+    android:foreground="?attr/selectableItemBackground"
+    android:orientation="vertical"
+    android:paddingLeft="14dp"
+    android:paddingTop="10dp"
+    android:paddingBottom="12dp"
     >
-
-    <ImageButton
-        android:id="@+id/workout_menu"
-        android:src="?attr/icon_more"
-        style="@style/MenuButton"
-        />
-
     <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
-        android:orientation="vertical"
-        android:padding="4dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
         >
-
+        <View
+            android:id="@+id/workout_zone"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:background="@drawable/bg_circle"
+            />
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
+            android:layout_weight="1"
+            android:layout_marginLeft="10dp"
+            android:orientation="vertical"
             >
-
-            <TextView
-                android:id="@+id/workout_start"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:textSize="32dp"
-                android:text="Start"
-                />
-
-            <!-- aligned right on single line capped -->
             <TextView
                 android:id="@+id/workout_name"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:textSize="16dp"
-                android:text="Name"
-
-                android:layout_weight="1"
-                android:gravity="right"
+                style="@style/Cx.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:singleLine="true"
                 android:ellipsize="end"
                 />
+            <TextView
+                android:id="@+id/workout_start"
+                style="@style/Cx.Small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                />
         </LinearLayout>
-
         <TextView
-            android:id="@+id/workout_counts"
-            android:layout_width="match_parent"
+            android:id="@+id/workout_badge"
+            style="@style/Cx.Small"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:textSize="16dp"
-            android:text="Counts"
+            android:background="@drawable/bg_pill"
+            android:backgroundTint="?attr/cx_card2"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp"
+            android:text="@string/history_not_in_stats"
+            android:visibility="gone"
+            />
+        <ImageButton
+            android:id="@+id/workout_menu"
+            style="@style/MenuButton"
+            android:src="@drawable/ic_cx_more"
+            android:contentDescription="@string/history_workout_options"
             />
     </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:orientation="horizontal"
+        android:paddingRight="14dp"
+        >
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            >
+            <TextView
+                android:id="@+id/workout_distance"
+                style="@style/Cx.Number"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="22sp"
+                />
+            <TextView
+                style="@style/Cx.Small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/history_distance"
+                />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            >
+            <TextView
+                android:id="@+id/workout_duration"
+                style="@style/Cx.Number"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="22sp"
+                />
+            <TextView
+                style="@style/Cx.Small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/home_time"
+                />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            >
+            <TextView
+                android:id="@+id/workout_split"
+                style="@style/Cx.Number"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="22sp"
+                />
+            <TextView
+                style="@style/Cx.Small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/history_split"
+                />
+        </LinearLayout>
+    </LinearLayout>
+    <TextView
+        android:id="@+id/workout_counts"
+        style="@style/Cx.Small"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:paddingRight="14dp"
+        />
 </LinearLayout>

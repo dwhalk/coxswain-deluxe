@@ -3,33 +3,28 @@
     xmlns:coxswain="http://schemas.android.com/apk/res-auto"
     >
     <item coxswain:binding_limit_low="true">
-        <inset>
-            <shape>
-                <solid
-                    android:color="#80AA0000"
-                />
-                <corners android:radius="5dp" />
-            </shape>
-        </inset>
+        <shape>
+            <solid android:color="#59EE4469" />
+            <corners android:radius="18dp" />
+        </shape>
     </item>
     <item coxswain:binding_limit_high="true">
-        <inset>
-            <shape>
-                <solid
-                    android:color="#8028FF00"
-                />
-                <corners android:radius="5dp" />
-            </shape>
-        </inset>
+        <shape>
+            <solid android:color="#593DDC84" />
+            <corners android:radius="18dp" />
+        </shape>
     </item>
     <item coxswain:binding_target="true">
-        <inset>
-            <shape>
-                <solid
-                    android:color="#403567ed"
-                />
-                <corners android:radius="5dp" />
-            </shape>
-        </inset>
+        <shape>
+            <solid android:color="?attr/cx_card" />
+            <stroke android:width="2dp" android:color="?attr/cx_accent_line" />
+            <corners android:radius="18dp" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <solid android:color="?attr/cx_card" />
+            <corners android:radius="18dp" />
+        </shape>
     </item>
 </selector>

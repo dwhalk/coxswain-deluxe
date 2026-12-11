@@ -1,16 +1,61 @@
 <resources>
 
+    <!-- kept for the charts and older views -->
     <color name="primary">#ff3567ed</color>
     <color name="primary_dark">#ff1547ad</color>
     <color name="accent">#FFEEBB00</color>
 
-    <color name="chart_value">#ffffffff</color>
-    <color name="chart1">#ff50a9ff</color>
-    <color name="chart2">#ffc3a0ff</color>
-    <color name="chart3">#ffffa0be</color>
-    <color name="chart4">#ffffcc7e</color>
+    <color name="chart_value">#ff10140a</color>
+    <color name="chart1">#ff6ea8ff</color>
+    <color name="chart2">#ffa8d11f</color>
+    <color name="chart3">#ffff9a5c</color>
+    <color name="chart4">#fff2b533</color>
 
     <color name="chart_rest_show">#338EA8ED</color>
     <color name="chart_rest_hide">#668EA8ED</color>
+
+    <!-- Coxswain Deluxe palette -->
+    <color name="lime">#FFC8F135</color>
+    <color name="on_lime">#FF10140A</color>
+
+    <color name="dark_bg">#FF0B0E13</color>
+    <color name="dark_card">#FF161B22</color>
+    <color name="dark_card2">#FF212833</color>
+    <color name="dark_nav">#FF10141A</color>
+    <color name="dark_text">#FFF3F5F7</color>
+    <color name="dark_muted">#FF9AA4B1</color>
+    <color name="dark_line">#FF29313B</color>
+    <color name="dark_accent_text">#FFC8F135</color>
+    <color name="dark_accent_soft">#FF34401A</color>
+    <color name="dark_accent_line">#FF6F8A1C</color>
+    <color name="dark_danger">#FFFF6B8B</color>
+    <color name="dark_good">#FF3DDC84</color>
+    <color name="dark_race">#FF6EA8FF</color>
+    <color name="dark_race_soft">#FF1E3556</color>
+    <color name="dark_you_soft">#FF3A4A14</color>
+
+    <color name="light_bg">#FFF2F3F5</color>
+    <color name="light_card">#FFFFFFFF</color>
+    <color name="light_card2">#FFEDEFF2</color>
+    <color name="light_nav">#FFFFFFFF</color>
+    <color name="light_text">#FF11151B</color>
+    <color name="light_muted">#FF56606D</color>
+    <color name="light_line">#FFE1E4E9</color>
+    <color name="light_accent_text">#FF4A6400</color>
+    <color name="light_accent_soft">#FFE4F7A6</color>
+    <color name="light_accent_line">#FF9BC21E</color>
+    <color name="light_danger">#FFC62A4E</color>
+    <color name="light_good">#FF0E7F4F</color>
+    <color name="light_race">#FF1F5FD1</color>
+    <color name="light_race_soft">#FFCFE0FB</color>
+    <color name="light_you_soft">#FFDCEFA0</color>
+
+    <!-- effort zones, one per Difficulty -->
+    <color name="zone_none">#FF7C8AA0</color>
+    <color name="zone_rest">#FF7C8AA0</color>
+    <color name="zone_easy">#FF2EB8A6</color>
+    <color name="zone_medium">#FFF2B533</color>
+    <color name="zone_hard">#FFFF7B33</color>
+    <color name="zone_peak">#FFEE4469</color>
 
 </resources>

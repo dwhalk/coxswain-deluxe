@@ -64,14 +64,39 @@ public class Reference<P extends Propoid> {
 		return (int) id;
 	}
 
+	private static String authority;
+
+	/**
+	 * Use the given authority in all {@link Uri}s of references and queries, instead of the
+	 * package of each propoid class. Android 16 refuses change notifications for an authority
+	 * no provider of the app declares, so an app should set this to the authority of its own
+	 * provider, before anything is stored.
+	 *
+	 * @param authority authority of a provider declared by the app, {@code null} for the package
+	 */
+	public static void setAuthority(String authority) {
+		Reference.authority = authority;
+	}
+
+	/**
+	 * Get the start of the {@link Uri}s for the given type: {@code propoid://authority/package.Type}
+	 * if an authority is set, otherwise {@code propoid://package/Type}.
+	 */
+	public static String base(Class<?> type) {
+		if (authority == null) {
+			return String.format("propoid://%s/%s", type.getPackage().getName(), type.getSimpleName());
+		} else {
+			return String.format("propoid://%s/%s", authority, type.getName());
+		}
+	}
+
 	public Uri toUri() {
 		return Uri.parse(toString());
 	}
 
 	public String toString()
 	{
-		String packageName = type.getPackage().getName();
-		return String.format("propoid://%s/%s/%s", packageName, type.getSimpleName(), id);
+		return base(type) + "/" + id;
 	}
 
 	/**
@@ -88,8 +113,12 @@ public class Reference<P extends Propoid> {
 			Matcher matcher = Pattern.compile("propoid://(.*)/(.*)/(.*)").matcher(
 					string);
 			if (matcher.matches()) {
-				Class<P> type = (Class<P>) Class.forName(matcher.group(1) + "." +
-						 matcher.group(2));
+				String name = matcher.group(2);
+				if (name.indexOf('.') == -1) {
+					// propoid://package/Type/id
+					name = matcher.group(1) + "." + name;
+				}
+				Class<P> type = (Class<P>) Class.forName(name);
 				long id = Long.parseLong(matcher.group(3));
 
 				return new Reference<P>(type, id);

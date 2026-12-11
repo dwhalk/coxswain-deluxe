@@ -1,73 +1,102 @@
-<androidx.coordinatorlayout.widget.CoordinatorLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_height="match_parent"
     android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/cx_bg"
     >
 
     <com.google.android.material.appbar.AppBarLayout
         style="@style/AppBar"
         android:id="@+id/main_appbar"
-    >
-       <androidx.appcompat.widget.Toolbar
+        >
+        <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbar"
             style="@style/Toolbar"
-
-            app:layout_scrollFlags="scroll|enterAlways"
-        />
-
-        <LinearLayout
-            android:id="@+id/main_program"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-
-            app:layout_scrollFlags="scroll|enterAlways"
-        >
-
-            <ImageButton
-                android:id="@+id/main_current_stop"
-                android:src="@drawable/ic_close_white_24dp"
-                style="@style/MenuButton"
             />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical"
-                android:padding="8dp"
-            >
-                <TextView
-                    android:id="@+id/main_program_name"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="32dp"
-                />
-                <TextView
-                    android:id="@+id/main_program_current"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="16dp"
-                />
-            </LinearLayout>
-        </LinearLayout>
-
-        <com.google.android.material.tabs.TabLayout
-            android:id="@+id/tabs"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            style="@style/TabLayout"
-        />
     </com.google.android.material.appbar.AppBarLayout>
 
-    <androidx.viewpager.widget.ViewPager
-        android:id="@+id/main_pager"
+    <FrameLayout
+        android:id="@+id/main_content"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        />
 
-        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+    <!-- the selected program: tap to open the workout, stop button deselects -->
+    <LinearLayout
+        android:id="@+id/main_program"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="12dp"
+        android:layout_marginRight="12dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/bg_card_accent"
+        android:foreground="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="16dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:paddingRight="6dp"
+        android:visibility="gone"
         >
-    </androidx.viewpager.widget.ViewPager>
 
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            >
+            <TextView
+                style="@style/Cx.Overline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/main_selected_program"
+                android:textColor="?attr/cx_accent_text"
+                />
+            <TextView
+                android:id="@+id/main_program_name"
+                style="@style/Cx.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:singleLine="true"
+                android:ellipsize="end"
+                />
+            <TextView
+                android:id="@+id/main_program_current"
+                style="@style/Cx.Small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:singleLine="true"
+                android:ellipsize="end"
+                />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/main_current_stop"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_circle"
+            android:contentDescription="@string/main_stop_program"
+            android:src="@drawable/ic_cx_stop"
+            android:scaleType="center"
+            />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="?attr/cx_line"
+        />
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/main_nav"
+        style="@style/BottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:menu="@menu/menu_bottom_nav"
+        />
+
+</LinearLayout>

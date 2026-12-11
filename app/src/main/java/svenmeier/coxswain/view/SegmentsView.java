@@ -79,6 +79,9 @@ public class SegmentsView extends View {
 
         try {
             drawable = a.getDrawable(R.styleable.SegmentsView_drawable);
+            if (drawable == null) {
+                drawable = context.getResources().getDrawable(R.drawable.segment, context.getTheme());
+            }
 
             orientation = a.getInt(R.styleable.SegmentsView_segments_orientation, 0);
         } finally {

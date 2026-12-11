@@ -3,93 +3,86 @@
     android:layout_height="match_parent"
     android:layout_width="match_parent"
     android:orientation="vertical"
+    android:background="?attr/cx_bg"
 >
     <include layout="@layout/layout_appbar" />
 
-    <TableLayout
-        android:layout_width="fill_parent"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:stretchColumns="0,2"
-        android:shrinkColumns="0,2"
+        android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/bg_card"
+        android:orientation="vertical"
+        android:paddingLeft="14dp"
+        android:paddingRight="8dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="6dp"
         >
-        <TableRow>
-            <TextView
-                android:text="@string/strokes_label"
-                style="@style/TableCell"/>
-            <EditText
-                android:id="@+id/snapshots_strokes"
-                android:text="0"
-                style="@style/TableCell"/>
-            <TextView
-                android:text="@string/average_speed_label"
-                style="@style/TableCell"/>
-            <EditText
-                android:id="@+id/snapshots_average_speed"
-                android:text="0"
-                style="@style/TableCell"/>
-        </TableRow>
-        <TableRow>
-            <TextView
-                android:text="@string/energy_label"
-                style="@style/TableCell"/>
-            <EditText
-                android:id="@+id/snapshots_energy"
-                android:text="0"
-                style="@style/TableCell"/>
-            <TextView
-                android:text="@string/average_split_label"
-                style="@style/TableCell"/>
-            <EditText
-                android:id="@+id/snapshots_average_split"
-                android:text="0"
-                style="@style/TableCell"/>
-        </TableRow>
-        <TableRow>
-            <TextView
-                android:text="@string/distance_label"
-                style="@style/TableCell"/>
-            <EditText
-                android:id="@+id/snapshots_distance"
-                android:text="0"
-                style="@style/TableCell"/>
-            <TextView
-                android:text="@string/average_power_label"
-                style="@style/TableCell"/>
-            <EditText
-                android:id="@+id/snapshots_average_power"
-                android:text="0"
-                style="@style/TableCell"/>
-        </TableRow>
-        <TableRow>
-            <TextView
-                android:text="@string/duration_label"
-                style="@style/TableCell"/>
-            <EditText
-                android:id="@+id/snapshots_duration"
-                android:text="0"
-                style="@style/TableCell"/>
-            <TextView
-                android:text="@string/average_strokeRate_label"
-                style="@style/TableCell"/>
-            <EditText
-                android:id="@+id/snapshots_average_strokerate"
-                android:text="0"
-                style="@style/TableCell"/>
-        </TableRow>
-        <TableRow>
-            <CheckBox
-                android:id="@+id/snapshots_show_rests"
-                android:text="@string/snapshots_show_rests"
-                android:layout_span="4"
-                style="@style/TableCell"/>
-        </TableRow>
-    </TableLayout>
+        <TextView
+            android:id="@+id/snapshots_title"
+            style="@style/Cx.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingTop="6dp" android:paddingBottom="6dp">
+                <TextView android:id="@+id/snapshots_distance" style="@style/Cx.Number" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="18sp" android:singleLine="true" android:text="0" />
+                <TextView style="@style/Cx.Small" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="end" android:text="@string/distance_label" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingTop="6dp" android:paddingBottom="6dp">
+                <TextView android:id="@+id/snapshots_duration" style="@style/Cx.Number" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="18sp" android:singleLine="true" android:text="0" />
+                <TextView style="@style/Cx.Small" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="end" android:text="@string/duration_label" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingTop="6dp" android:paddingBottom="6dp">
+                <TextView android:id="@+id/snapshots_average_split" style="@style/Cx.Number" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="18sp" android:singleLine="true" android:text="0" />
+                <TextView style="@style/Cx.Small" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="end" android:text="@string/average_split_label" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingTop="6dp" android:paddingBottom="6dp">
+                <TextView android:id="@+id/snapshots_strokes" style="@style/Cx.Number" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="18sp" android:singleLine="true" android:text="0" />
+                <TextView style="@style/Cx.Small" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="end" android:text="@string/strokes_label" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingTop="6dp" android:paddingBottom="6dp">
+                <TextView android:id="@+id/snapshots_energy" style="@style/Cx.Number" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="18sp" android:singleLine="true" android:text="0" />
+                <TextView style="@style/Cx.Small" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="end" android:text="@string/energy_label" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingTop="6dp" android:paddingBottom="6dp">
+                <TextView android:id="@+id/snapshots_average_speed" style="@style/Cx.Number" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="18sp" android:singleLine="true" android:text="0" />
+                <TextView style="@style/Cx.Small" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="end" android:text="@string/average_speed_label" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingTop="6dp" android:paddingBottom="6dp">
+                <TextView android:id="@+id/snapshots_average_power" style="@style/Cx.Number" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="18sp" android:singleLine="true" android:text="0" />
+                <TextView style="@style/Cx.Small" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="end" android:text="@string/average_power_label" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingTop="6dp" android:paddingBottom="6dp">
+                <TextView android:id="@+id/snapshots_average_strokerate" style="@style/Cx.Number" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="18sp" android:singleLine="true" android:text="0" />
+                <TextView style="@style/Cx.Small" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="end" android:text="@string/average_strokeRate_label" />
+            </LinearLayout>
+        </LinearLayout>
+        <CheckBox
+            android:id="@+id/snapshots_show_rests"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:textColor="?attr/cx_text"
+            android:text="@string/snapshots_show_rests"
+            />
+    </LinearLayout>
 
-    <com.github.mikephil.charting.charts.LineChart
-        android:id="@+id/chart"
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0px"
         android:layout_weight="1"
-        android:layout_margin="10dp"
-    />
+        android:layout_margin="16dp"
+        android:background="@drawable/bg_card"
+        android:padding="8dp"
+        >
+        <com.github.mikephil.charting.charts.LineChart
+            android:id="@+id/chart"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+        />
+    </FrameLayout>
 </LinearLayout>

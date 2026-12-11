@@ -50,6 +50,15 @@
             android:defaultValue="false"
             android:dependency="@string/preference_end_workout"
             />
+
+        <ListPreference
+            android:key="@string/preference_countdown_sound"
+            android:title="@string/preference_countdown_sound_title"
+            android:summary="@string/preference_countdown_sound_summary"
+            android:defaultValue="beep"
+            android:entries="@array/countdown_sounds"
+            android:entryValues="@array/countdown_sound_values"
+            />
     </PreferenceCategory>
 
     <PreferenceCategory

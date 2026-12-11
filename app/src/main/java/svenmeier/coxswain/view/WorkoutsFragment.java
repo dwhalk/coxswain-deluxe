@@ -46,6 +46,9 @@ import svenmeier.coxswain.R;
 import svenmeier.coxswain.SnapshotsActivity;
 import svenmeier.coxswain.WorkoutActivity;
 import svenmeier.coxswain.gym.Workout;
+import svenmeier.coxswain.gym.Segment;
+import svenmeier.coxswain.gym.Program;
+import svenmeier.coxswain.gym.Difficulty;
 import svenmeier.coxswain.rower.Distance;
 import svenmeier.coxswain.rower.Duration;
 import svenmeier.coxswain.rower.Energy;
@@ -193,10 +196,14 @@ public class WorkoutsFragment extends Fragment implements Gym.Listener {
 
     private class WorkoutHolder extends GenericRecyclerAdapter.GenericHolder<Workout> implements View.OnClickListener {
 
-
         private final TextView startView;
         private final TextView nameView;
         private final TextView countsView;
+        private final TextView distanceView;
+        private final TextView durationView;
+        private final TextView splitView;
+        private final View zoneView;
+        private final View badgeView;
         private final ImageButton menuButton;
 
         public WorkoutHolder(View view) {
@@ -207,75 +214,108 @@ public class WorkoutsFragment extends Fragment implements Gym.Listener {
             startView = (TextView) view.findViewById(R.id.workout_start);
             nameView = (TextView) view.findViewById(R.id.workout_name);
             countsView = (TextView) view.findViewById(R.id.workout_counts);
+            distanceView = (TextView) view.findViewById(R.id.workout_distance);
+            durationView = (TextView) view.findViewById(R.id.workout_duration);
+            splitView = (TextView) view.findViewById(R.id.workout_split);
+            zoneView = view.findViewById(R.id.workout_zone);
+            badgeView = view.findViewById(R.id.workout_badge);
 
             menuButton = (ImageButton) view.findViewById(R.id.workout_menu);
             menuButton.setFocusable(false);
             menuButton.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    PopupMenu popup = new PopupMenu(getActivity(), menuButton);
-                    popup.getMenuInflater().inflate(R.menu.menu_workout_item, popup.getMenu());
-
-                    popup.getMenu().findItem(R.id.action_evaluate).setChecked(item.evaluate.get());
-
-                    popup.getMenu().findItem(R.id.action_repeat).setEnabled(item.canRepeat());
-
-                    popup.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
-                        public boolean onMenuItemClick(MenuItem menuItem) {
-                            switch (menuItem.getItemId()) {
-                                case R.id.action_delete:
-                                    DeleteDialogFragment.create(item).show(getParentFragmentManager(), "delete");
-
-                                    return true;
-                                case R.id.action_evaluate:
-                                    item.evaluate.set(!item.evaluate.get());
-
-                                    gym.mergeWorkout(item);
-
-                                    return true;
-                                case R.id.action_export:
-                                    ExportWorkoutDialogFragment.create(item).show(getParentFragmentManager(), "export");
-
-                                    return true;
-                                case R.id.action_repeat:
-                                    gym.repeat(item);
-
-                                    WorkoutActivity.start(getActivity());
-                                    return true;
-                                case R.id.action_challenge:
-                                    gym.challenge(item);
-
-                                    WorkoutActivity.start(getActivity());
-                                    return true;
-                                default:
-                                    return false;
-                            }
-                        }
-                    });
-
-                    popup.show();
+                    showMenu(item);
                 }
             });
         }
 
         @Override
         protected void onBind() {
-            startView.setText(DateUtils.formatDateTime(getActivity(), item.start.get(), DateUtils.FORMAT_ABBREV_ALL | DateUtils.FORMAT_NUMERIC_DATE | DateUtils.FORMAT_NO_YEAR | DateUtils.FORMAT_SHOW_WEEKDAY | DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_TIME));
+            startView.setText(DateUtils.formatDateTime(getActivity(), item.start.get(), DateUtils.FORMAT_ABBREV_ALL | DateUtils.FORMAT_NO_YEAR | DateUtils.FORMAT_SHOW_WEEKDAY | DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_TIME));
 
-            nameView.setText(item.programName("-"));
+            nameView.setText(item.programName(getString(R.string.history_deleted_program)));
 
-			String counts = TextUtils.join(", ", new String[]{
-                    Duration.seconds(getActivity(), item.duration.get()).formatted(),
-                    Distance.m(getActivity(), item.distance.get()).formatted(),
+            distanceView.setText(Distance.m(getActivity(), item.distance.get()).formatted());
+            durationView.setText(Ui.duration(item.duration.get()));
+            splitView.setText(item.distance.get() > 0 ? Ui.duration(Math.round(item.duration.get() * 500f / item.distance.get())) : "–");
+
+            String counts = TextUtils.join(" · ", new String[]{
                     Stroke.count(getActivity(), item.strokes.get()).formatted(),
                     Energy.kcal(getActivity(), item.energy.get()).formatted()
             });
             countsView.setText(counts);
+
+            badgeView.setVisibility(item.evaluate.get() ? View.GONE : View.VISIBLE);
+
+            Difficulty peak = Difficulty.NONE;
+            try {
+                Program program = item.program.get();
+                if (program != null) {
+                    for (Segment segment : program.getSegments()) {
+                        if (segment.difficulty.get().ordinal() > peak.ordinal()) {
+                            peak = segment.difficulty.get();
+                        }
+                    }
+                }
+            } catch (Exception programDeleted) {
+            }
+            zoneView.getBackground().mutate().setTint(Ui.zone(getActivity(), peak));
         }
 
         @Override
         public void onClick(View v) {
             startActivity(SnapshotsActivity.createIntent(getActivity(), item));
         }
+    }
+
+    /**
+     * All actions of a workout, in a bottom sheet that is easy to hit.
+     */
+    private void showMenu(final Workout item) {
+        String title = item.programName(getString(R.string.history_deleted_program));
+        String subtitle = DateUtils.formatDateTime(getActivity(), item.start.get(), DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_TIME | DateUtils.FORMAT_SHOW_YEAR);
+
+        Ui.Sheet sheet = new Ui.Sheet(getActivity(), title, subtitle);
+        if (item.canRepeat()) {
+            sheet.add(R.string.action_repeat, getString(R.string.history_repeat_hint), new Runnable() {
+                @Override
+                public void run() {
+                    gym.repeat(item);
+
+                    WorkoutActivity.start(getActivity());
+                }
+            });
+        }
+        sheet.add(R.string.action_challenge, getString(R.string.history_challenge_hint), new Runnable() {
+            @Override
+            public void run() {
+                gym.challenge(item);
+
+                WorkoutActivity.start(getActivity());
+            }
+        });
+        sheet.add(getString(item.evaluate.get() ? R.string.history_exclude_stats : R.string.history_include_stats),
+                getString(R.string.history_stats_hint), new Runnable() {
+            @Override
+            public void run() {
+                item.evaluate.set(!item.evaluate.get());
+
+                gym.mergeWorkout(item);
+            }
+        }, false);
+        sheet.add(R.string.action_export, getString(R.string.history_export_hint), new Runnable() {
+            @Override
+            public void run() {
+                ExportWorkoutDialogFragment.create(item).show(getParentFragmentManager(), "export");
+            }
+        });
+        sheet.add(getString(R.string.action_delete), getString(R.string.history_delete_hint), new Runnable() {
+            @Override
+            public void run() {
+                DeleteDialogFragment.create(item).show(getParentFragmentManager(), "delete");
+            }
+        }, true);
+        sheet.show();
     }
 }
