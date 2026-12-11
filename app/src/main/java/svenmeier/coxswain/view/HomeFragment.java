@@ -49,6 +49,7 @@ import svenmeier.coxswain.ProgramActivity;
 import svenmeier.coxswain.ProgramDetailActivity;
 import svenmeier.coxswain.R;
 import svenmeier.coxswain.CountdownActivity;
+import svenmeier.coxswain.coach.Coach;
 import svenmeier.coxswain.gym.Presets;
 import svenmeier.coxswain.gym.Program;
 import svenmeier.coxswain.gym.Workout;
@@ -79,6 +80,11 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 	private MatchLookup<Program> programsLookup;
 
 	private MatchLookup<Workout> workoutsLookup;
+
+	/**
+	 * Programs of the training plan, shown on the plan instead of under my programs.
+	 */
+	private final java.util.Set<Long> planProgramIds = new java.util.HashSet<>();
 
 	@Override
 	public void onAttach(@NonNull Context context) {
@@ -121,6 +127,13 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 			@Override
 			public void onClick(View v) {
 				((MainActivity) getActivity()).selectTab(R.id.nav_history);
+			}
+		});
+
+		root.findViewById(R.id.home_coach).setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View v) {
+				startActivity(svenmeier.coxswain.CoachActivity.createIntent(getActivity()));
 			}
 		});
 
@@ -176,6 +189,76 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 
 		gym.addListener(this);
 		updateConnection();
+	}
+
+	@Override
+	public void onResume() {
+		super.onResume();
+
+		loadCoach();
+	}
+
+	/**
+	 * Load the training plan off the main thread and show its progress.
+	 */
+	private void loadCoach() {
+		final android.app.Activity activity = getActivity();
+		if (activity == null) {
+			return;
+		}
+		final Coach coach = new Coach(activity);
+		new Thread(new Runnable() {
+			@Override
+			public void run() {
+				Coach.Plan loaded;
+				try {
+					loaded = coach.loadPlan(gym);
+				} catch (Exception ex) {
+					loaded = new Coach.Plan();
+				}
+				final Coach.Plan plan = loaded;
+				activity.runOnUiThread(new Runnable() {
+					@Override
+					public void run() {
+						showCoach(coach, plan);
+					}
+				});
+			}
+		}).start();
+	}
+
+	private void showCoach(Coach coach, Coach.Plan plan) {
+		if (root == null || isAdded() == false) {
+			return;
+		}
+
+		planProgramIds.clear();
+		for (Coach.Session session : plan.sessions) {
+			planProgramIds.add(session.programId);
+		}
+		updatePrograms();
+
+		((TextView) root.findViewById(R.id.home_coach_goal)).setText(coach.hasGoal() ? coach.getGoal() : getString(R.string.home_coach_set_goal));
+
+		TextView status = root.findViewById(R.id.home_coach_status);
+		if (plan.isEmpty()) {
+			status.setText(R.string.home_coach_no_plan);
+		} else {
+			int done = 0;
+			Coach.Session next = null;
+			for (Coach.Session session : plan.sessions) {
+				if (session.rowed > 0) {
+					done++;
+				} else if (next == null) {
+					next = session;
+				}
+			}
+			if (next == null) {
+				status.setText(getString(R.string.home_coach_all_done, plan.sessions.size()));
+			} else {
+				status.setText(getString(R.string.home_coach_progress, done, plan.sessions.size(), next.program.name.get()));
+			}
+		}
 	}
 
 	@Override
@@ -260,7 +343,9 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 		for (Program program : programs) {
 			Presets.Preset preset = Presets.get(program.preset.get());
 			if (preset == null) {
-				mine.add(program);
+				if (planProgramIds.contains(propoid.db.aspect.Row.getID(program)) == false) {
+					mine.add(program);
+				}
 			} else if (preset.category != Presets.Category.FREE) {
 				if (category == null || category == preset.category) {
 					presets.add(program);

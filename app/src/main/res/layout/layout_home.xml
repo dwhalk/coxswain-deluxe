@@ -239,6 +239,71 @@
             </LinearLayout>
         </LinearLayout>
 
+        <!-- training plan by Claude -->
+        <LinearLayout
+            android:id="@+id/home_coach"
+            style="@style/Cx.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            >
+            <ImageView
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_card2"
+                android:scaleType="center"
+                android:src="@drawable/ic_cx_flag"
+                android:tint="?attr/cx_accent_text"
+                android:importantForAccessibility="no"
+                />
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                >
+                <TextView
+                    style="@style/Cx.Overline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/home_coach_overline"
+                    />
+                <TextView
+                    android:id="@+id/home_coach_goal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="?attr/cx_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:maxLines="2"
+                    android:ellipsize="end"
+                    android:text="@string/home_coach_set_goal"
+                    />
+                <TextView
+                    android:id="@+id/home_coach_status"
+                    style="@style/Cx.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:text="@string/home_coach_no_plan"
+                    />
+            </LinearLayout>
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_cx_chevron"
+                android:tint="?attr/cx_muted"
+                android:importantForAccessibility="no"
+                />
+        </LinearLayout>
+
         <!-- presets -->
         <TextView
             style="@style/Cx.Section"
