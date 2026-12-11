@@ -179,6 +179,11 @@ public class Coach {
 		 * Transient: a doubt about the parsed program, {@code null} if none.
 		 */
 		public String warning;
+
+		/**
+		 * Transient: start of the day this session is planned for, 0 if its day is unknown.
+		 */
+		public long date;
 	}
 
 	/**
@@ -187,6 +192,11 @@ public class Coach {
 	public static class Plan {
 		public String summary = "";
 		public long imported;
+
+		/**
+		 * The check-in the plan answers, 0 if unknown: the plan starts on that day.
+		 */
+		public long checkIn;
 		public final List<Session> sessions = new ArrayList<>();
 
 		public boolean isEmpty() {
@@ -197,6 +207,7 @@ public class Coach {
 			JSONObject object = new JSONObject();
 			object.put("summary", summary);
 			object.put("imported", imported);
+			object.put("checkIn", checkIn);
 			JSONArray array = new JSONArray();
 			for (Session session : sessions) {
 				JSONObject item = new JSONObject();
@@ -213,6 +224,7 @@ public class Coach {
 			Plan plan = new Plan();
 			plan.summary = object.optString("summary", "");
 			plan.imported = object.optLong("imported", 0);
+			plan.checkIn = object.optLong("checkIn", 0);
 			JSONArray array = object.optJSONArray("sessions");
 			if (array != null) {
 				for (int i = 0; i < array.length(); i++) {
@@ -234,6 +246,8 @@ public class Coach {
 	 */
 	public Plan loadPlan(Gym gym) {
 		Plan plan = getPlan();
+
+		schedule(plan);
 
 		Map<Long, Program> programs = new HashMap<>();
 		for (Program program : new ArrayList<>(gym.getPrograms().list())) {
@@ -258,6 +272,69 @@ public class Coach {
 	}
 
 	/**
+	 * Give each session a date: the next day with its weekday, in plan order, starting on the day the plan was imported.
+	 */
+	static void schedule(Plan plan) {
+		Calendar cursor = Calendar.getInstance();
+		cursor.setTimeInMillis(plan.checkIn > 0 ? plan.checkIn : plan.imported);
+		startOfDay(cursor);
+
+		for (Session session : plan.sessions) {
+			int weekday = weekday(session.day);
+			if (weekday < 0) {
+				session.date = 0;
+				continue;
+			}
+			while (cursor.get(Calendar.DAY_OF_WEEK) != weekday) {
+				cursor.add(Calendar.DATE, 1);
+			}
+			session.date = cursor.getTimeInMillis();
+			cursor.add(Calendar.DATE, 1);
+		}
+	}
+
+	public static void startOfDay(Calendar calendar) {
+		calendar.set(Calendar.HOUR_OF_DAY, 0);
+		calendar.set(Calendar.MINUTE, 0);
+		calendar.set(Calendar.SECOND, 0);
+		calendar.set(Calendar.MILLISECOND, 0);
+	}
+
+	public static long today() {
+		Calendar calendar = Calendar.getInstance();
+		startOfDay(calendar);
+		return calendar.getTimeInMillis();
+	}
+
+	private static final String[][] WEEKDAYS = {
+			{"sun", "so", "dim"}, {"mon", "mo", "lun"}, {"tue", "di", "mar"}, {"wed", "mi", "mer"},
+			{"thu", "do", "jeu"}, {"fri", "fr", "ven"}, {"sat", "sa", "sam"}};
+
+	/**
+	 * The {@link Calendar} weekday of a name like "Mon", "Monday", "W2 Mon" or "Di", -1 if unknown.
+	 */
+	static int weekday(String day) {
+		if (day == null) {
+			return -1;
+		}
+		String[] words = day.trim().toLowerCase(Locale.ROOT).split("[^\\p{L}]+");
+		for (int w = words.length - 1; w >= 0; w--) {
+			String word = words[w];
+			if (word.length() < 2) {
+				continue;
+			}
+			for (int d = 0; d < WEEKDAYS.length; d++) {
+				for (String prefix : WEEKDAYS[d]) {
+					if (word.startsWith(prefix) && (prefix.length() >= 3 || word.length() <= 3 || word.equals(prefix))) {
+						return Calendar.SUNDAY + d;
+					}
+				}
+			}
+		}
+		return -1;
+	}
+
+	/**
 	 * Replace the current plan with a new one. Call off the main thread.
 	 * <p>
 	 * Sessions of the old plan that were never rowed are deleted, the others stay as the user's own
@@ -272,6 +349,10 @@ public class Coach {
 			session.programId = Row.getID(session.program);
 		}
 		plan.imported = System.currentTimeMillis();
+		long checkIn = getLastCheckIn();
+		if (checkIn > 0 && checkIn <= plan.imported && plan.imported - checkIn < 7L * 24 * 3600 * 1000) {
+			plan.checkIn = checkIn;
+		}
 		setPlan(plan);
 
 		int deleted = 0;

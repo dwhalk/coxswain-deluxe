@@ -86,6 +86,11 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 	 */
 	private final java.util.Set<Long> planProgramIds = new java.util.HashSet<>();
 
+	/**
+	 * Sessions of the training plan, with their dates.
+	 */
+	private List<Coach.Session> planSessions = new ArrayList<>();
+
 	@Override
 	public void onAttach(@NonNull Context context) {
 		super.onAttach(context);
@@ -136,6 +141,27 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 				startActivity(svenmeier.coxswain.CoachActivity.createIntent(getActivity()));
 			}
 		});
+
+		root.findViewById(R.id.home_today_details).setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View v) {
+				Coach.Session session = (Coach.Session) root.findViewById(R.id.home_today).getTag();
+				if (session != null) {
+					open(session.program);
+				}
+			}
+		});
+		View.OnClickListener startToday = new View.OnClickListener() {
+			@Override
+			public void onClick(View v) {
+				Coach.Session session = (Coach.Session) root.findViewById(R.id.home_today).getTag();
+				if (session != null) {
+					start(session.program);
+				}
+			}
+		};
+		root.findViewById(R.id.home_today).setOnClickListener(startToday);
+		root.findViewById(R.id.home_today_play).setOnClickListener(startToday);
 
 		root.findViewById(R.id.home_new_program).setOnClickListener(new View.OnClickListener() {
 			@Override
@@ -236,7 +262,10 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 		for (Coach.Session session : plan.sessions) {
 			planProgramIds.add(session.programId);
 		}
+		planSessions = new ArrayList<>(plan.sessions);
 		updatePrograms();
+		updateToday();
+		updateWeek();
 
 		((TextView) root.findViewById(R.id.home_coach_goal)).setText(coach.hasGoal() ? coach.getGoal() : getString(R.string.home_coach_set_goal));
 
@@ -245,13 +274,21 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 			status.setText(R.string.home_coach_no_plan);
 		} else {
 			int done = 0;
-			Coach.Session next = null;
+			Coach.Session next = null, missed = null;
+			long today = Coach.today();
 			for (Coach.Session session : plan.sessions) {
 				if (session.rowed > 0) {
 					done++;
+				} else if (session.date > 0 && session.date < today) {
+					if (missed == null) {
+						missed = session;
+					}
 				} else if (next == null) {
 					next = session;
 				}
+			}
+			if (next == null) {
+				next = missed;
 			}
 			if (next == null) {
 				status.setText(getString(R.string.home_coach_all_done, plan.sessions.size()));
@@ -259,6 +296,89 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 				status.setText(getString(R.string.home_coach_progress, done, plan.sessions.size(), next.program.name.get()));
 			}
 		}
+	}
+
+	/**
+	 * Today's session of the training plan as a big button: the first one not rowed yet, else the first one.
+	 */
+	private void updateToday() {
+		View card = root.findViewById(R.id.home_today);
+
+		long today = Coach.today();
+		Coach.Session session = null;
+		for (Coach.Session candidate : planSessions) {
+			if (candidate.date == today) {
+				if (session == null || (session.rowed > 0 && candidate.rowed == 0)) {
+					session = candidate;
+				}
+			}
+		}
+		card.setTag(session);
+		if (session == null) {
+			card.setVisibility(View.GONE);
+			return;
+		}
+		card.setVisibility(View.VISIBLE);
+
+		((TextView) root.findViewById(R.id.home_today_overline)).setText(session.rowed > 0 ? R.string.home_today_done : R.string.home_today_overline);
+		((TextView) root.findViewById(R.id.home_today_name)).setText(session.program.name.get());
+		((TextView) root.findViewById(R.id.home_today_info)).setText(Ui.describeTotal(getActivity(), session.program));
+		((SegmentsView) root.findViewById(R.id.home_today_segments)).setData(new SegmentsData(session.program));
+		TextView notes = root.findViewById(R.id.home_today_notes);
+		notes.setText(session.notes);
+		notes.setVisibility(session.notes.isEmpty() ? View.GONE : View.VISIBLE);
+		card.setContentDescription(getString(R.string.home_today_start, session.program.name.get()));
+	}
+
+	/**
+	 * The next sessions of the training plan after today.
+	 */
+	private void updateComingUp() {
+		LinearLayout list = root.findViewById(R.id.home_week_plan);
+		list.removeAllViews();
+
+		long today = Coach.today();
+		int count = 0;
+		for (final Coach.Session session : planSessions) {
+			if (session.date <= today || session.rowed > 0) {
+				continue;
+			}
+			View row = LayoutInflater.from(getActivity()).inflate(R.layout.layout_home_plan_row, list, false);
+			((TextView) row.findViewById(R.id.plan_row_date)).setText(DateUtils.formatDateTime(getActivity(), session.date,
+					DateUtils.FORMAT_SHOW_WEEKDAY | DateUtils.FORMAT_ABBREV_WEEKDAY | DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_NO_YEAR | DateUtils.FORMAT_ABBREV_MONTH));
+			// the date is shown already: drop a leading "Sun · " or "W2 Sun · " from the name
+			String name = session.program.name.get();
+			String shorter = name.replaceFirst("^(W\\d+\\s+)?\\p{L}{2,9}\\s*·\\s*", "");
+			if (shorter.length() < name.length() && name.toLowerCase().contains(session.day.toLowerCase()) && shorter.length() > 0) {
+				name = shorter;
+			}
+			((TextView) row.findViewById(R.id.plan_row_name)).setText(name);
+			((TextView) row.findViewById(R.id.plan_row_info)).setText(Ui.describeTotal(getActivity(), session.program));
+			row.setOnClickListener(new View.OnClickListener() {
+				@Override
+				public void onClick(View v) {
+					open(session.program);
+				}
+			});
+			list.addView(row);
+			if (++count == 3) {
+				break;
+			}
+		}
+		root.findViewById(R.id.home_week_plan_title).setVisibility(count == 0 ? View.GONE : View.VISIBLE);
+		list.setVisibility(count == 0 ? View.GONE : View.VISIBLE);
+	}
+
+	/**
+	 * Start a program right away, as for the free row.
+	 */
+	private void start(Program program) {
+		if (gym.connection == null && gym.connecting == false) {
+			showConnect(false);
+			return;
+		}
+
+		startActivity(CountdownActivity.createIntent(getActivity(), program, null));
 	}
 
 	@Override
@@ -433,6 +553,15 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 		long to = calendar.getTimeInMillis();
 
 		int[] days = new int[7];
+		Coach.Session[] planned = new Coach.Session[7];
+		for (Coach.Session session : planSessions) {
+			if (session.date >= from && session.date < to) {
+				int day = (int) Math.round((session.date - from) / (double) DateUtils.DAY_IN_MILLIS);
+				if (day >= 0 && day < 7 && planned[day] == null) {
+					planned[day] = session;
+				}
+			}
+		}
 		int distance = 0, duration = 0, count = 0;
 		for (Workout workout : workouts) {
 			Long start = workout.start.get();
@@ -474,9 +603,19 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 
 			View bar = new View(getActivity());
 			int height = Math.max(Ui.dp(getActivity(), 4), Ui.dp(getActivity(), 40) * days[d] / max);
+			if (planned[d] != null && days[d] == 0) {
+				// planned, not rowed yet: an outline
+				height = Ui.dp(getActivity(), 20);
+				GradientDrawable outline = new GradientDrawable();
+				outline.setCornerRadius(Ui.dp(getActivity(), 5));
+				boolean past = planned[d].date < Coach.today();
+				outline.setStroke(Ui.dp(getActivity(), 2), Ui.color(getActivity(), past ? R.attr.cx_muted : R.attr.cx_accent));
+				bar.setBackground(outline);
+			} else {
+				bar.setBackgroundResource(R.drawable.bg_card2);
+				bar.getBackground().mutate().setTint(Ui.color(getActivity(), days[d] > 0 ? R.attr.cx_accent : R.attr.cx_line));
+			}
 			bar.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(getActivity(), 14), height));
-			bar.setBackgroundResource(R.drawable.bg_card2);
-			bar.getBackground().mutate().setTint(Ui.color(getActivity(), days[d] > 0 ? R.attr.cx_accent : R.attr.cx_line));
 			column.addView(bar);
 
 			TextView label = new TextView(getActivity());
@@ -484,12 +623,19 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 			label.setTextColor(Ui.color(getActivity(), R.attr.cx_muted));
 			String weekday = weekdays[dayCalendar.get(Calendar.DAY_OF_WEEK)];
 			label.setText(weekday.isEmpty() ? "" : weekday.substring(0, 1));
+			if (planned[d] != null) {
+				label.setTextColor(Ui.color(getActivity(), planned[d].date < Coach.today() && planned[d].rowed == 0 ? R.attr.cx_muted : R.attr.cx_accent_text));
+				label.setTypeface(null, android.graphics.Typeface.BOLD);
+				column.setContentDescription(weekday + ": " + planned[d].program.name.get());
+			}
 			label.setPadding(0, Ui.dp(getActivity(), 4), 0, 0);
 			column.addView(label);
 
 			bars.addView(column);
 			dayCalendar.add(Calendar.DATE, 1);
 		}
+
+		updateComingUp();
 
 		TextView lastTitle = root.findViewById(R.id.home_last_title);
 		TextView lastCounts = root.findViewById(R.id.home_last_counts);

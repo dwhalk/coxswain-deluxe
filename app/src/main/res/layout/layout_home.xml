@@ -131,6 +131,97 @@
                 />
         </LinearLayout>
 
+        <!-- today's session of the training plan -->
+        <LinearLayout
+            android:id="@+id/home_today"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card_accent"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="20dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone"
+            >
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                >
+                <TextView
+                    android:id="@+id/home_today_overline"
+                    style="@style/Cx.Overline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="?attr/cx_accent_text"
+                    android:text="@string/home_today_overline"
+                    />
+                <TextView
+                    android:id="@+id/home_today_name"
+                    style="@style/Cx.Number"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textSize="30sp"
+                    android:maxLines="2"
+                    android:ellipsize="end"
+                    />
+                <TextView
+                    android:id="@+id/home_today_info"
+                    style="@style/Cx.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    />
+                <svenmeier.coxswain.view.SegmentsView
+                    android:id="@+id/home_today_segments"
+                    android:layout_width="180dp"
+                    android:layout_height="12dp"
+                    android:layout_marginTop="8dp"
+                    app:drawable="@drawable/segment"
+                    app:segments_orientation="horizontal"
+                    />
+                <TextView
+                    android:id="@+id/home_today_notes"
+                    style="@style/Cx.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textStyle="italic"
+                    android:maxLines="3"
+                    android:ellipsize="end"
+                    />
+                <TextView
+                    android:id="@+id/home_today_details"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center_vertical"
+                    android:background="?attr/selectableItemBackground"
+                    android:textColor="?attr/cx_accent_text"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:text="@string/home_today_details"
+                    />
+            </LinearLayout>
+            <ImageView
+                android:id="@+id/home_today_play"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:layout_marginLeft="12dp"
+                android:background="@drawable/bg_circle"
+                android:backgroundTint="?attr/cx_accent"
+                android:scaleType="center"
+                android:src="@drawable/ic_cx_play"
+                android:tint="?attr/cx_on_accent"
+                android:importantForAccessibility="no"
+                />
+        </LinearLayout>
+
         <!-- this week -->
         <LinearLayout
             android:id="@+id/home_week"
@@ -186,6 +277,23 @@
                 android:layout_marginTop="12dp"
                 android:gravity="bottom"
                 android:orientation="horizontal"
+                />
+            <TextView
+                android:id="@+id/home_week_plan_title"
+                style="@style/Cx.Overline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/home_coming_up"
+                android:visibility="gone"
+                />
+            <LinearLayout
+                android:id="@+id/home_week_plan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="vertical"
+                android:visibility="gone"
                 />
             <View
                 android:layout_width="match_parent"

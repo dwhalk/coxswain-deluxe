@@ -552,4 +552,10 @@
         <item quantity="one">Plan mit %d Einheit importieren?</item>
         <item quantity="other">Plan mit %d Einheiten importieren?</item>
     </plurals>
+    <string name="home_today_overline">Heute · Trainingsplan</string>
+    <string name="home_today_done">Heute erledigt ✓</string>
+    <string name="home_today_details">Details &amp; Rennen</string>
+    <string name="home_today_start">%s starten</string>
+    <string name="coach_today">Heute</string>
+    <string name="home_coming_up">Als Nächstes</string>
 </resources>

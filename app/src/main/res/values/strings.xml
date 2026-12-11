@@ -647,4 +647,10 @@
         <item quantity="one">Import plan with %d session?</item>
         <item quantity="other">Import plan with %d sessions?</item>
     </plurals>
+    <string name="home_today_overline">Today · training plan</string>
+    <string name="home_today_done">Done today ✓</string>
+    <string name="home_today_details">Details &amp; race</string>
+    <string name="home_today_start">Start %s</string>
+    <string name="coach_today">Today</string>
+    <string name="home_coming_up">Coming up</string>
 </resources>

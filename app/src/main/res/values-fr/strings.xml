@@ -552,4 +552,10 @@
         <item quantity="one">Importer le plan de %d séance ?</item>
         <item quantity="other">Importer le plan de %d séances ?</item>
     </plurals>
+    <string name="home_today_overline">Aujourd’hui · plan</string>
+    <string name="home_today_done">Faite aujourd’hui ✓</string>
+    <string name="home_today_details">Détails et course</string>
+    <string name="home_today_start">Démarrer %s</string>
+    <string name="coach_today">Aujourd’hui</string>
+    <string name="home_coming_up">À venir</string>
 </resources>
