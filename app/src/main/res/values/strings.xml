@@ -630,6 +630,7 @@
     <string name="home_coach_no_plan">Check in with Claude to get your plan</string>
     <string name="home_coach_progress">%1$d of %2$d done · next: %3$s</string>
     <string name="home_coach_all_done">All %d sessions done. Time to check in.</string>
+    <string name="coach_import_warning">Claude wrote %s. Ask it to check this session.</string>
     <plurals name="coach_per_week">
         <item quantity="one">%d row per week</item>
         <item quantity="other">%d rows per week</item>

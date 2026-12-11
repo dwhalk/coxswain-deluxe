@@ -304,6 +304,9 @@ public class CoachActivity extends AbstractActivity {
 				message.append(session.day).append(": ");
 			}
 			message.append(session.program.name.get()).append(" (").append(Ui.describeTotal(this, session.program)).append(")\n");
+			if (session.warning != null) {
+				message.append("   ⚠ ").append(getString(R.string.coach_import_warning, session.warning)).append("\n");
+			}
 		}
 		if (coach.getPlan().isEmpty() == false) {
 			message.append("\n").append(getString(R.string.coach_import_replace));

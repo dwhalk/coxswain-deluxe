@@ -535,6 +535,7 @@
     <string name="home_coach_no_plan">Check-in mit Claude für deinen Plan</string>
     <string name="home_coach_progress">%1$d von %2$d erledigt · als Nächstes: %3$s</string>
     <string name="home_coach_all_done">Alle %d Einheiten erledigt. Zeit für einen Check-in.</string>
+    <string name="coach_import_warning">Claude hat %s geschrieben. Bitte Claude, diese Einheit zu prüfen.</string>
     <plurals name="coach_per_week">
         <item quantity="one">%d Einheit pro Woche</item>
         <item quantity="other">%d Einheiten pro Woche</item>

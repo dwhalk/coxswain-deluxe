@@ -162,6 +162,11 @@ public class Coach {
 		 * Transient: start of the last workout of the program, 0 if not rowed yet.
 		 */
 		public long rowed;
+
+		/**
+		 * Transient: a doubt about the parsed program, {@code null} if none.
+		 */
+		public String warning;
 	}
 
 	/**
@@ -293,7 +298,41 @@ public class Coach {
 		}
 
 		PlanException failure = null;
-		for (String candidate : candidates(text)) {
+
+		// every code block holding a plan, Claude may split a longer plan into several
+		Plan merged = null;
+		Set<String> seen = new HashSet<>();
+		for (String block : codeBlocks(text)) {
+			if (seen.add(block) == false) {
+				continue;
+			}
+			try {
+				Plan plan = toPlan(new JSONTokener(block).nextValue());
+				if (merged == null) {
+					merged = plan;
+				} else {
+					if (plan.summary.length() > 0 && merged.summary.contains(plan.summary) == false) {
+						merged.summary = merged.summary.length() == 0 ? plan.summary : merged.summary + " " + plan.summary;
+					}
+					merged.sessions.addAll(plan.sessions);
+				}
+			} catch (JSONException ex) {
+				if (failure == null) {
+					failure = new PlanException("The plan is not valid JSON: " + ex.getMessage());
+				}
+			} catch (PlanException ex) {
+				failure = ex;
+			}
+		}
+		if (merged != null) {
+			if (merged.sessions.size() > MAX_PROGRAMS) {
+				throw new PlanException("The plan has " + merged.sessions.size() + " sessions, at most " + MAX_PROGRAMS + " are allowed.");
+			}
+			return merged;
+		}
+
+		// no code block: the outermost braces
+		for (String candidate : bareCandidates(text)) {
 			try {
 				Object json = new JSONTokener(candidate).nextValue();
 				return toPlan(json);
@@ -311,10 +350,9 @@ public class Coach {
 		throw failure;
 	}
 
-	private static List<String> candidates(String text) {
+	private static List<String> codeBlocks(String text) {
 		List<String> candidates = new ArrayList<>();
 
-		// code blocks first
 		int index = 0;
 		while (true) {
 			int open = text.indexOf("```", index);
@@ -335,8 +373,12 @@ public class Coach {
 			}
 			index = Math.min(text.length(), close + 3);
 		}
+		return candidates;
+	}
 
-		// then the outermost braces
+	private static List<String> bareCandidates(String text) {
+		List<String> candidates = new ArrayList<>();
+
 		int brace = text.indexOf('{');
 		int lastBrace = text.lastIndexOf('}');
 		if (brace >= 0 && lastBrace > brace) {
@@ -407,12 +449,54 @@ public class Coach {
 		Program program = new Program();
 		program.name.set(name);
 		program.segments.set(new ArrayList<Segment>());
+		List<String> rates = new ArrayList<>();
 		for (int s = 0; s < segments.length(); s++) {
-			program.addSegment(toSegment(segments.getJSONObject(s), name, s + 1));
+			JSONObject json = segments.getJSONObject(s);
+			Segment segment = toSegment(json, name, s + 1);
+			program.addSegment(segment);
+
+			// both pace and rate given: keep the rate in the notes
+			if (segment.speed.get() > 0 && positive(json, "strokeRate")) {
+				String rate = Math.round(json.optDouble("strokeRate")) + " spm";
+				if (rates.contains(rate) == false) {
+					rates.add(rate);
+				}
+			}
+		}
+		if (rates.isEmpty() == false && session.notes.contains(rates.get(0).replace(" spm", "")) == false) {
+			session.notes = (session.notes + " Rate " + android.text.TextUtils.join(" / ", rates) + " at pace.").trim();
 		}
 		session.program = program;
+		session.warning = checkRepeats(program);
 
 		return session;
+	}
+
+	private static final java.util.regex.Pattern REPEATS = java.util.regex.Pattern.compile("(\\d+)\\s*[x×]\\s*(\\d+)\\s*(min|m|')?", java.util.regex.Pattern.CASE_INSENSITIVE);
+
+	/**
+	 * Does a name like "8x500 m" or "4x4 min" match the segments.
+	 */
+	static String checkRepeats(Program program) {
+		java.util.regex.Matcher matcher = REPEATS.matcher(program.name.get());
+		if (matcher.find() == false) {
+			return null;
+		}
+		int count = Integer.parseInt(matcher.group(1));
+		int size = Integer.parseInt(matcher.group(2));
+		String unit = matcher.group(3) == null ? "" : matcher.group(3).toLowerCase(Locale.ROOT);
+		boolean minutes = unit.equals("min") || unit.equals("'");
+
+		int found = 0;
+		for (Segment segment : program.getSegments()) {
+			if (minutes ? segment.duration.get() == size * 60 : segment.distance.get() == size) {
+				found++;
+			}
+		}
+		if (found == count || (minutes == false && unit.isEmpty() && found == 0)) {
+			return null;
+		}
+		return found + " × " + size + (minutes ? " min" : " m") + ", not " + count;
 	}
 
 	private static Segment toSegment(JSONObject object, String name, int number) throws PlanException {
@@ -440,13 +524,14 @@ public class Coach {
 			throw new PlanException(where + ": needs a distance, duration, strokes or energy.");
 		}
 
+		// a segment holds one limit only: a pace beats a stroke rate
 		segment.clearLimit();
-		if (positive(object, "strokeRate")) {
-			segment.setStrokeRate(bounded(object, "strokeRate", 10, 60, where));
-		} else if (object.has("split") && object.optString("split", "").trim().length() > 0) {
+		if (object.has("split") && object.optString("split", "").trim().length() > 0) {
 			int seconds = split(object.optString("split"), where);
 			// cm per second
 			segment.setSpeed(Math.round(50000f / seconds));
+		} else if (positive(object, "strokeRate")) {
+			segment.setStrokeRate(bounded(object, "strokeRate", 10, 60, where));
 		} else if (positive(object, "speed")) {
 			segment.setSpeed(bounded(object, "speed", 50, 1000, where));
 		} else if (positive(object, "pulse")) {
@@ -556,8 +641,10 @@ public class Coach {
 		text.append("Rules for the JSON: one program per session, name at most 30 characters. ")
 				.append("difficulty is one of REST, EASY, MEDIUM, HARD, PEAK. ")
 				.append("Each segment has exactly one target: distance (meters), duration (seconds), strokes, or energy (kcal). ")
-				.append("Optionally one limit the app coaches me to stay above: split (per 500 m, \"m:ss\"), strokeRate (strokes/min), pulse (bpm) or power (watts). ")
+				.append("Optionally one limit per segment that the app coaches me to stay above: split (per 500 m, \"m:ss\"), strokeRate (strokes/min), pulse (bpm) or power (watts); if you want both a pace and a rate, give the split and put the rate in notes. ")
 				.append("Write rest intervals as REST segments with a duration. ")
+				.append("Put ALL sessions in that single block, even for a longer plan. ")
+				.append("Make the segments match the name: \"8x500 m\" needs eight 500 m work segments. ")
 				.append("No comments inside the JSON.\n");
 
 		return text.toString();
