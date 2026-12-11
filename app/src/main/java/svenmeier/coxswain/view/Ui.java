@@ -95,13 +95,29 @@ public class Ui {
 	 * Describe the totals of a program, e.g. "4,000 m · 7:00".
 	 */
 	public static String describeTotal(Context context, Program program) {
-		int distance = 0, duration = 0, strokes = 0, energy = 0, rate = 0;
+		int distance = 0, strokes = 0, energy = 0, time = 0;
+		boolean estimated = false;
+		Segment main = null;
 		for (Segment segment : program.getSegments()) {
 			distance += segment.distance.get();
-			duration += segment.duration.get();
 			strokes += segment.strokes.get();
 			energy += segment.energy.get();
-			rate = Math.max(rate, segment.strokeRate.get());
+
+			// time of every segment, estimated where the target is not a duration
+			if (segment.duration.get() > 0) {
+				time += segment.duration.get();
+			} else if (segment.distance.get() > 0 && segment.speed.get() > 0) {
+				time += Math.round(segment.distance.get() * 100f / segment.speed.get());
+				estimated = true;
+			} else {
+				time += segment.asDuration();
+				estimated = true;
+			}
+
+			// the limit of the first hardest segment is the one that matters
+			if (main == null || segment.difficulty.get().ordinal() > main.difficulty.get().ordinal()) {
+				main = segment;
+			}
 		}
 
 		List<String> parts = new ArrayList<>();
@@ -114,17 +130,26 @@ public class Ui {
 		if (energy > 0) {
 			parts.add(String.format(context.getString(R.string.energy_kilocalories), energy));
 		}
-		if (duration > 0) {
-			parts.add(duration(duration));
+		if (time > 0 && (estimated == false || program.getSegmentsCount() > 1)) {
+			parts.add(estimated ? context.getString(R.string.ui_about, duration(time)) : duration(time));
 		}
-		if (rate > 0) {
-			parts.add(context.getString(R.string.ui_rate_minimum, rate));
+		if (main != null) {
+			if (main.speed.get() > 0) {
+				parts.add(context.getString(R.string.ui_split, duration(Math.round(50000f / main.speed.get()))));
+			} else if (main.strokeRate.get() > 0) {
+				parts.add(context.getString(R.string.ui_rate_minimum, main.strokeRate.get()));
+			} else if (main.pulse.get() > 0) {
+				parts.add(context.getString(R.string.ui_pulse_minimum, main.pulse.get()));
+			} else if (main.power.get() > 0) {
+				parts.add(context.getString(R.string.ui_power_minimum, main.power.get()));
+			}
 		}
 		if (parts.isEmpty()) {
 			return context.getString(R.string.ui_no_target);
 		}
 		return join(parts);
 	}
+
 
 	public static String join(List<String> parts) {
 		StringBuilder builder = new StringBuilder();

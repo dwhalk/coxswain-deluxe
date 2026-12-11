@@ -359,6 +359,9 @@
     <string name="effort_5">À fond</string>
     <string name="ui_meters">%s m</string>
     <string name="ui_rate_minimum">≥ %d cpm</string>
+    <string name="ui_about">≈ %s</string>
+    <string name="ui_pulse_minimum">≥ %d bpm</string>
+    <string name="ui_power_minimum">≥ %d W</string>
     <string name="ui_no_target">Sans objectif</string>
     <string name="ui_split">%s /500 m</string>
     <string name="detail_your_best">Votre record</string>
