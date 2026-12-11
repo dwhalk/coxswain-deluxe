@@ -138,6 +138,7 @@ public class CoachActivity extends AbstractActivity {
 		if (coach.getPerWeek() > 0) {
 			parts.add(getResources().getQuantityString(R.plurals.coach_per_week, coach.getPerWeek(), coach.getPerWeek()));
 		}
+		parts.add(getResources().getQuantityString(R.plurals.coach_weeks, coach.getWeeks(), coach.getWeeks()));
 		if (coach.getNotes().length() > 0) {
 			parts.add(coach.getNotes());
 		}
@@ -178,6 +179,13 @@ public class CoachActivity extends AbstractActivity {
 		}
 		frame.addView(perWeek, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
+		final EditText weeks = new EditText(this);
+		weeks.setInputType(InputType.TYPE_CLASS_NUMBER);
+		weeks.setSingleLine();
+		weeks.setHint(R.string.coach_weeks_hint);
+		weeks.setText(String.valueOf(coach.getWeeks()));
+		frame.addView(weeks, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+
 		final EditText notes = new EditText(this);
 		notes.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
 		notes.setHint(R.string.coach_notes_hint);
@@ -193,7 +201,11 @@ public class CoachActivity extends AbstractActivity {
 					public void onClick(DialogInterface dialog, int which) {
 						int count = 0;
 						try {
-							count = Math.max(0, Math.min(14, Integer.parseInt(perWeek.getText().toString().trim())));
+							count = Math.max(0, Math.min(7, Integer.parseInt(perWeek.getText().toString().trim())));
+						} catch (NumberFormatException ignore) {
+						}
+						try {
+							coach.setWeeks(Integer.parseInt(weeks.getText().toString().trim()));
 						} catch (NumberFormatException ignore) {
 						}
 						coach.setGoal(goal.getText().toString(), count, notes.getText().toString());

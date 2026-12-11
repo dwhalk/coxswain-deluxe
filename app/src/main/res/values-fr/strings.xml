@@ -536,6 +536,11 @@
     <string name="home_coach_progress">%1$d sur %2$d faites · ensuite : %3$s</string>
     <string name="home_coach_all_done">Les %d séances sont faites. C’est l’heure du point.</string>
     <string name="coach_import_warning">Claude a écrit %s. Demande-lui de vérifier cette séance.</string>
+    <string name="coach_weeks_hint">Durée du plan en semaines (1–4)</string>
+    <plurals name="coach_weeks">
+        <item quantity="one">Plans sur %d semaine</item>
+        <item quantity="other">Plans sur %d semaines</item>
+    </plurals>
     <plurals name="coach_per_week">
         <item quantity="one">%d séance par semaine</item>
         <item quantity="other">%d séances par semaine</item>

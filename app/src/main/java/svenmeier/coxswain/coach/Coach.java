@@ -59,11 +59,12 @@ public class Coach {
 
 	private static final String GOAL = "goal";
 	private static final String PER_WEEK = "perWeek";
+	private static final String WEEKS = "weeks";
 	private static final String NOTES = "notes";
 	private static final String LAST_CHECK_IN = "lastCheckIn";
 	private static final String PLAN = "plan";
 
-	private static final int MAX_PROGRAMS = 21;
+	private static final int MAX_PROGRAMS = 28;
 	private static final int MAX_SEGMENTS = 40;
 
 	private final SharedPreferences preferences;
@@ -82,6 +83,17 @@ public class Coach {
 
 	public String getNotes() {
 		return preferences.getString(NOTES, "");
+	}
+
+	/**
+	 * Weeks each plan should cover, 1 to 4.
+	 */
+	public int getWeeks() {
+		return Math.max(1, Math.min(4, preferences.getInt(WEEKS, 1)));
+	}
+
+	public void setWeeks(int weeks) {
+		preferences.edit().putInt(WEEKS, Math.max(1, Math.min(4, weeks))).apply();
 	}
 
 	public void setGoal(String goal, int perWeek, String notes) {
@@ -624,11 +636,23 @@ public class Coach {
 		appendRecent(text, workouts, now, date);
 
 		text.append("WHAT I NEED\n");
-		text.append("Update my plan for the time until my next check-in (about a week). Keep it realistic for my recent volume, ")
-				.append("tell me briefly what changed and why, and include warm-up and cool-down.\n\n");
+		int weeks = getWeeks();
+		Calendar tomorrow = Calendar.getInstance();
+		tomorrow.setTimeInMillis(now);
+		tomorrow.add(Calendar.DATE, 1);
+		text.append("Update my plan for the next ").append(weeks == 1 ? "week" : weeks + " weeks")
+				.append(", starting tomorrow (").append(date.format(tomorrow.getTime())).append("). ");
+		if (getPerWeek() > 0) {
+			int total = getPerWeek() * weeks;
+			text.append("I row ").append(getPerWeek()).append(" times per week, so the plan must have exactly ").append(total)
+					.append(" sessions, one program for each. ");
+		} else {
+			text.append("Pick how many sessions per week fit my recent volume and include a program for every one of them. ");
+		}
+		text.append("Keep it realistic for my recent volume, tell me briefly what changed and why, and include warm-up and cool-down.\n\n");
 		text.append("Then give the plan as ONE json code block in exactly this format, so the app can import it:\n");
 		text.append("```json\n");
-		text.append("{\"coxswainPlan\": ").append(FORMAT).append(", \"summary\": \"one or two sentences on this week's focus\",\n");
+		text.append("{\"coxswainPlan\": ").append(FORMAT).append(", \"summary\": \"one or two sentences on this plan's focus\",\n");
 		text.append(" \"programs\": [\n");
 		text.append("  {\"name\": \"Mon · 4x500 m\", \"day\": \"Mon\", \"notes\": \"short coaching cue\", \"segments\": [\n");
 		text.append("    {\"difficulty\": \"EASY\", \"duration\": 600},\n");
@@ -638,12 +662,16 @@ public class Coach {
 		text.append("  ]}\n");
 		text.append(" ]}\n");
 		text.append("```\n");
-		text.append("Rules for the JSON: one program per session, name at most 30 characters. ")
+		text.append("Rules for the JSON: one program per session, in the order I should row them, name at most 30 characters. ");
+		if (weeks > 1) {
+			text.append("Start each name with its week, like \"W2 Mon · 6k\", and set day to the weekday only. ");
+		}
+		text.append("")
 				.append("difficulty is one of REST, EASY, MEDIUM, HARD, PEAK. ")
 				.append("Each segment has exactly one target: distance (meters), duration (seconds), strokes, or energy (kcal). ")
 				.append("Optionally one limit per segment that the app coaches me to stay above: split (per 500 m, \"m:ss\"), strokeRate (strokes/min), pulse (bpm) or power (watts); if you want both a pace and a rate, give the split and put the rate in notes. ")
 				.append("Write rest intervals as REST segments with a duration. ")
-				.append("Put ALL sessions in that single block, even for a longer plan. ")
+				.append("Put ALL sessions in that single block, and count them before you answer. ")
 				.append("Make the segments match the name: \"8x500 m\" needs eight 500 m work segments. ")
 				.append("No comments inside the JSON.\n");
 
