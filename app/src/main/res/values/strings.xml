@@ -554,4 +554,16 @@
     <string name="workout_race_ahead">+%s m ahead</string>
     <string name="workout_race_behind">−%s m behind</string>
     <string name="workout_race_level">Level</string>
+    <string name="history_distance">distance</string>
+    <string name="history_split">/500 m</string>
+    <string name="history_not_in_stats">Not in stats</string>
+    <string name="history_workout_options">Workout options</string>
+    <string name="history_deleted_program">Workout</string>
+    <string name="history_repeat_hint">Same program, race this workout</string>
+    <string name="history_challenge_hint">Race this distance freely</string>
+    <string name="history_include_stats">Include in stats</string>
+    <string name="history_exclude_stats">Exclude from stats</string>
+    <string name="history_stats_hint">Counts in the Stats tab</string>
+    <string name="history_export_hint">TCX, share, calendar, Google Fit</string>
+    <string name="history_delete_hint">Removes it with all details</string>
 </resources>

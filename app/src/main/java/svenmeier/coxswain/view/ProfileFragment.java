@@ -379,7 +379,10 @@ public class ProfileFragment extends Fragment {
 				first = Math.min(first, workout.start.get());
 			}
 		}
-		((TextView) root.findViewById(R.id.profile_total_distance)).setText(getString(R.string.profile_km, Ui.number((int) (distance / 1000))));
+		String unit = Preference.getString(getActivity(), R.string.preference_distance_unit).get();
+		((TextView) root.findViewById(R.id.profile_total_distance)).setText(unit == null || "m".equals(unit)
+				? getString(R.string.profile_km, Ui.number((int) (distance / 1000)))
+				: svenmeier.coxswain.rower.Distance.m(getActivity(), (int) Math.min(Integer.MAX_VALUE, distance)).formatted());
 		((TextView) root.findViewById(R.id.profile_total_duration)).setText(duration < 100 * 3600 ? Ui.duration((int) duration) : getString(R.string.profile_hours, duration / 3600));
 		((TextView) root.findViewById(R.id.profile_total_count)).setText(String.valueOf(workouts.size()));
 		((TextView) root.findViewById(R.id.profile_since)).setText(first == Long.MAX_VALUE ? getString(R.string.profile_no_workouts)

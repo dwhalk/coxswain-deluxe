@@ -362,7 +362,7 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 			}
 		}
 
-		((TextView) root.findViewById(R.id.home_week_distance)).setText(Ui.number(distance));
+		((TextView) root.findViewById(R.id.home_week_distance)).setText(svenmeier.coxswain.rower.Distance.m(getActivity(), distance).formatted());
 		((TextView) root.findViewById(R.id.home_week_duration)).setText(Ui.duration(duration));
 		((TextView) root.findViewById(R.id.home_week_count)).setText(String.valueOf(count));
 		((TextView) root.findViewById(R.id.home_week_range)).setText(DateUtils.formatDateRange(getActivity(), from, to - 1,
@@ -414,7 +414,7 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 			String when = DateUtils.getRelativeTimeSpanString(last.start.get(), System.currentTimeMillis(), DateUtils.DAY_IN_MILLIS).toString();
 			lastTitle.setText(getString(R.string.home_last_workout, last.programName(getString(R.string.preset_free_row)), when));
 			List<String> parts = new ArrayList<>();
-			parts.add(Ui.meters(getActivity(), last.distance.get()));
+			parts.add(svenmeier.coxswain.rower.Distance.m(getActivity(), last.distance.get()).formatted());
 			parts.add(Ui.duration(last.duration.get()));
 			if (last.distance.get() > 0) {
 				parts.add(getString(R.string.ui_split, Ui.duration(Math.round(last.duration.get() * 500f / last.distance.get()))));

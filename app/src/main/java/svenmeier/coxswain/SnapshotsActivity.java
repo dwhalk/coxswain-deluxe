@@ -90,10 +90,12 @@ public class SnapshotsActivity extends AbstractActivity implements CompoundButto
 
         setContentView(R.layout.layout_snapshots);
 
+        this.<TextView>findViewById(R.id.snapshots_title).setText(workout.programName(getString(R.string.history_deleted_program)));
+
         chartView = findViewById(R.id.chart);
         chartView.setScaleYEnabled(false);
         chartView.getDescription().setEnabled(false);
-        chartView.getLegend().setTextColor(ContextCompat.getColor(this, R.color.design_default_color_primary));
+        chartView.getLegend().setTextColor(svenmeier.coxswain.view.Ui.color(this, R.attr.cx_text));
         chartView.getLegend().setTextSize(LEGEND_TEXT_SIZE);
         chartView.getLegend().setHorizontalAlignment(Legend.LegendHorizontalAlignment.CENTER);
         chartView.getLegend().setVerticalAlignment(Legend.LegendVerticalAlignment.BOTTOM);
@@ -230,7 +232,7 @@ public class SnapshotsActivity extends AbstractActivity implements CompoundButto
     }
 
     private void summary(int duration, int distance, int powerSum, int strokeRateSum) {
-        this.<TextView>findViewById(R.id.snapshots_distance).setText(Distance.m(this, distance).formatted().replace(" ", "\u0009\u0009"));
+        this.<TextView>findViewById(R.id.snapshots_distance).setText(Distance.m(this, distance).formatted());
         this.<TextView>findViewById(R.id.snapshots_duration).setText(Duration.seconds(this, duration).formatted());
         this.<TextView>findViewById(R.id.snapshots_energy).setText(Energy.kcal(this, workout.energy.get()).formatted());
         this.<TextView>findViewById(R.id.snapshots_strokes).setText(Stroke.count(this, workout.strokes.get()).formatted());

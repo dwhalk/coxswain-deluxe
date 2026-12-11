@@ -365,7 +365,7 @@ public class PerformanceFragment extends Fragment implements Gym.Listener {
             @Override
             public void prepare(MenuItem item) {
                 item.setTitle(R.string.action_day);
-                item.setIcon(R.drawable.baseline_today_white_24);
+                item.setIcon(R.drawable.ic_cx_day);
             }
 
             @Override
@@ -395,7 +395,7 @@ public class PerformanceFragment extends Fragment implements Gym.Listener {
             @Override
             public void prepare(MenuItem item) {
                 item.setTitle(R.string.action_week);
-                item.setIcon(R.drawable.baseline_week_white_24);
+                item.setIcon(R.drawable.ic_cx_week);
             }
 
             @Override
@@ -427,7 +427,7 @@ public class PerformanceFragment extends Fragment implements Gym.Listener {
             @Override
             public void prepare(MenuItem item) {
                 item.setTitle(R.string.action_month);
-                item.setIcon(R.drawable.baseline_month_white_24);
+                item.setIcon(R.drawable.ic_cx_month);
             }
 
             @Override
