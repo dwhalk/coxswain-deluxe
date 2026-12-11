@@ -166,6 +166,12 @@
             android:theme="@style/DialogTheme">
         </activity>
 
+        <activity
+            android:name=".CrashActivity"
+            android:process=":crash"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Material.Light"/>
+
         <service
             android:name=".GymService"
             android:enabled="true"

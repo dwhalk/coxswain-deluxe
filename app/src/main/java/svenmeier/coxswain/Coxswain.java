@@ -13,6 +13,8 @@ import androidx.preference.PreferenceManager;
 
 import java.io.File;
 
+import propoid.db.Reference;
+
 /**
  */
 public class Coxswain extends Application {
@@ -52,6 +54,15 @@ public class Coxswain extends Application {
 	@Override
 	public void onCreate() {
 		super.onCreate();
+
+		if (CrashActivity.isCrashProcess()) {
+			// only showing a crash report, don't start the app
+			return;
+		}
+		CrashActivity.install(this);
+
+		// change notifications must use the authority of our own GymContentProvider
+		Reference.setAuthority(getPackageName() + ".gym");
 
 		PreferenceManager.setDefaultValues(this, R.xml.preferences, true);
 

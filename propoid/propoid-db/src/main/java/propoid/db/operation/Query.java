@@ -30,6 +30,7 @@ import propoid.core.Propoid;
 import propoid.db.Match;
 import propoid.db.Order;
 import propoid.db.Range;
+import propoid.db.Reference;
 import propoid.db.References;
 import propoid.db.Repository;
 import propoid.db.RepositoryException;
@@ -544,7 +545,6 @@ public class Query extends Operation {
 	}
 
 	public static Uri getUri(Class<? extends Propoid> type) {
-		String packageName = type.getPackage().getName();
-		return Uri.parse(String.format("propoid://%s/%s", packageName, type.getSimpleName()));
+		return Uri.parse(Reference.base(type));
 	}
 }
