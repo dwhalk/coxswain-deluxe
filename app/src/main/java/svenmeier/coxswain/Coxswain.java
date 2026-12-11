@@ -53,6 +53,12 @@ public class Coxswain extends Application {
 	public void onCreate() {
 		super.onCreate();
 
+		if (CrashActivity.isCrashProcess()) {
+			// only showing a crash report, don't start the app
+			return;
+		}
+		CrashActivity.install(this);
+
 		PreferenceManager.setDefaultValues(this, R.xml.preferences, true);
 
 		gym = Gym.instance(this);
