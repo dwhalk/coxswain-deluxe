@@ -39,6 +39,10 @@ public class CrashActivity extends Activity {
 			@Override
 			public void uncaughtException(Thread thread, Throwable throwable) {
 				try {
+					Diagnostics.log("CRASH in thread " + thread.getName(), throwable);
+				} catch (Throwable ignored) {
+				}
+				try {
 					Intent intent = new Intent(context, CrashActivity.class);
 					intent.putExtra(EXTRA_REPORT, report(context, thread, throwable));
 					intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
@@ -71,6 +75,9 @@ public class CrashActivity extends Activity {
 		writer.println("Thread " + thread.getName());
 		writer.println();
 		throwable.printStackTrace(writer);
+		writer.println();
+		writer.println("---- recent diagnostics ----");
+		writer.println(Diagnostics.tail(16 * 1024));
 		writer.flush();
 
 		return text.toString();

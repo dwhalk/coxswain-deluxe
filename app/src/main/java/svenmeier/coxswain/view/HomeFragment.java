@@ -151,6 +151,7 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 			@Override
 			protected void onLookup(List<Program> propoids) {
 				programs = new ArrayList<>(propoids);
+				svenmeier.coxswain.Diagnostics.log("home programs loaded: " + programs.size());
 				updatePrograms();
 			}
 		};
@@ -160,6 +161,7 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 			@Override
 			protected void onLookup(List<Workout> propoids) {
 				workouts = new ArrayList<>(propoids);
+				svenmeier.coxswain.Diagnostics.log("home workouts loaded: " + workouts.size());
 				updateWeek();
 			}
 		};
@@ -498,6 +500,12 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 				})
 				;
 		addMock(sheet, activity);
+		sheet.add(R.string.diagnostics_share, getString(R.string.diagnostics_share_hint), new Runnable() {
+			@Override
+			public void run() {
+				svenmeier.coxswain.Diagnostics.share(activity);
+			}
+		});
 		sheet.add(R.string.action_help, getString(R.string.more_help_hint), new Runnable() {
 					@Override
 					public void run() {

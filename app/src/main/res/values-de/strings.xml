@@ -471,4 +471,6 @@
     <string name="history_stats_hint">Zählt im Statistik-Tab</string>
     <string name="history_export_hint">TCX, teilen, Kalender, Google Fit</string>
     <string name="history_delete_hint">Entfernt es mit allen Details</string>
+    <string name="diagnostics_share">Diagnoseprotokoll teilen</string>
+    <string name="diagnostics_share_hint">Was die App getan hat, zur Fehlersuche</string>
 </resources>

@@ -126,6 +126,17 @@ public class Gym {
     }
 
     void initialize() {
+        Diagnostics.log("gym initialize");
+        try {
+            initializeLogged();
+            Diagnostics.log("gym initialized, programs " + getPrograms().count() + ", workouts " + getAllWorkouts().count());
+        } catch (RuntimeException | Error ex) {
+            Diagnostics.log("gym initialize failed", ex);
+            throw ex;
+        }
+    }
+
+    private void initializeLogged() {
         // programs cascade to their segments
         ((DefaultCascading) repository.cascading).setCascaded(new Program().segments);
 
@@ -145,6 +156,7 @@ public class Gym {
      * Programs of the user (with no preset) are never touched.
      */
     private void ensurePresets() {
+        Diagnostics.log("ensure presets");
         java.util.Set<String> existing = new java.util.HashSet<>();
         for (Program program : repository.query(new Program()).list()) {
             if (program.preset.get() != null) {
@@ -153,6 +165,7 @@ public class Gym {
         }
         for (Presets.Preset preset : Presets.all()) {
             if (existing.contains(preset.key) == false) {
+                Diagnostics.log("insert preset " + preset.key);
                 repository.insert(preset.create(context));
             }
         }
@@ -342,6 +355,7 @@ public class Gym {
     }
 
     public void deselect() {
+        Diagnostics.log("deselect");
         if (current != null) {
             Export.start(context, current);
         }
@@ -359,6 +373,7 @@ public class Gym {
     }
 
     public void select(Program program) {
+        Diagnostics.log("select " + (program == null ? null : program.name.get()));
         this.pace = null;
         this.program = program;
 
@@ -516,6 +531,7 @@ public class Gym {
      * @param connecting is a rower still connecting
      */
     public void setConnection(String name, boolean connecting) {
+        Diagnostics.log("connection " + name + (connecting ? " (connecting)" : ""));
         this.connection = name;
         this.connecting = connecting;
 
@@ -555,6 +571,7 @@ public class Gym {
      * Race a previous workout of a program, i.e. use it as pace boat.
      */
     public void race(Program program, Workout best) {
+        Diagnostics.log("race " + (program == null ? null : program.name.get()));
         this.pace = best;
         this.program = program;
 

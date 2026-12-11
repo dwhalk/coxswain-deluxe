@@ -314,6 +314,12 @@ public class ProfileFragment extends Fragment {
 				activity.importFile();
 			}
 		});
+		row(app, getString(R.string.diagnostics_share), getString(R.string.diagnostics_share_hint), null, new Runnable() {
+			@Override
+			public void run() {
+				svenmeier.coxswain.Diagnostics.share(getActivity());
+			}
+		});
 		row(app, getString(R.string.action_help), getString(R.string.more_help_hint), null, new Runnable() {
 			@Override
 			public void run() {

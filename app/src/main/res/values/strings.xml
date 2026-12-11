@@ -566,4 +566,6 @@
     <string name="history_stats_hint">Counts in the Stats tab</string>
     <string name="history_export_hint">TCX, share, calendar, Google Fit</string>
     <string name="history_delete_hint">Removes it with all details</string>
+    <string name="diagnostics_share">Share diagnostic log</string>
+    <string name="diagnostics_share_hint">What the app did, to troubleshoot problems</string>
 </resources>

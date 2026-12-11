@@ -74,6 +74,18 @@ public class MainActivity extends AbstractActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        getSupportFragmentManager().registerFragmentLifecycleCallbacks(new androidx.fragment.app.FragmentManager.FragmentLifecycleCallbacks() {
+            @Override
+            public void onFragmentViewCreated(@NonNull androidx.fragment.app.FragmentManager fm, @NonNull androidx.fragment.app.Fragment f, @NonNull View v, Bundle savedInstanceState) {
+                Diagnostics.log(f.getClass().getSimpleName() + " view created");
+            }
+
+            @Override
+            public void onFragmentResumed(@NonNull androidx.fragment.app.FragmentManager fm, @NonNull androidx.fragment.app.Fragment f) {
+                Diagnostics.log(f.getClass().getSimpleName() + " resumed");
+            }
+        }, true);
+
         gym = Gym.instance(this);
 
         setContentView(R.layout.layout_main);
@@ -144,6 +156,7 @@ public class MainActivity extends AbstractActivity {
      * Show one of the tabs, keeping the others alive but hidden.
      */
     private void showTab(int id) {
+        Diagnostics.log("show tab " + getResources().getResourceEntryName(id));
         this.tab = id;
 
         FragmentManager manager = getSupportFragmentManager();

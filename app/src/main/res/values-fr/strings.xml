@@ -471,4 +471,6 @@
     <string name="history_stats_hint">Compte dans l\'onglet Stats</string>
     <string name="history_export_hint">TCX, partager, agenda, Google Fit</string>
     <string name="history_delete_hint">Le supprime avec tous les détails</string>
+    <string name="diagnostics_share">Partager le journal de diagnostic</string>
+    <string name="diagnostics_share_hint">Ce que l\'application a fait, pour le dépannage</string>
 </resources>
