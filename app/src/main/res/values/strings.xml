@@ -653,4 +653,24 @@
     <string name="home_today_start">Start %s</string>
     <string name="coach_today">Today</string>
     <string name="home_coming_up">Coming up</string>
+    <string name="home_manual">Log a row manually</string>
+    <string name="home_manual_hint">Rower not connecting? Enter time and meters.</string>
+    <string name="manual_title">Log a row</string>
+    <string name="manual_message">Enter your time and distance from the monitor. Split, strokes and calories are estimated.</string>
+    <string name="manual_time">Time</string>
+    <string name="manual_time_hint">mm:ss</string>
+    <string name="manual_meters">Meters</string>
+    <string name="manual_meters_hint">5000</string>
+    <string name="manual_rate">Stroke rate (optional)</string>
+    <string name="manual_rate_hint">Blank = estimated</string>
+    <string name="manual_program">Program</string>
+    <string name="manual_when">When</string>
+    <string name="manual_save">Save row</string>
+    <string name="manual_hint">Time like 32:10 (or 1:02:30), distance in meters.</string>
+    <string name="manual_implausible">That pace doesn’t look like rowing. Check time and meters.</string>
+    <string name="manual_spm">%d spm</string>
+    <string name="manual_strokes">%d strokes</string>
+    <string name="manual_saved">Row saved</string>
+    <string name="manual_failed">Saving the row failed</string>
+    <string name="manual_future">That time is in the future.</string>
 </resources>

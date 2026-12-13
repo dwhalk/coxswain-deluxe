@@ -254,13 +254,19 @@ public class Coach {
 			programs.put(Row.getID(program), program);
 		}
 
+		// rows count from the first day of the plan, e.g. a row logged by hand after the import
+		Calendar first = Calendar.getInstance();
+		first.setTimeInMillis(plan.checkIn > 0 ? plan.checkIn : plan.imported);
+		startOfDay(first);
+		long since = first.getTimeInMillis();
+
 		List<Session> found = new ArrayList<>();
 		for (Session session : plan.sessions) {
 			session.program = programs.get(session.programId);
 			if (session.program != null) {
 				propoid.db.Match<Workout> match = gym.getWorkouts(session.program);
 				Workout last = match.first(Order.descending(match.getPrototype().start));
-				if (last != null && last.start.get() != null && last.start.get() >= plan.imported) {
+				if (last != null && last.start.get() != null && last.start.get() >= since) {
 					session.rowed = last.start.get();
 				}
 				found.add(session);

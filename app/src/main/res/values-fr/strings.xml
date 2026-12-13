@@ -558,4 +558,24 @@
     <string name="home_today_start">Démarrer %s</string>
     <string name="coach_today">Aujourd’hui</string>
     <string name="home_coming_up">À venir</string>
+    <string name="home_manual">Saisir une séance à la main</string>
+    <string name="home_manual_hint">Rameur non connecté ? Saisis le temps et les mètres.</string>
+    <string name="manual_title">Saisir une séance</string>
+    <string name="manual_message">Saisis le temps et la distance affichés sur le moniteur. Le split, les coups et les calories sont estimés.</string>
+    <string name="manual_time">Temps</string>
+    <string name="manual_time_hint">mm:ss</string>
+    <string name="manual_meters">Mètres</string>
+    <string name="manual_meters_hint">5000</string>
+    <string name="manual_rate">Cadence (facultatif)</string>
+    <string name="manual_rate_hint">Vide = estimée</string>
+    <string name="manual_program">Programme</string>
+    <string name="manual_when">Quand</string>
+    <string name="manual_save">Enregistrer</string>
+    <string name="manual_hint">Temps comme 32:10 (ou 1:02:30), distance en mètres.</string>
+    <string name="manual_implausible">Cette allure ne ressemble pas à de l’aviron. Vérifie le temps et les mètres.</string>
+    <string name="manual_spm">%d cpm</string>
+    <string name="manual_strokes">%d coups</string>
+    <string name="manual_saved">Séance enregistrée</string>
+    <string name="manual_failed">L’enregistrement a échoué</string>
+    <string name="manual_future">Ce moment est dans le futur.</string>
 </resources>

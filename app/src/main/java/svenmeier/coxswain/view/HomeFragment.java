@@ -142,6 +142,18 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 			}
 		});
 
+		root.findViewById(R.id.home_manual).setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View v) {
+				new ManualRow(getActivity(), gym, programs, planSessions).onSaved(new Runnable() {
+					@Override
+					public void run() {
+						loadCoach();
+					}
+				}).show();
+			}
+		});
+
 		root.findViewById(R.id.home_today_details).setOnClickListener(new View.OnClickListener() {
 			@Override
 			public void onClick(View v) {

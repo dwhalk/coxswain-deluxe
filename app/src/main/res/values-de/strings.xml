@@ -558,4 +558,24 @@
     <string name="home_today_start">%s starten</string>
     <string name="coach_today">Heute</string>
     <string name="home_coming_up">Als Nächstes</string>
+    <string name="home_manual">Einheit von Hand eintragen</string>
+    <string name="home_manual_hint">Keine Verbindung zum Ruderer? Zeit und Meter eingeben.</string>
+    <string name="manual_title">Einheit eintragen</string>
+    <string name="manual_message">Gib Zeit und Strecke vom Monitor ein. Split, Schläge und Kalorien werden geschätzt.</string>
+    <string name="manual_time">Zeit</string>
+    <string name="manual_time_hint">mm:ss</string>
+    <string name="manual_meters">Meter</string>
+    <string name="manual_meters_hint">5000</string>
+    <string name="manual_rate">Schlagzahl (optional)</string>
+    <string name="manual_rate_hint">Leer = geschätzt</string>
+    <string name="manual_program">Programm</string>
+    <string name="manual_when">Wann</string>
+    <string name="manual_save">Speichern</string>
+    <string name="manual_hint">Zeit wie 32:10 (oder 1:02:30), Strecke in Metern.</string>
+    <string name="manual_implausible">Dieses Tempo passt nicht zum Rudern. Prüfe Zeit und Meter.</string>
+    <string name="manual_spm">%d SPM</string>
+    <string name="manual_strokes">%d Schläge</string>
+    <string name="manual_saved">Einheit gespeichert</string>
+    <string name="manual_failed">Speichern fehlgeschlagen</string>
+    <string name="manual_future">Dieser Zeitpunkt liegt in der Zukunft.</string>
 </resources>
