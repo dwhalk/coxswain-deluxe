@@ -41,6 +41,7 @@ import svenmeier.coxswain.gym.Program;
 import svenmeier.coxswain.gym.Segment;
 import svenmeier.coxswain.gym.Snapshot;
 import svenmeier.coxswain.gym.Workout;
+import svenmeier.coxswain.view.S4Panel;
 import svenmeier.coxswain.view.BindingDialogFragment;
 import svenmeier.coxswain.view.BindingView;
 import svenmeier.coxswain.view.LevelView;
@@ -136,6 +137,7 @@ public class WorkoutActivity extends AbstractActivity implements View.OnSystemUi
 	 */
 	private void inflate() {
 		setContentView(R.layout.layout_workout);
+		S4Panel.attach(this);
 		segmentsView = findViewById(R.id.workout_segments);
 		segmentsView.setData(new SegmentsData(gym.program));
 		progressView = findViewById(R.id.workout_progress);

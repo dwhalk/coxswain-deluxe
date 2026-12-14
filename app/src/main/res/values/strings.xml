@@ -647,4 +647,97 @@
         <item quantity="one">Import plan with %d session?</item>
         <item quantity="other">Import plan with %d sessions?</item>
     </plurals>
+    <string name="home_today_overline">Today · training plan</string>
+    <string name="home_today_done">Done today ✓</string>
+    <string name="home_today_details">Details &amp; race</string>
+    <string name="home_today_start">Start %s</string>
+    <string name="coach_today">Today</string>
+    <string name="home_coming_up">Coming up</string>
+    <string name="home_manual">Log a row manually</string>
+    <string name="home_manual_hint">Rower not connecting? Enter time and meters.</string>
+    <string name="manual_title">Log a row</string>
+    <string name="manual_message">Enter your time and distance from the monitor. Split, strokes and calories are estimated.</string>
+    <string name="manual_time">Time</string>
+    <string name="manual_time_hint">mm:ss</string>
+    <string name="manual_meters">Meters</string>
+    <string name="manual_meters_hint">5000</string>
+    <string name="manual_rate">Stroke rate (optional)</string>
+    <string name="manual_rate_hint">Blank = estimated</string>
+    <string name="manual_program">Program</string>
+    <string name="manual_when">When</string>
+    <string name="manual_save">Save row</string>
+    <string name="manual_hint">Time like 32:10 (or 1:02:30), distance in meters.</string>
+    <string name="manual_implausible">That pace doesn’t look like rowing. Check time and meters.</string>
+    <string name="manual_spm">%d spm</string>
+    <string name="manual_strokes">%d strokes</string>
+    <string name="manual_saved">Row saved</string>
+    <string name="manual_failed">Saving the row failed</string>
+    <string name="manual_future">That time is in the future.</string>
+    <string name="preference_s4_record" translatable="false">preference_s4_record</string>
+    <string name="s4_record">Record S4 data</string>
+    <string name="s4_record_hint">Saves everything the rower sends, to check the app against the monitor. Starts with the next connection.</string>
+    <string name="s4_record_share">Share S4 recordings</string>
+    <string name="s4_record_none">No recordings yet</string>
+    <string name="s4_record_delete">Delete S4 recordings</string>
+    <string name="s4_record_delete_confirm">Delete</string>
+    <string name="s4_panel_waiting">Recording on · waiting for the S4…</string>
+    <string name="s4_panel_expand">tap to show</string>
+    <string name="s4_note">Note S4 display</string>
+    <string name="s4_note_title">What does the S4 show?</string>
+    <string name="s4_note_message">Type what the monitor shows right now. Leave out what isn\'t on the display.</string>
+    <string name="s4_note_meters">Meters</string>
+    <string name="s4_note_time">Time (h:mm:ss)</string>
+    <string name="s4_note_rate">Stroke rate</string>
+    <string name="s4_note_split">Split /500 m (m:ss)</string>
+    <string name="s4_note_watts">Watts</string>
+    <string name="s4_note_kcal">Calories</string>
+    <string name="s4_note_other">Anything else</string>
+    <string name="s4_note_save">Save</string>
+    <string name="s4_noted">Noted in the recording</string>
+    <plurals name="s4_record_count">
+        <item quantity="one">%d recording</item>
+        <item quantity="other">%d recordings</item>
+    </plurals>
+    <string name="preference_audio_coach" translatable="false">preference_audio_coach</string>
+    <string name="preference_audio_coach_voice" translatable="false">preference_audio_coach_voice</string>
+    <string name="preference_audio_coach_gap" translatable="false">preference_audio_coach_gap</string>
+    <string name="preference_audio_coach_robot" translatable="false">preference_audio_coach_robot</string>
+    <string name="preference_audio_coach_preview" translatable="false">preference_audio_coach_preview</string>
+    <string name="preference_audio_coach_title">Voice coaching</string>
+    <string name="preference_audio_coach_summary">Encouraging cues when a segment has a target split or you race a previous workout</string>
+    <string name="preference_audio_coach_voice_title">Coaching voice</string>
+    <string name="preference_audio_coach_gap_title">Say the gap</string>
+    <string name="preference_audio_coach_gap_summary">E.g. \"3 seconds slow\" before a cue</string>
+    <string name="preference_audio_coach_robot_title">Robot voice</string>
+    <string name="preference_audio_coach_robot_summary">Lower and a little slower, for the cues only</string>
+    <string name="preference_audio_coach_preview_title">Preview coaching cues</string>
+    <string name="preference_audio_coach_preview_summary">Listen to every cue of every voice</string>
+    <string name="coach_voice_profile">As in Profile</string>
+    <string name="coach_voice_neutral">Neutral</string>
+    <string name="coach_situation_slow">Behind the target split</string>
+    <string name="coach_situation_on">On the target split</string>
+    <string name="coach_situation_fast">Ahead of the target split</string>
+    <string name="coach_situation_race_behind">Behind the race</string>
+    <string name="coach_situation_race_level">Neck and neck</string>
+    <string name="coach_situation_race_ahead">Beating the race</string>
+    <string name="coach_preview_hint">Tap a cue to hear it as you would while rowing.</string>
+    <string name="coach_preview_gaps">Gaps, said before a cue</string>
+    <string name="coach_preview_random">Play a random cue</string>
+    <string name="coach_preview_no_voice">Text to speech is not available on this phone</string>
+    <plurals name="coach_gap_slow">
+        <item quantity="one">%d second slow</item>
+        <item quantity="other">%d seconds slow</item>
+    </plurals>
+    <plurals name="coach_gap_fast">
+        <item quantity="one">%d second fast</item>
+        <item quantity="other">%d seconds fast</item>
+    </plurals>
+    <plurals name="coach_gap_behind">
+        <item quantity="one">%d meter behind</item>
+        <item quantity="other">%d meters behind</item>
+    </plurals>
+    <plurals name="coach_gap_ahead">
+        <item quantity="one">%d meter ahead</item>
+        <item quantity="other">%d meters ahead</item>
+    </plurals>
 </resources>

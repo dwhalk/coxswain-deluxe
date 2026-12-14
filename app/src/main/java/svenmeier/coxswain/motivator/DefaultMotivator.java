@@ -30,6 +30,9 @@ import svenmeier.coxswain.Gym;
 import svenmeier.coxswain.R;
 import svenmeier.coxswain.gym.Difficulty;
 import svenmeier.coxswain.gym.Measurement;
+import svenmeier.coxswain.gym.Workout;
+import svenmeier.coxswain.gym.Snapshot;
+import svenmeier.coxswain.gym.Segment;
 
 /**
  */
@@ -54,12 +57,16 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
 
     private Event pending;
 
+    private final Preference<Boolean> coachPreference;
+
     private List<Analyser> analysers = new ArrayList<>();
 
     public DefaultMotivator(Context context) {
         this.context = context;
 
         this.gym = Gym.instance(context);
+
+        this.coachPreference = Preference.getBoolean(context, R.string.preference_audio_coach).fallback(true);
 
         speech = new TextToSpeech(context, this);
         speech.setOnUtteranceCompletedListener(new TextToSpeech.OnUtteranceCompletedListener() {
@@ -78,6 +85,7 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
         analysers.add(new Finish());
         analysers.add(new Change());
         analysers.add(new Limit());
+        analysers.add(new Coaching());
     }
 
     @Override
@@ -109,6 +117,15 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
         parameters.put(TextToSpeech.Engine.KEY_PARAM_UTTERANCE_ID, "spoken" + spoken);
 
         speech.speak(text, TextToSpeech.QUEUE_ADD, parameters);
+    }
+
+    /**
+     * Speak a coaching cue, in the robot voice if wanted.
+     */
+    private void speakCoach(String text) {
+        CoachCues.voiceOf(speech, CoachCues.robot(context));
+        speak(text);
+        CoachCues.voiceOf(speech, false);
     }
 
     private void pause() {
@@ -273,6 +290,11 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
                 return;
             }
 
+            if (coachPreference.get() && progress.segment.speed.get() > 0 && progress.segment.strokeRate.get() == 0) {
+                // the coach takes care of the split
+                return;
+            }
+
             if (progress.inLimit()) {
                 underLimitSince = -1;
             } else {
@@ -294,6 +316,180 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
 
         public void reset() {
             underLimitSince = -1;
+        }
+    }
+
+    /**
+     * Encouraging cues when a segment has a target split, or when racing a previous workout.
+     */
+    private class Coaching extends Analyser {
+
+        /**
+         * Seconds at the start of a segment without cues, the segment is announced and the pace settles.
+         */
+        private static final int SETTLE = 15;
+
+        /**
+         * Seconds a new situation has to last before it is announced.
+         */
+        private static final int STABLE = 4;
+
+        private Preference<Boolean> gapPreference = Preference.getBoolean(context, R.string.preference_audio_coach_gap).fallback(true);
+
+        private CoachCues cues;
+
+        private int second = -1;
+
+        private float speed;
+
+        private int segmentStart;
+
+        private CoachCues.Situation situation;
+
+        private int situationSince;
+
+        private CoachCues.Situation spoken;
+
+        private int spokenAt = -1000;
+
+        private Workout racing;
+
+        private volatile int[] raceDistances;
+
+        @Override
+        public void init() {
+            cues = new CoachCues(context, CoachCues.voice(context));
+        }
+
+        @Override
+        public void analyse(Event event, Measurement measurement, Gym.Progress progress) {
+            if (coachPreference.get() == false) {
+                return;
+            }
+
+            if (gym.pace != racing) {
+                loadRace(gym.pace);
+            }
+
+            if (event != Event.ACKNOWLEDGED || progress == null) {
+                return;
+            }
+
+            Segment segment = progress.segment;
+            if (segment.difficulty.get() == Difficulty.REST) {
+                return;
+            }
+
+            int now = measurement.getDuration();
+            if (now == second) {
+                return;
+            }
+            second = now;
+
+            int current = measurement.getSpeed();
+            if (current <= 0) {
+                return;
+            }
+            speed = (speed <= 0) ? current : (speed * 0.8f + current * 0.2f);
+
+            CoachCues.Situation next;
+            int gap;
+            if (racing != null) {
+                int delta = measurement.getDistance() - paceAt(now);
+                next = CoachCues.race(delta);
+                gap = Math.abs(delta);
+            } else if (segment.speed.get() > 0) {
+                float target = 50000f / segment.speed.get();
+                float split = 50000f / speed;
+                next = CoachCues.split(target, split);
+                gap = Math.round(Math.abs(split - target));
+            } else {
+                return;
+            }
+
+            if (next != situation) {
+                situation = next;
+                situationSince = now;
+            }
+
+            if (now - segmentStart < SETTLE || now - situationSince < STABLE) {
+                return;
+            }
+
+            int wait;
+            if (situation != spoken) {
+                wait = 12;
+            } else if (situation == CoachCues.Situation.ON_PACE || situation == CoachCues.Situation.RACE_LEVEL) {
+                wait = 45;
+            } else {
+                wait = 30;
+            }
+            if (now - spokenAt < wait) {
+                return;
+            }
+
+            StringBuilder text = new StringBuilder();
+            String gapText = gapPreference.get() ? CoachCues.gap(context, situation, gap) : null;
+            if (gapText != null) {
+                text.append(gapText).append(". ");
+            }
+            text.append(cues.next(situation));
+
+            speakCoach(text.toString());
+            spoken = situation;
+            spokenAt = now;
+        }
+
+        /**
+         * Meters of the pace boat after the given seconds.
+         */
+        private int paceAt(int seconds) {
+            int[] distances = raceDistances;
+            if (distances != null && distances.length > 0) {
+                int index = Math.min(Math.max(seconds - 1, 0), distances.length - 1);
+                return seconds <= 0 ? 0 : distances[index];
+            }
+
+            // no details (yet), assume an even pace
+            Workout pace = racing;
+            if (pace == null || pace.duration.get() <= 0) {
+                return 0;
+            }
+            return (int) Math.min((long) pace.distance.get(), (long) pace.distance.get() * seconds / pace.duration.get());
+        }
+
+        private void loadRace(final Workout pace) {
+            racing = pace;
+            raceDistances = null;
+
+            if (pace == null) {
+                return;
+            }
+
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        List<Snapshot> snapshots = new ArrayList<>(gym.getSnapshots(pace).list());
+                        int[] distances = new int[snapshots.size()];
+                        for (int s = 0; s < distances.length; s++) {
+                            distances[s] = snapshots.get(s).distance.get();
+                        }
+                        if (racing == pace) {
+                            raceDistances = distances;
+                        }
+                    } catch (Exception ex) {
+                        // keep the even pace
+                    }
+                }
+            }).start();
+        }
+
+        @Override
+        public void reset() {
+            segmentStart = Math.max(second, 0);
+            situation = null;
+            spoken = null;
         }
     }
 }

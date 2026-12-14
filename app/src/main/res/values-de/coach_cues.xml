@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Voice coaching cues, one array per voice and situation. Generated, keep the arrays in step across languages. -->
+<resources>
+    <string-array name="coach_male_slow">
+        <item>Komm schon, Großer. Der Split wartet auf dich.</item>
+        <item>Tempo zu niedrig. Leg zu, Chef.</item>
+        <item>Meine Sensoren melden zu wenig Einsatz. Ändere das, Champion.</item>
+        <item>Etwas mehr Beine, Großer. Du hast genug davon.</item>
+        <item>Komm schon, Großer. Das Wasser bewegt sich nicht von allein.</item>
+        <item>Der Split rutscht weg. Hol ihn zurück, Chef.</item>
+        <item>Warnung. Tempo unter Ziel. Großer-Modus empfohlen.</item>
+        <item>Du kannst mehr als diesen Split, mein Herr. Ich kenne deine Daten.</item>
+        <item>Druck, Großer. Zeig dem Schwungrad, wer der Boss ist.</item>
+        <item>Berechnung läuft. Ergebnis: Du kannst schneller. Mach es, Champion.</item>
+        <item>Komm schon, Bruder. Mit den Beinen ziehen, nicht mit den Gefühlen.</item>
+        <item>Der Ziel-Split ist einsam, Großer. Besuch ihn mal.</item>
+        <item>Leg zu, König. Deine Krone rutscht.</item>
+        <item>Piep. Das war das Geräusch von dir, wie du zurückfällst. Druck.</item>
+        <item>Mehr Kraft, Großer. Stell dir vor, das Rudergerät hat deine Mutter beleidigt.</item>
+        <item>Tempo-Check fehlgeschlagen. Bitte mehr Mühe geben, mein Herr.</item>
+        <item>Komm schon, Bruder. Ein guter Schlag, dann noch einer.</item>
+        <item>Dein Split hat angerufen. Er will dich zurück, Großer.</item>
+        <item>Beine, dann Rücken, dann Arme. Dann schneller, Champion.</item>
+        <item>Ich glaube an dich, Großer. Meine Programmierung verlangt das, aber trotzdem.</item>
+        <item>Du ruderst wie am Sonntag, Großer. Es ist nicht Sonntag.</item>
+        <item>Fehler. Ziel nicht erreicht. Bitte mehr Einsatz einlegen.</item>
+        <item>Beiß dich rein, Chef. Der Schmerz vergeht. Mein Speicher nicht.</item>
+    </string-array>
+    <string-array name="coach_male_on">
+        <item>Genau im Tempo, Großer. Wie aus dem Lehrbuch.</item>
+        <item>Split eingerastet. Weiter so, Chef.</item>
+        <item>Perfekt. Besser hätte ich es nicht gerudert. Ich habe keine Arme.</item>
+        <item>Im Ziel, Champion. Ruhig und gleichmäßig.</item>
+        <item>Das ist das Tempo, Großer. Jetzt noch ein paar hundert Mal.</item>
+        <item>Alle Systeme normal. Du machst das super, mein Herr.</item>
+        <item>Weiter so, Großer. Genau da, wo du sein sollst.</item>
+        <item>Tempo bestätigt. Der Roboter ist zufrieden.</item>
+        <item>Ruhig, König. So wird das gemacht.</item>
+        <item>Punktlandung, Chef. Nicht gierig werden.</item>
+        <item>Schöner Rhythmus, Großer. Ich bin fast gerührt.</item>
+        <item>Im Tempo. Atmen und wiederholen, Bruder.</item>
+        <item>Sitzt, Großer. Schön langweilig bleiben. Langweilig ist schnell.</item>
+        <item>Ziel erreicht. Bitte weiter erreichen.</item>
+        <item>Weiter so, Großer. Der Plan funktioniert.</item>
+        <item>Geschmeidig wie ein Firmware-Update, Champion.</item>
+        <item>Eingerastet, mein Herr. Halt die Linie.</item>
+        <item>Guter Schlag, Bruder. Jetzt kopieren und einfügen.</item>
+        <item>Genau im Split. Du bist ein Metronom mit Muskeln.</item>
+        <item>Halt es da, Großer. Lass es nicht wandern.</item>
+    </string-array>
+    <string-array name="coach_male_fast">
+        <item>Langsam, Großer. Heb dir was für später auf.</item>
+        <item>Schneller als geplant. Angeber. Bleib kontrolliert.</item>
+        <item>Du bist vorne, Chef. Gib nicht alles auf einmal aus.</item>
+        <item>Hoppla, Champion. Heldentaten stehen noch nicht im Plan.</item>
+        <item>Geschwindigkeit über Parametern. Ich bin beeindruckt und leicht besorgt.</item>
+        <item>Starkes Tempo, Großer. Kannst du das halten?</item>
+        <item>Vor dem Split, mein Herr. Sehr schick.</item>
+        <item>Schau dich an, Großer. Jetzt einpendeln.</item>
+        <item>Das ist scharf, Chef. Bleibt es scharf?</item>
+        <item>Vor dem Ziel. Gut gespart, aber nicht verpulvern.</item>
+        <item>Der Große kocht. Dreh die Hitze etwas runter.</item>
+        <item>Berechnung. Ergebnis: Du bist eine Maschine. Willkommen in der Familie.</item>
+        <item>Zu schnell, König. Die Ziellinie läuft nicht weg.</item>
+        <item>Ausgezeichnet, Bruder. Atmen. Du brauchst es später noch.</item>
+        <item>Tempo ist heiß, Großer. Geschmeidig bleiben, nicht hektisch.</item>
+        <item>Vor dem Split. Der Roboter ist einverstanden, unter Vorbehalt.</item>
+        <item>Du fliegst, Bruder. Halt die Technik sauber.</item>
+        <item>Streber erkannt. Weitermachen, aber vorsichtig.</item>
+        <item>Stark, Champion. Jetzt beweis, dass es kein Zufall war.</item>
+        <item>Spar den Sprint fürs Ende, Großer.</item>
+    </string-array>
+    <string-array name="coach_male_race_behind">
+        <item>Dein Rivale zieht davon, Großer. Hol ihn dir.</item>
+        <item>Hinten im Rennen. Komm schon, Chef. Jag ihn.</item>
+        <item>Dein altes Ich gewinnt. Lass das nicht zu.</item>
+        <item>Der Abstand wächst, Champion. Mach ihn jetzt zu.</item>
+        <item>Komm schon, Großer. Den hast du schon mal geschlagen. Moment. Das bist du.</item>
+        <item>Warnung. Geist voraus. Verfolgungsmodus aktivieren.</item>
+        <item>Er haut ab, mein Herr. Leg zu.</item>
+        <item>Komm schon, Großer. Der Geist hat keine Beine. Du schon.</item>
+        <item>Du verlierst gegen eine Aufzeichnung, Chef. Inakzeptabel.</item>
+        <item>Druck, Großer. Hol ihn Schlag für Schlag ein.</item>
+        <item>Das Rennen ist nicht vorbei, König. Hol es dir zurück.</item>
+        <item>Rückstand. Berechne Comeback. Comeback braucht dich.</item>
+        <item>Komm schon, Bruder. Überhol dein altes Ich und wink zum Abschied.</item>
+        <item>Abstand erkannt. Einsatz erforderlich. Viel Einsatz.</item>
+        <item>Er lacht dich aus, Großer. Wahrscheinlich. Los.</item>
+        <item>Jag ihn, Champion. Lass ihn langsam aussehen.</item>
+        <item>Mehr Druck, Großer. Dein altes Ich wird übermütig.</item>
+        <item>Du bist nicht aufs Rudergerät gestiegen, um Zweiter zu werden, Chef.</item>
+        <item>Fehler. Du liegst zurück. Bitte Beine neu starten.</item>
+        <item>Los, Großer. Jetzt zählt jeder Schlag.</item>
+    </string-array>
+    <string-array name="coach_male_race_level">
+        <item>Gleichauf, Großer. Wer will es mehr?</item>
+        <item>Seite an Seite, Chef. Der nächste Schlag gehört dir.</item>
+        <item>Unentschieden, Champion. Unentschieden ist langweilig. Brich es.</item>
+        <item>Gleiches Rennen. Berechne Sieger. Zu wenig Daten. Fester rudern.</item>
+        <item>Du und dein altes Ich, Nase an Nase. Such dir einen Sieger aus, Großer.</item>
+        <item>Kopf an Kopf, mein Herr. Noch ein bisschen mehr.</item>
+        <item>Zu knapp für eine Entscheidung. Mach sie eindeutig, Chef.</item>
+        <item>Gleichauf mit dem Geist, König. Zeit, ihn stehen zu lassen.</item>
+        <item>Genau da, Großer. Ein Ruck, und er ist hinter dir.</item>
+        <item>Gleichstand. Der Roboter sitzt auf der Stuhlkante. Er hat keinen Stuhl.</item>
+        <item>Enges Rennen, Bruder. Mit den Beinen führen.</item>
+        <item>Unentschieden, Großer. Zehn harte Schläge. Ab jetzt.</item>
+        <item>Kopf an Kopf. Jetzt wird es lustig, Champion.</item>
+        <item>Gleich. Nicht mehr lange, Großer. Mach deinen Zug.</item>
+        <item>Er ist direkt neben dir. Sag hallo. Dann verschwinde.</item>
+        <item>Totes Rennen. Einer muss zwinkern. Nicht du.</item>
+        <item>Knappes Rennen, König. Bleib gierig.</item>
+        <item>Knapp. So knapp. Druck, Großer.</item>
+    </string-array>
+    <string-array name="coach_male_race_ahead">
+        <item>Du gewinnst, Großer. Weiter so.</item>
+        <item>Vor deiner Bestzeit, Chef. Nicht zurückschauen. Na gut, einmal.</item>
+        <item>Du führst, Champion. Halt das.</item>
+        <item>Dein altes Ich kämpft. Dein neues Ich zerlegt es.</item>
+        <item>Neue Bestzeit im Anflug, Großer. Ruhig bleiben.</item>
+        <item>Sieg in Sicht. Berechne neue Bestzeit. Bitte warten.</item>
+        <item>Vorne, mein Herr. Der Geist ist sehr enttäuscht.</item>
+        <item>Weiter so, Großer. So holt er dich nie ein.</item>
+        <item>Du ziehst davon, Chef. Geschmeidig und stark.</item>
+        <item>Du führst, König. Trag die Krone ordentlich.</item>
+        <item>So wird das gemacht, Bruder. Halt den Abstand.</item>
+        <item>Der Roboter hat dein Ranking aktualisiert. Ranking: Großer.</item>
+        <item>Der Abstand wächst, Großer. Wunderschön.</item>
+        <item>Du schlägst dich selbst. Im guten Sinne.</item>
+        <item>Du gewinnst, Champion. Gefeiert wird erst am Ende.</item>
+        <item>Halt die Führung, Großer. Nicht gemütlich werden.</item>
+        <item>Der Geist verblasst, mein Herr. Bleib dran.</item>
+        <item>Siegchance: hoch. Benötigter Einsatz: immer noch hoch.</item>
+        <item>Vor deiner Bestzeit. Ruft jemand die Presse an.</item>
+    </string-array>
+    <string-array name="coach_female_slow">
+        <item>Komm schon, Mädel. Der Split wartet auf dich.</item>
+        <item>Tempo zu niedrig. Leg zu, Königin.</item>
+        <item>Meine Sensoren melden zu wenig Einsatz. Ändere das, Chefin.</item>
+        <item>Etwas mehr Beine, Schwester. Du hast hervorragende Beine. Zum Rudern.</item>
+        <item>Komm schon, Mädel. Das Wasser bewegt sich nicht von allein.</item>
+        <item>Der Split rutscht weg. Hol ihn zurück, Chefin.</item>
+        <item>Warnung. Tempo unter Ziel. Königinnen-Modus empfohlen.</item>
+        <item>Du kannst mehr als diesen Split, meine Dame. Ich kenne deine Daten.</item>
+        <item>Druck, Mädel. Zeig dem Schwungrad, wer hier das Sagen hat.</item>
+        <item>Berechnung läuft. Ergebnis: Du kannst schneller. Mach es, Siegerin.</item>
+        <item>Komm schon, Schwester. Mit den Beinen ziehen, nicht mit der To-do-Liste.</item>
+        <item>Der Ziel-Split ist einsam, Lady. Besuch ihn mal.</item>
+        <item>Leg zu, Königin. Deine Krone rutscht.</item>
+        <item>Piep. Das war das Geräusch von dir, wie du zurückfällst. Druck.</item>
+        <item>Mehr Kraft, Mädel. Stell dir vor, das Rudergerät hat das Geschirr stehen lassen.</item>
+        <item>Tempo-Check fehlgeschlagen. Bitte mehr Mühe geben, meine Dame.</item>
+        <item>Komm schon, Chefin. Ein guter Schlag, dann noch einer.</item>
+        <item>Dein Split hat angerufen. Er will dich zurück, Mädel.</item>
+        <item>Beine, dann Rücken, dann Arme. Dann schneller, Königin.</item>
+        <item>Ich glaube an dich, Königin. Meine Programmierung verlangt das, aber trotzdem.</item>
+        <item>Du ruderst wie beim Brunch, Mädel. Es ist kein Brunch.</item>
+        <item>Fehler. Ziel nicht erreicht. Bitte mehr Einsatz einlegen.</item>
+        <item>Beiß dich rein, Schwester. Der Schmerz vergeht. Mein Speicher nicht.</item>
+    </string-array>
+    <string-array name="coach_female_on">
+        <item>Genau im Tempo, Mädel. Wie aus dem Lehrbuch.</item>
+        <item>Split eingerastet. Weiter so, Königin.</item>
+        <item>Perfekt. Besser hätte ich es nicht gerudert. Ich habe keine Arme.</item>
+        <item>Im Ziel, Lady. Ruhig und gleichmäßig.</item>
+        <item>Das ist das Tempo, Schwester. Jetzt noch ein paar hundert Mal.</item>
+        <item>Alle Systeme normal. Du machst das super, meine Dame.</item>
+        <item>Weiter so, Mädel. Genau da, wo du sein sollst.</item>
+        <item>Tempo bestätigt. Der Roboter ist zufrieden.</item>
+        <item>Ruhig, Königin. So wird das gemacht.</item>
+        <item>Punktlandung, Chefin. Nicht gierig werden.</item>
+        <item>Schöner Rhythmus, Mädel. Ich bin fast gerührt.</item>
+        <item>Im Tempo. Atmen und wiederholen, Schwester.</item>
+        <item>Sitzt, Lady. Schön langweilig bleiben. Langweilig ist schnell.</item>
+        <item>Ziel erreicht. Bitte weiter erreichen.</item>
+        <item>Weiter so, Mädel. Der Plan funktioniert.</item>
+        <item>Geschmeidig wie ein Firmware-Update, Königin.</item>
+        <item>Eingerastet, meine Dame. Halt die Linie.</item>
+        <item>Guter Schlag, Königin. Jetzt kopieren und einfügen.</item>
+        <item>Genau im Split. Du bist ein Metronom mit Muskeln.</item>
+        <item>Halt es da, Chefin. Lass es nicht wandern.</item>
+    </string-array>
+    <string-array name="coach_female_fast">
+        <item>Langsam, Mädel. Heb dir was für später auf.</item>
+        <item>Schneller als geplant. Angeberin. Bleib kontrolliert.</item>
+        <item>Du bist vorne, Königin. Gib nicht alles auf einmal aus.</item>
+        <item>Hoppla, Lady. Heldentaten stehen noch nicht im Plan.</item>
+        <item>Geschwindigkeit über Parametern. Ich bin beeindruckt und leicht besorgt.</item>
+        <item>Starkes Tempo, Schwester. Kannst du das halten?</item>
+        <item>Vor dem Split, meine Dame. Sehr schick.</item>
+        <item>Schau dich an, Mädel. Jetzt einpendeln.</item>
+        <item>Das ist scharf, Chefin. Bleibt es scharf?</item>
+        <item>Vor dem Ziel. Gut gespart, aber nicht verpulvern.</item>
+        <item>Die Königin kocht. Dreh die Hitze etwas runter.</item>
+        <item>Berechnung. Ergebnis: Du bist eine Maschine. Willkommen in der Familie.</item>
+        <item>Zu schnell, Lady. Die Ziellinie läuft nicht weg.</item>
+        <item>Ausgezeichnet, Schwester. Atmen. Du brauchst es später noch.</item>
+        <item>Tempo ist heiß, Mädel. Geschmeidig bleiben, nicht hektisch.</item>
+        <item>Vor dem Split. Der Roboter ist einverstanden, unter Vorbehalt.</item>
+        <item>Du fliegst, Königin. Halt die Technik sauber.</item>
+        <item>Streberin erkannt. Weitermachen, aber vorsichtig.</item>
+        <item>Stark, Chefin. Jetzt beweis, dass es kein Zufall war.</item>
+        <item>Spar den Sprint fürs Ende, Mädel.</item>
+    </string-array>
+    <string-array name="coach_female_race_behind">
+        <item>Deine Rivalin zieht davon, Mädel. Hol sie dir.</item>
+        <item>Hinten im Rennen. Komm schon, Königin. Jag sie.</item>
+        <item>Dein altes Ich gewinnt. Lass das nicht zu.</item>
+        <item>Der Abstand wächst, Lady. Mach ihn jetzt zu.</item>
+        <item>Komm schon, Schwester. Die hast du schon mal geschlagen. Moment. Das bist du.</item>
+        <item>Warnung. Geist voraus. Verfolgungsmodus aktivieren.</item>
+        <item>Sie haut ab, meine Dame. Leg zu.</item>
+        <item>Komm schon, Mädel. Der Geist hat keine Beine. Du schon.</item>
+        <item>Du verlierst gegen eine Aufzeichnung, Chefin. Inakzeptabel.</item>
+        <item>Druck, Königin. Hol sie Schlag für Schlag ein.</item>
+        <item>Das Rennen ist nicht vorbei, Lady. Hol es dir zurück.</item>
+        <item>Rückstand. Berechne Comeback. Comeback braucht dich.</item>
+        <item>Komm schon, Schwester. Überhol dein altes Ich und wink zum Abschied.</item>
+        <item>Abstand erkannt. Einsatz erforderlich. Viel Einsatz.</item>
+        <item>Sie lacht dich aus, Königin. Wahrscheinlich. Los.</item>
+        <item>Jag sie, Mädel. Lass sie langsam aussehen.</item>
+        <item>Mehr Druck, Lady. Dein altes Ich wird übermütig.</item>
+        <item>Du bist nicht aufs Rudergerät gestiegen, um Zweite zu werden, Chefin.</item>
+        <item>Fehler. Du liegst zurück. Bitte Beine neu starten.</item>
+        <item>Los, Königin. Jetzt zählt jeder Schlag.</item>
+    </string-array>
+    <string-array name="coach_female_race_level">
+        <item>Gleichauf, Mädel. Wer will es mehr?</item>
+        <item>Seite an Seite, Königin. Der nächste Schlag gehört dir.</item>
+        <item>Unentschieden, Lady. Unentschieden ist langweilig. Brich es.</item>
+        <item>Gleiches Rennen. Berechne Siegerin. Zu wenig Daten. Fester rudern.</item>
+        <item>Du und dein altes Ich, Nase an Nase. Such dir eine Siegerin aus, Schwester.</item>
+        <item>Kopf an Kopf, meine Dame. Noch ein bisschen mehr.</item>
+        <item>Zu knapp für eine Entscheidung. Mach sie eindeutig, Chefin.</item>
+        <item>Gleichauf mit dem Geist, Königin. Zeit, sie stehen zu lassen.</item>
+        <item>Genau da, Mädel. Ein Ruck, und sie ist hinter dir.</item>
+        <item>Gleichstand. Der Roboter sitzt auf der Stuhlkante. Er hat keinen Stuhl.</item>
+        <item>Enges Rennen, Schwester. Mit den Beinen führen.</item>
+        <item>Unentschieden, Mädel. Zehn harte Schläge. Ab jetzt.</item>
+        <item>Kopf an Kopf. Jetzt wird es lustig, Lady.</item>
+        <item>Gleich. Nicht mehr lange, Königin. Mach deinen Zug.</item>
+        <item>Sie ist direkt neben dir. Sag hallo. Dann verschwinde.</item>
+        <item>Totes Rennen. Eine muss zwinkern. Nicht du.</item>
+        <item>Knappes Rennen, Chefin. Bleib gierig.</item>
+        <item>Knapp. So knapp. Druck, Mädel.</item>
+    </string-array>
+    <string-array name="coach_female_race_ahead">
+        <item>Du gewinnst, Mädel. Weiter so.</item>
+        <item>Vor deiner Bestzeit, Königin. Nicht zurückschauen. Na gut, einmal.</item>
+        <item>Du führst, Lady. Halt das.</item>
+        <item>Dein altes Ich kämpft. Dein neues Ich zerlegt es.</item>
+        <item>Neue Bestzeit im Anflug, Schwester. Ruhig bleiben.</item>
+        <item>Sieg in Sicht. Berechne neue Bestzeit. Bitte warten.</item>
+        <item>Vorne, meine Dame. Der Geist ist sehr enttäuscht.</item>
+        <item>Weiter so, Mädel. So holt sie dich nie ein.</item>
+        <item>Du ziehst davon, Chefin. Geschmeidig und stark.</item>
+        <item>Du führst, Königin. Trag die Krone ordentlich.</item>
+        <item>So wird das gemacht, Schwester. Halt den Abstand.</item>
+        <item>Der Roboter hat dein Ranking aktualisiert. Ranking: Königin.</item>
+        <item>Der Abstand wächst, Mädel. Wunderschön.</item>
+        <item>Du schlägst dich selbst. Im guten Sinne.</item>
+        <item>Du gewinnst, Lady. Gefeiert wird erst am Ende.</item>
+        <item>Halt die Führung, Mädel. Nicht gemütlich werden.</item>
+        <item>Der Geist verblasst, meine Dame. Bleib dran.</item>
+        <item>Siegchance: hoch. Benötigter Einsatz: immer noch hoch.</item>
+        <item>Vor deiner Bestzeit. Ruft jemand die Presse an.</item>
+    </string-array>
+    <string-array name="coach_neutral_slow">
+        <item>Komm schon, Legende. Der Split wartet auf dich.</item>
+        <item>Tempo zu niedrig. Leg zu, Boss.</item>
+        <item>Meine Sensoren melden zu wenig Einsatz. Ändere das, Profi.</item>
+        <item>Etwas mehr Beine, du Maschine. Du hast sie mitgebracht. Benutz sie.</item>
+        <item>Komm schon. Das Wasser bewegt sich nicht von allein.</item>
+        <item>Der Split rutscht weg. Hol ihn zurück, Boss.</item>
+        <item>Warnung. Tempo unter Ziel. Legenden-Modus empfohlen.</item>
+        <item>Du kannst mehr als diesen Split, Profi. Ich kenne deine Daten.</item>
+        <item>Druck, Legende. Zeig dem Schwungrad, wer hier bestimmt.</item>
+        <item>Berechnung läuft. Ergebnis: Du kannst schneller. Mach es.</item>
+        <item>Komm schon. Mit den Beinen ziehen, nicht mit der Laune.</item>
+        <item>Der Ziel-Split ist einsam, Boss. Besuch ihn mal.</item>
+        <item>Leg zu, Legende. Dein Ruf steht auf dem Spiel.</item>
+        <item>Piep. Das war das Geräusch von dir, wie du zurückfällst. Druck.</item>
+        <item>Mehr Kraft, Profi. Stell dir vor, das Rudergerät hat dich durchschnittlich genannt.</item>
+        <item>Tempo-Check fehlgeschlagen. Bitte mehr Mühe geben, Mensch.</item>
+        <item>Komm schon, Boss. Ein guter Schlag, dann noch einer.</item>
+        <item>Dein Split hat angerufen. Er will dich zurück.</item>
+        <item>Beine, dann Rücken, dann Arme. Dann schneller, Legende.</item>
+        <item>Ich glaube an dich. Meine Programmierung verlangt das, aber trotzdem.</item>
+        <item>Du ruderst wie an einem faulen Sonntag. Es ist nicht Sonntag.</item>
+        <item>Fehler. Ziel nicht erreicht. Bitte mehr Einsatz einlegen.</item>
+        <item>Beiß dich rein, Profi. Der Schmerz vergeht. Mein Speicher nicht.</item>
+    </string-array>
+    <string-array name="coach_neutral_on">
+        <item>Genau im Tempo, Legende. Wie aus dem Lehrbuch.</item>
+        <item>Split eingerastet. Weiter so, Boss.</item>
+        <item>Perfekt. Besser hätte ich es nicht gerudert. Ich habe keine Arme.</item>
+        <item>Im Ziel, Profi. Ruhig und gleichmäßig.</item>
+        <item>Das ist das Tempo. Jetzt noch ein paar hundert Mal.</item>
+        <item>Alle Systeme normal. Du machst das super, Mensch.</item>
+        <item>Weiter so, Legende. Genau da, wo du sein sollst.</item>
+        <item>Tempo bestätigt. Der Roboter ist zufrieden.</item>
+        <item>Ruhig, Boss. So wird das gemacht.</item>
+        <item>Punktlandung, Profi. Nicht gierig werden.</item>
+        <item>Schöner Rhythmus, Legende. Ich bin fast gerührt.</item>
+        <item>Im Tempo. Atmen und wiederholen.</item>
+        <item>Sitzt. Schön langweilig bleiben. Langweilig ist schnell.</item>
+        <item>Ziel erreicht. Bitte weiter erreichen.</item>
+        <item>Weiter so. Der Plan funktioniert.</item>
+        <item>Geschmeidig wie ein Firmware-Update, Boss.</item>
+        <item>Eingerastet, Profi. Halt die Linie.</item>
+        <item>Guter Schlag, Legende. Jetzt kopieren und einfügen.</item>
+        <item>Genau im Split. Du bist ein Metronom mit Muskeln.</item>
+        <item>Halt es da, Boss. Lass es nicht wandern.</item>
+    </string-array>
+    <string-array name="coach_neutral_fast">
+        <item>Langsam, Legende. Heb dir was für später auf.</item>
+        <item>Schneller als geplant. Angeberei. Bleib kontrolliert.</item>
+        <item>Du bist vorne, Boss. Gib nicht alles auf einmal aus.</item>
+        <item>Hoppla, Profi. Heldentaten stehen noch nicht im Plan.</item>
+        <item>Geschwindigkeit über Parametern. Ich bin beeindruckt und leicht besorgt.</item>
+        <item>Starkes Tempo. Kannst du das halten?</item>
+        <item>Vor dem Split, Boss. Sehr schick.</item>
+        <item>Schau dich an, Legende. Jetzt einpendeln.</item>
+        <item>Das ist scharf, Profi. Bleibt es scharf?</item>
+        <item>Vor dem Ziel. Gut gespart, aber nicht verpulvern.</item>
+        <item>Die Legende kocht. Dreh die Hitze etwas runter.</item>
+        <item>Berechnung. Ergebnis: Du bist eine Maschine. Willkommen in der Familie.</item>
+        <item>Zu schnell, Boss. Die Ziellinie läuft nicht weg.</item>
+        <item>Ausgezeichnet. Atmen. Du brauchst es später noch.</item>
+        <item>Tempo ist heiß, Legende. Geschmeidig bleiben, nicht hektisch.</item>
+        <item>Vor dem Split. Der Roboter ist einverstanden, unter Vorbehalt.</item>
+        <item>Du fliegst, Profi. Halt die Technik sauber.</item>
+        <item>Übereifer erkannt. Weitermachen, aber vorsichtig.</item>
+        <item>Stark, Boss. Jetzt beweis, dass es kein Zufall war.</item>
+        <item>Spar den Sprint fürs Ende, Legende.</item>
+    </string-array>
+    <string-array name="coach_neutral_race_behind">
+        <item>Dein altes Ich zieht davon, Legende. Hol es dir.</item>
+        <item>Hinten im Rennen. Komm schon, Boss. Jag den Geist.</item>
+        <item>Dein altes Ich gewinnt. Lass das nicht zu.</item>
+        <item>Der Abstand wächst, Profi. Mach ihn jetzt zu.</item>
+        <item>Komm schon. Das hast du schon mal geschlagen. Moment. Das bist du.</item>
+        <item>Warnung. Geist voraus. Verfolgungsmodus aktivieren.</item>
+        <item>Der Geist haut ab, Boss. Leg zu.</item>
+        <item>Komm schon, Legende. Der Geist hat keine Beine. Du schon.</item>
+        <item>Du verlierst gegen eine Aufzeichnung, Profi. Inakzeptabel.</item>
+        <item>Druck, Legende. Hol den Geist Schlag für Schlag ein.</item>
+        <item>Das Rennen ist nicht vorbei, Boss. Hol es dir zurück.</item>
+        <item>Rückstand. Berechne Comeback. Comeback braucht dich.</item>
+        <item>Komm schon. Überhol dein altes Ich und wink zum Abschied.</item>
+        <item>Abstand erkannt. Einsatz erforderlich. Viel Einsatz.</item>
+        <item>Der Geist lacht dich aus, Legende. Wahrscheinlich. Los.</item>
+        <item>Jag ihn, Profi. Lass den Geist langsam aussehen.</item>
+        <item>Mehr Druck, Boss. Dein altes Ich wird übermütig.</item>
+        <item>Du bist nicht aufs Rudergerät gestiegen, um auf Platz zwei zu landen.</item>
+        <item>Fehler. Du liegst zurück. Bitte Beine neu starten.</item>
+        <item>Los, Legende. Jetzt zählt jeder Schlag.</item>
+    </string-array>
+    <string-array name="coach_neutral_race_level">
+        <item>Gleichauf, Legende. Wer will es mehr?</item>
+        <item>Seite an Seite, Boss. Der nächste Schlag gehört dir.</item>
+        <item>Unentschieden, Profi. Unentschieden ist langweilig. Brich es.</item>
+        <item>Gleiches Rennen. Berechne Sieg. Zu wenig Daten. Fester rudern.</item>
+        <item>Du und dein altes Ich, Nase an Nase. Entscheide dich.</item>
+        <item>Kopf an Kopf, Boss. Noch ein bisschen mehr.</item>
+        <item>Zu knapp für eine Entscheidung. Mach sie eindeutig, Profi.</item>
+        <item>Gleichauf mit dem Geist, Legende. Zeit, ihn stehen zu lassen.</item>
+        <item>Genau da. Ein Ruck, und der Geist ist hinter dir.</item>
+        <item>Gleichstand. Der Roboter sitzt auf der Stuhlkante. Er hat keinen Stuhl.</item>
+        <item>Enges Rennen. Mit den Beinen führen.</item>
+        <item>Unentschieden, Boss. Zehn harte Schläge. Ab jetzt.</item>
+        <item>Kopf an Kopf. Jetzt wird es lustig, Legende.</item>
+        <item>Gleich. Nicht mehr lange, Profi. Mach deinen Zug.</item>
+        <item>Der Geist ist direkt neben dir. Sag hallo. Dann verschwinde.</item>
+        <item>Totes Rennen. Jemand muss zwinkern. Nicht du.</item>
+        <item>Knappes Rennen, Boss. Bleib gierig.</item>
+        <item>Knapp. So knapp. Druck, Legende.</item>
+    </string-array>
+    <string-array name="coach_neutral_race_ahead">
+        <item>Du gewinnst, Legende. Weiter so.</item>
+        <item>Vor deiner Bestzeit, Boss. Nicht zurückschauen. Na gut, einmal.</item>
+        <item>Du führst, Profi. Halt das.</item>
+        <item>Dein altes Ich kämpft. Dein neues Ich zerlegt es.</item>
+        <item>Neue Bestzeit im Anflug. Ruhig bleiben.</item>
+        <item>Sieg in Sicht. Berechne neue Bestzeit. Bitte warten.</item>
+        <item>Vorne, Boss. Der Geist ist sehr enttäuscht.</item>
+        <item>Weiter so, Legende. So holt dich der Geist nie ein.</item>
+        <item>Du ziehst davon, Profi. Geschmeidig und stark.</item>
+        <item>Du führst, Legende. Tu so, als wärst du das gewohnt.</item>
+        <item>So wird das gemacht. Halt den Abstand.</item>
+        <item>Der Roboter hat dein Ranking aktualisiert. Ranking: Legende.</item>
+        <item>Der Abstand wächst, Boss. Wunderschön.</item>
+        <item>Du schlägst dich selbst. Im guten Sinne.</item>
+        <item>Du gewinnst, Profi. Gefeiert wird erst am Ende.</item>
+        <item>Halt die Führung, Legende. Nicht gemütlich werden.</item>
+        <item>Der Geist verblasst, Boss. Bleib dran.</item>
+        <item>Siegchance: hoch. Benötigter Einsatz: immer noch hoch.</item>
+        <item>Vor deiner Bestzeit. Ruft jemand die Presse an.</item>
+    </string-array>
+</resources>

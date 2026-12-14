@@ -129,6 +129,45 @@
             />
 
         <CheckBoxPreference
+            android:key="@string/preference_audio_coach"
+            android:title="@string/preference_audio_coach_title"
+            android:summary="@string/preference_audio_coach_summary"
+            android:defaultValue="true"
+            />
+
+        <ListPreference
+            android:key="@string/preference_audio_coach_voice"
+            android:title="@string/preference_audio_coach_voice_title"
+            android:summary="%s"
+            android:defaultValue="profile"
+            android:entries="@array/coach_voices"
+            android:entryValues="@array/coach_voice_values"
+            android:dependency="@string/preference_audio_coach"
+            />
+
+        <CheckBoxPreference
+            android:key="@string/preference_audio_coach_gap"
+            android:title="@string/preference_audio_coach_gap_title"
+            android:summary="@string/preference_audio_coach_gap_summary"
+            android:defaultValue="true"
+            android:dependency="@string/preference_audio_coach"
+            />
+
+        <CheckBoxPreference
+            android:key="@string/preference_audio_coach_robot"
+            android:title="@string/preference_audio_coach_robot_title"
+            android:summary="@string/preference_audio_coach_robot_summary"
+            android:defaultValue="true"
+            android:dependency="@string/preference_audio_coach"
+            />
+
+        <Preference
+            android:key="@string/preference_audio_coach_preview"
+            android:title="@string/preference_audio_coach_preview_title"
+            android:summary="@string/preference_audio_coach_preview_summary"
+            />
+
+        <CheckBoxPreference
             android:key="@string/preference_audio_ringtones"
             android:title="@string/preference_audio_ringtones_title"
             android:summary="@string/preference_audio_ringtones_summary"

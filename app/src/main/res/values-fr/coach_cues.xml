@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Voice coaching cues, one array per voice and situation. Generated, keep the arrays in step across languages. -->
+<resources>
+    <string-array name="coach_male_slow">
+        <item>Allez, mon grand. Le temps au 500 t\'attend.</item>
+        <item>Allure trop basse. Accélère, champion.</item>
+        <item>Mes capteurs détectent un manque d\'énergie. Corrige ça, chef.</item>
+        <item>Un peu plus de jambes, mon grand. Tu en as plein.</item>
+        <item>Allez, mon grand. L\'eau ne va pas bouger toute seule.</item>
+        <item>Ton allure glisse. Ramène-la, chef.</item>
+        <item>Alerte. Allure sous l\'objectif. Mode grand gaillard recommandé.</item>
+        <item>Tu vaux mieux que ce temps, monsieur. J\'ai vu tes données.</item>
+        <item>Pousse, mon grand. Montre au volant qui commande.</item>
+        <item>Calcul en cours. Résultat : tu peux aller plus vite. Vas-y, champion.</item>
+        <item>Allez, frérot. Pousse avec les jambes, pas avec les états d\'âme.</item>
+        <item>L\'objectif se sent seul, mon grand. Va lui rendre visite.</item>
+        <item>Accélère, mon roi. Ta couronne glisse.</item>
+        <item>Bip. C\'était le bruit de ton retard. Pousse.</item>
+        <item>Plus de puissance, mon grand. Imagine que le rameur a insulté ta mère.</item>
+        <item>Contrôle d\'allure échoué. Merci de forcer un peu, monsieur.</item>
+        <item>Allez, frérot. Un bon coup, puis un autre.</item>
+        <item>Ton allure a appelé. Elle veut que tu reviennes, mon grand.</item>
+        <item>Jambes, dos, bras. Puis plus vite, champion.</item>
+        <item>Je crois en toi, mon grand. Mon programme l\'exige, mais quand même.</item>
+        <item>Tu rames comme un dimanche, mon grand. On n\'est pas dimanche.</item>
+        <item>Erreur. Objectif non atteint. Insérez plus d\'effort.</item>
+        <item>Accroche-toi, chef. La douleur passe. Ma mémoire, non.</item>
+    </string-array>
+    <string-array name="coach_male_on">
+        <item>Pile dans l\'allure, mon grand. Du grand classique.</item>
+        <item>Allure verrouillée. Continue, chef.</item>
+        <item>Parfait. Je n\'aurais pas fait mieux. Je n\'ai pas de bras.</item>
+        <item>Dans l\'objectif, champion. Souple et régulier.</item>
+        <item>C\'est la bonne allure, mon grand. Encore quelques centaines de fois.</item>
+        <item>Systèmes nominaux. Tu assures, monsieur.</item>
+        <item>Continue, mon grand. Exactement là où il faut.</item>
+        <item>Allure confirmée. Le robot est satisfait.</item>
+        <item>Régulier, mon roi. C\'est comme ça qu\'on fait.</item>
+        <item>En plein dans le mille, chef. Ne deviens pas gourmand.</item>
+        <item>Beau rythme, mon grand. Je suis presque ému.</item>
+        <item>Dans l\'allure. Respire et recommence, frérot.</item>
+        <item>Impeccable, mon grand. Reste ennuyeux. Ennuyeux, c\'est rapide.</item>
+        <item>Objectif atteint. Merci de continuer à l\'atteindre.</item>
+        <item>Continue, mon grand. Le plan fonctionne.</item>
+        <item>Fluide comme une mise à jour, champion.</item>
+        <item>Verrouillé, monsieur. Tiens la ligne.</item>
+        <item>Beau coup, frérot. Maintenant copier, coller.</item>
+        <item>Pile dans l\'allure. Tu es un métronome avec des muscles.</item>
+        <item>Reste là, mon grand. Ne te laisse pas dériver.</item>
+    </string-array>
+    <string-array name="coach_male_fast">
+        <item>Doucement, mon grand. Garde-en pour plus tard.</item>
+        <item>Plus rapide que prévu. Frimeur. Reste sous contrôle.</item>
+        <item>Tu es en avance, chef. Ne dépense pas tout d\'un coup.</item>
+        <item>Hola, champion. Le plan ne demandait pas encore d\'exploit.</item>
+        <item>Vitesse hors paramètres. Je suis impressionné et un peu inquiet.</item>
+        <item>Belle allure, mon grand. Tu peux la tenir ?</item>
+        <item>En avance sur l\'allure, monsieur. Très chic.</item>
+        <item>Regarde-toi, mon grand. Maintenant, installe-toi.</item>
+        <item>Ça pique, chef. Ça va continuer à piquer ?</item>
+        <item>En avance. Mets-le de côté, ne le gaspille pas.</item>
+        <item>Le grand est en feu. Baisse un peu le feu.</item>
+        <item>Calcul. Résultat : tu es une machine. Bienvenue dans la famille.</item>
+        <item>Trop vite, mon roi. La ligne d\'arrivée ne va pas s\'enfuir.</item>
+        <item>Excellent, frérot. Respire. Tu en auras besoin.</item>
+        <item>Allure brûlante, mon grand. Reste fluide, pas frénétique.</item>
+        <item>En avance. Le robot approuve, sous conditions.</item>
+        <item>Tu voles, frérot. Garde une technique propre.</item>
+        <item>Excès de zèle détecté. Continue, mais prudemment.</item>
+        <item>Costaud, champion. Prouve maintenant que ce n\'était pas un coup de chance.</item>
+        <item>Garde le sprint pour la fin, mon grand.</item>
+    </string-array>
+    <string-array name="coach_male_race_behind">
+        <item>Ton rival s\'échappe, mon grand. Va le chercher.</item>
+        <item>En retard. Allez, chef. Traque-le.</item>
+        <item>L\'ancien toi est en train de gagner. Ne le laisse pas faire.</item>
+        <item>L\'écart grandit, champion. Referme-le maintenant.</item>
+        <item>Allez, mon grand. Tu l\'as déjà battu. Attends. C\'est toi.</item>
+        <item>Alerte. Fantôme devant. Mode poursuite activé.</item>
+        <item>Il s\'échappe, monsieur. Accélère.</item>
+        <item>Allez, mon grand. Ce fantôme n\'a pas de jambes. Toi, si.</item>
+        <item>Tu perds contre un enregistrement, chef. Inacceptable.</item>
+        <item>Pousse, mon grand. Reprends-le coup après coup.</item>
+        <item>La course n\'est pas finie, mon roi. Va la reprendre.</item>
+        <item>En retard. Calcul du retour. Le retour a besoin de toi.</item>
+        <item>Allez, frérot. Double l\'ancien toi et dis-lui au revoir.</item>
+        <item>Écart détecté. Effort requis. Beaucoup d\'effort.</item>
+        <item>Il se moque de toi, mon grand. Probablement. Vas-y.</item>
+        <item>Chasse-le, champion. Fais-le paraître lent.</item>
+        <item>Plus de puissance, mon grand. L\'ancien toi prend la grosse tête.</item>
+        <item>Tu n\'es pas monté sur le rameur pour finir deuxième, chef.</item>
+        <item>Erreur. Tu es en retard. Merci de redémarrer tes jambes.</item>
+        <item>Allez, mon grand. Chaque coup compte maintenant.</item>
+    </string-array>
+    <string-array name="coach_male_race_level">
+        <item>À égalité, mon grand. Qui le veut le plus ?</item>
+        <item>Côte à côte, chef. Le prochain coup est pour toi.</item>
+        <item>Égalité, champion. L\'égalité, c\'est ennuyeux. Casse-la.</item>
+        <item>Course égale. Calcul du vainqueur. Données insuffisantes. Rame plus fort.</item>
+        <item>Toi et l\'ancien toi, nez à nez. Choisis un gagnant, mon grand.</item>
+        <item>Coude à coude, monsieur. Serre encore un peu.</item>
+        <item>Trop serré pour trancher. Tranche, chef.</item>
+        <item>À égalité avec le fantôme, mon roi. Il est temps de le laisser.</item>
+        <item>Juste là, mon grand. Une poussée et il est derrière toi.</item>
+        <item>Égalité. Le robot est au bord de son siège. Il n\'a pas de siège.</item>
+        <item>Course serrée, frérot. Mène avec les jambes.</item>
+        <item>Égalité, mon grand. Dix coups durs. Maintenant.</item>
+        <item>Coude à coude. C\'est le moment amusant, champion.</item>
+        <item>Égaux. Plus pour longtemps, mon grand. Fais ton coup.</item>
+        <item>Il est juste à côté de toi. Dis bonjour. Puis file.</item>
+        <item>Égalité parfaite. Quelqu\'un doit cligner des yeux. Pas toi.</item>
+        <item>Course serrée, mon roi. Reste gourmand.</item>
+        <item>Proche. Si proche. Pousse, mon grand.</item>
+    </string-array>
+    <string-array name="coach_male_race_ahead">
+        <item>Tu gagnes, mon grand. Continue.</item>
+        <item>Devant ton record, chef. Ne regarde pas derrière. Bon, une fois.</item>
+        <item>Tu mènes, champion. Tiens bon.</item>
+        <item>L\'ancien toi souffre. Le toi d\'aujourd\'hui l\'écrase.</item>
+        <item>Nouveau record en approche, mon grand. Reste calme.</item>
+        <item>Victoire en vue. Recalcul du record. Merci de patienter.</item>
+        <item>Devant, monsieur. Le fantôme est très déçu.</item>
+        <item>Continue, mon grand. Il ne te rattrapera pas comme ça.</item>
+        <item>Tu t\'échappes, chef. Souple et fort.</item>
+        <item>Tu mènes, mon roi. Porte la couronne correctement.</item>
+        <item>C\'est comme ça qu\'on fait, frérot. Garde l\'écart.</item>
+        <item>Le robot a mis à jour ton classement. Classement : grand gaillard.</item>
+        <item>L\'écart grandit, mon grand. Magnifique.</item>
+        <item>Tu te bats toi-même. Dans le bon sens.</item>
+        <item>Tu gagnes, champion. On fête à l\'arrivée seulement.</item>
+        <item>Garde la tête, mon grand. Ne te relâche pas.</item>
+        <item>Le fantôme s\'efface, monsieur. Maintiens la pression.</item>
+        <item>Probabilité de victoire : élevée. Effort requis : toujours élevé.</item>
+        <item>Devant ton record. Appelez la presse.</item>
+    </string-array>
+    <string-array name="coach_female_slow">
+        <item>Allez, ma grande. Le temps au 500 t\'attend.</item>
+        <item>Allure trop basse. Accélère, ma reine.</item>
+        <item>Mes capteurs détectent un manque d\'énergie. Corrige ça, cheffe.</item>
+        <item>Un peu plus de jambes, ma sœur. Tu as d\'excellentes jambes. Pour ramer.</item>
+        <item>Allez, ma grande. L\'eau ne va pas bouger toute seule.</item>
+        <item>Ton allure glisse. Ramène-la, cheffe.</item>
+        <item>Alerte. Allure sous l\'objectif. Mode reine recommandé.</item>
+        <item>Tu vaux mieux que ce temps, madame. J\'ai vu tes données.</item>
+        <item>Pousse, ma grande. Montre au volant qui commande ici.</item>
+        <item>Calcul en cours. Résultat : tu peux aller plus vite. Vas-y, championne.</item>
+        <item>Allez, ma sœur. Pousse avec les jambes, pas avec la liste de courses.</item>
+        <item>L\'objectif se sent seul, ma grande. Va lui rendre visite.</item>
+        <item>Accélère, ma reine. Ta couronne glisse.</item>
+        <item>Bip. C\'était le bruit de ton retard. Pousse.</item>
+        <item>Plus de puissance, ma grande. Imagine que le rameur a laissé la vaisselle dans l\'évier.</item>
+        <item>Contrôle d\'allure échoué. Merci de forcer un peu, madame.</item>
+        <item>Allez, cheffe. Un bon coup, puis un autre.</item>
+        <item>Ton allure a appelé. Elle veut que tu reviennes, ma grande.</item>
+        <item>Jambes, dos, bras. Puis plus vite, championne.</item>
+        <item>Je crois en toi, ma reine. Mon programme l\'exige, mais quand même.</item>
+        <item>Tu rames comme au brunch, ma grande. Ce n\'est pas le brunch.</item>
+        <item>Erreur. Objectif non atteint. Insérez plus d\'effort.</item>
+        <item>Accroche-toi, ma sœur. La douleur passe. Ma mémoire, non.</item>
+    </string-array>
+    <string-array name="coach_female_on">
+        <item>Pile dans l\'allure, ma grande. Du grand classique.</item>
+        <item>Allure verrouillée. Continue, ma reine.</item>
+        <item>Parfait. Je n\'aurais pas fait mieux. Je n\'ai pas de bras.</item>
+        <item>Dans l\'objectif, championne. Souple et régulier.</item>
+        <item>C\'est la bonne allure, ma sœur. Encore quelques centaines de fois.</item>
+        <item>Systèmes nominaux. Tu assures, madame.</item>
+        <item>Continue, ma grande. Exactement là où il faut.</item>
+        <item>Allure confirmée. Le robot est satisfait.</item>
+        <item>Régulière, ma reine. C\'est comme ça qu\'on fait.</item>
+        <item>En plein dans le mille, cheffe. Ne deviens pas gourmande.</item>
+        <item>Beau rythme, ma grande. Je suis presque ému.</item>
+        <item>Dans l\'allure. Respire et recommence, ma sœur.</item>
+        <item>Impeccable, ma grande. Reste ennuyeuse. Ennuyeux, c\'est rapide.</item>
+        <item>Objectif atteint. Merci de continuer à l\'atteindre.</item>
+        <item>Continue, ma grande. Le plan fonctionne.</item>
+        <item>Fluide comme une mise à jour, championne.</item>
+        <item>Verrouillé, madame. Tiens la ligne.</item>
+        <item>Beau coup, ma reine. Maintenant copier, coller.</item>
+        <item>Pile dans l\'allure. Tu es un métronome avec des muscles.</item>
+        <item>Reste là, cheffe. Ne te laisse pas dériver.</item>
+    </string-array>
+    <string-array name="coach_female_fast">
+        <item>Doucement, ma grande. Garde-en pour plus tard.</item>
+        <item>Plus rapide que prévu. Frimeuse. Reste sous contrôle.</item>
+        <item>Tu es en avance, ma reine. Ne dépense pas tout d\'un coup.</item>
+        <item>Hola, championne. Le plan ne demandait pas encore d\'exploit.</item>
+        <item>Vitesse hors paramètres. Je suis impressionné et un peu inquiet.</item>
+        <item>Belle allure, ma sœur. Tu peux la tenir ?</item>
+        <item>En avance sur l\'allure, madame. Très chic.</item>
+        <item>Regarde-toi, ma grande. Maintenant, installe-toi.</item>
+        <item>Ça pique, cheffe. Ça va continuer à piquer ?</item>
+        <item>En avance. Mets-le de côté, ne le gaspille pas.</item>
+        <item>La reine est en feu. Baisse un peu le feu.</item>
+        <item>Calcul. Résultat : tu es une machine. Bienvenue dans la famille.</item>
+        <item>Trop vite, ma grande. La ligne d\'arrivée ne va pas s\'enfuir.</item>
+        <item>Excellent, ma sœur. Respire. Tu en auras besoin.</item>
+        <item>Allure brûlante, ma grande. Reste fluide, pas frénétique.</item>
+        <item>En avance. Le robot approuve, sous conditions.</item>
+        <item>Tu voles, ma reine. Garde une technique propre.</item>
+        <item>Excès de zèle détecté. Continue, mais prudemment.</item>
+        <item>Costaude, championne. Prouve maintenant que ce n\'était pas un coup de chance.</item>
+        <item>Garde le sprint pour la fin, ma grande.</item>
+    </string-array>
+    <string-array name="coach_female_race_behind">
+        <item>Ta rivale s\'échappe, ma grande. Va la chercher.</item>
+        <item>En retard. Allez, ma reine. Traque-la.</item>
+        <item>L\'ancienne toi est en train de gagner. Ne la laisse pas faire.</item>
+        <item>L\'écart grandit, championne. Referme-le maintenant.</item>
+        <item>Allez, ma sœur. Tu l\'as déjà battue. Attends. C\'est toi.</item>
+        <item>Alerte. Fantôme devant. Mode poursuite activé.</item>
+        <item>Elle s\'échappe, madame. Accélère.</item>
+        <item>Allez, ma grande. Ce fantôme n\'a pas de jambes. Toi, si.</item>
+        <item>Tu perds contre un enregistrement, cheffe. Inacceptable.</item>
+        <item>Pousse, ma reine. Reprends-la coup après coup.</item>
+        <item>La course n\'est pas finie, ma grande. Va la reprendre.</item>
+        <item>En retard. Calcul du retour. Le retour a besoin de toi.</item>
+        <item>Allez, ma sœur. Double l\'ancienne toi et dis-lui au revoir.</item>
+        <item>Écart détecté. Effort requis. Beaucoup d\'effort.</item>
+        <item>Elle se moque de toi, ma reine. Probablement. Vas-y.</item>
+        <item>Chasse-la, ma grande. Fais-la paraître lente.</item>
+        <item>Plus de puissance, championne. L\'ancienne toi prend la grosse tête.</item>
+        <item>Tu n\'es pas montée sur le rameur pour finir deuxième, cheffe.</item>
+        <item>Erreur. Tu es en retard. Merci de redémarrer tes jambes.</item>
+        <item>Allez, ma reine. Chaque coup compte maintenant.</item>
+    </string-array>
+    <string-array name="coach_female_race_level">
+        <item>À égalité, ma grande. Qui le veut le plus ?</item>
+        <item>Côte à côte, ma reine. Le prochain coup est pour toi.</item>
+        <item>Égalité, championne. L\'égalité, c\'est ennuyeux. Casse-la.</item>
+        <item>Course égale. Calcul de la gagnante. Données insuffisantes. Rame plus fort.</item>
+        <item>Toi et l\'ancienne toi, nez à nez. Choisis une gagnante, ma sœur.</item>
+        <item>Coude à coude, madame. Serre encore un peu.</item>
+        <item>Trop serré pour trancher. Tranche, cheffe.</item>
+        <item>À égalité avec le fantôme, ma reine. Il est temps de la laisser.</item>
+        <item>Juste là, ma grande. Une poussée et elle est derrière toi.</item>
+        <item>Égalité. Le robot est au bord de son siège. Il n\'a pas de siège.</item>
+        <item>Course serrée, ma sœur. Mène avec les jambes.</item>
+        <item>Égalité, ma grande. Dix coups durs. Maintenant.</item>
+        <item>Coude à coude. C\'est le moment amusant, championne.</item>
+        <item>Égales. Plus pour longtemps, ma reine. Fais ton coup.</item>
+        <item>Elle est juste à côté de toi. Dis bonjour. Puis file.</item>
+        <item>Égalité parfaite. Quelqu\'une doit cligner des yeux. Pas toi.</item>
+        <item>Course serrée, cheffe. Reste gourmande.</item>
+        <item>Proche. Si proche. Pousse, ma grande.</item>
+    </string-array>
+    <string-array name="coach_female_race_ahead">
+        <item>Tu gagnes, ma grande. Continue.</item>
+        <item>Devant ton record, ma reine. Ne regarde pas derrière. Bon, une fois.</item>
+        <item>Tu mènes, championne. Tiens bon.</item>
+        <item>L\'ancienne toi souffre. La toi d\'aujourd\'hui l\'écrase.</item>
+        <item>Nouveau record en approche, ma sœur. Reste calme.</item>
+        <item>Victoire en vue. Recalcul du record. Merci de patienter.</item>
+        <item>Devant, madame. Le fantôme est très déçu.</item>
+        <item>Continue, ma grande. Elle ne te rattrapera pas comme ça.</item>
+        <item>Tu t\'échappes, cheffe. Souple et forte.</item>
+        <item>Tu mènes, ma reine. Porte la couronne correctement.</item>
+        <item>C\'est comme ça qu\'on fait, ma sœur. Garde l\'écart.</item>
+        <item>Le robot a mis à jour ton classement. Classement : reine.</item>
+        <item>L\'écart grandit, ma grande. Magnifique.</item>
+        <item>Tu te bats toi-même. Dans le bon sens.</item>
+        <item>Tu gagnes, championne. On fête à l\'arrivée seulement.</item>
+        <item>Garde la tête, ma grande. Ne te relâche pas.</item>
+        <item>Le fantôme s\'efface, madame. Maintiens la pression.</item>
+        <item>Probabilité de victoire : élevée. Effort requis : toujours élevé.</item>
+        <item>Devant ton record. Appelez la presse.</item>
+    </string-array>
+    <string-array name="coach_neutral_slow">
+        <item>Allez, légende. Le temps au 500 t\'attend.</item>
+        <item>Allure trop basse. Accélère, capitaine.</item>
+        <item>Mes capteurs détectent un manque d\'énergie. Corrige ça, boss.</item>
+        <item>Un peu plus de jambes. Tu les as apportées. Utilise-les.</item>
+        <item>Allez. L\'eau ne va pas bouger toute seule.</item>
+        <item>Ton allure glisse. Ramène-la, capitaine.</item>
+        <item>Alerte. Allure sous l\'objectif. Mode légende recommandé.</item>
+        <item>Tu vaux mieux que ce temps, boss. J\'ai vu tes données.</item>
+        <item>Pousse, légende. Montre au volant qui commande.</item>
+        <item>Calcul en cours. Résultat : tu peux aller plus vite. Vas-y.</item>
+        <item>Allez. Pousse avec les jambes, pas avec l\'humeur.</item>
+        <item>L\'objectif se sent seul, capitaine. Va lui rendre visite.</item>
+        <item>Accélère, légende. Ta réputation est en jeu.</item>
+        <item>Bip. C\'était le bruit de ton retard. Pousse.</item>
+        <item>Plus de puissance, boss. Imagine que le rameur t\'a traité de moyen.</item>
+        <item>Contrôle d\'allure échoué. Merci de forcer un peu, humain.</item>
+        <item>Allez, capitaine. Un bon coup, puis un autre.</item>
+        <item>Ton allure a appelé. Elle veut que tu reviennes.</item>
+        <item>Jambes, dos, bras. Puis plus vite, légende.</item>
+        <item>Je crois en toi. Mon programme l\'exige, mais quand même.</item>
+        <item>Tu rames comme un dimanche paresseux. On n\'est pas dimanche.</item>
+        <item>Erreur. Objectif non atteint. Insérez plus d\'effort.</item>
+        <item>Accroche-toi, boss. La douleur passe. Ma mémoire, non.</item>
+    </string-array>
+    <string-array name="coach_neutral_on">
+        <item>Pile dans l\'allure, légende. Du grand classique.</item>
+        <item>Allure verrouillée. Continue, capitaine.</item>
+        <item>Parfait. Je n\'aurais pas fait mieux. Je n\'ai pas de bras.</item>
+        <item>Dans l\'objectif, boss. Souple et régulier.</item>
+        <item>C\'est la bonne allure. Encore quelques centaines de fois.</item>
+        <item>Systèmes nominaux. Tu assures, humain.</item>
+        <item>Continue, légende. Exactement là où il faut.</item>
+        <item>Allure confirmée. Le robot est satisfait.</item>
+        <item>Régulier, capitaine. C\'est comme ça qu\'on fait.</item>
+        <item>En plein dans le mille, boss. Pas de gourmandise.</item>
+        <item>Beau rythme, légende. Je suis presque ému.</item>
+        <item>Dans l\'allure. Respire et recommence.</item>
+        <item>Impeccable. Reste ennuyeux. Ennuyeux, c\'est rapide.</item>
+        <item>Objectif atteint. Merci de continuer à l\'atteindre.</item>
+        <item>Continue. Le plan fonctionne.</item>
+        <item>Fluide comme une mise à jour, capitaine.</item>
+        <item>Verrouillé, boss. Tiens la ligne.</item>
+        <item>Beau coup, légende. Maintenant copier, coller.</item>
+        <item>Pile dans l\'allure. Tu es un métronome avec des muscles.</item>
+        <item>Reste là, capitaine. Ne te laisse pas dériver.</item>
+    </string-array>
+    <string-array name="coach_neutral_fast">
+        <item>Doucement, légende. Garde-en pour plus tard.</item>
+        <item>Plus rapide que prévu. Frime. Reste sous contrôle.</item>
+        <item>Tu es en avance, capitaine. Ne dépense pas tout d\'un coup.</item>
+        <item>Hola, boss. Le plan ne demandait pas encore d\'exploit.</item>
+        <item>Vitesse hors paramètres. Je suis impressionné et un peu inquiet.</item>
+        <item>Belle allure. Tu peux la tenir ?</item>
+        <item>En avance sur l\'allure, boss. Très chic.</item>
+        <item>Regarde-toi, légende. Maintenant, installe-toi.</item>
+        <item>Ça pique, capitaine. Ça va continuer à piquer ?</item>
+        <item>En avance. Mets-le de côté, ne le gaspille pas.</item>
+        <item>La légende est en feu. Baisse un peu le feu.</item>
+        <item>Calcul. Résultat : tu es une machine. Bienvenue dans la famille.</item>
+        <item>Trop vite, boss. La ligne d\'arrivée ne va pas s\'enfuir.</item>
+        <item>Excellent. Respire. Tu en auras besoin.</item>
+        <item>Allure brûlante, légende. Reste fluide, pas frénétique.</item>
+        <item>En avance. Le robot approuve, sous conditions.</item>
+        <item>Tu voles, capitaine. Garde une technique propre.</item>
+        <item>Excès de zèle détecté. Continue, mais prudemment.</item>
+        <item>Costaud, boss. Prouve maintenant que ce n\'était pas un coup de chance.</item>
+        <item>Garde le sprint pour la fin, légende.</item>
+    </string-array>
+    <string-array name="coach_neutral_race_behind">
+        <item>Le fantôme s\'échappe, légende. Va le chercher.</item>
+        <item>En retard. Allez, capitaine. Traque le fantôme.</item>
+        <item>Ton ancien chrono est en train de gagner. Ne le laisse pas faire.</item>
+        <item>L\'écart grandit, boss. Referme-le maintenant.</item>
+        <item>Allez. Tu as déjà battu ce chrono. Attends. C\'est le tien.</item>
+        <item>Alerte. Fantôme devant. Mode poursuite activé.</item>
+        <item>Le fantôme s\'échappe, capitaine. Accélère.</item>
+        <item>Allez, légende. Ce fantôme n\'a pas de jambes. Toi, si.</item>
+        <item>Tu perds contre un enregistrement, boss. Inacceptable.</item>
+        <item>Pousse, légende. Reprends le fantôme coup après coup.</item>
+        <item>La course n\'est pas finie, capitaine. Va la reprendre.</item>
+        <item>En retard. Calcul du retour. Le retour a besoin de toi.</item>
+        <item>Allez. Double ton ancien chrono et dis-lui au revoir.</item>
+        <item>Écart détecté. Effort requis. Beaucoup d\'effort.</item>
+        <item>Le fantôme se moque de toi, légende. Probablement. Vas-y.</item>
+        <item>Chasse-le, boss. Fais paraître le fantôme lent.</item>
+        <item>Plus de puissance, capitaine. Ton ancien chrono prend la grosse tête.</item>
+        <item>Tu n\'es pas sur le rameur pour finir deuxième.</item>
+        <item>Erreur. Tu es en retard. Merci de redémarrer tes jambes.</item>
+        <item>Allez, légende. Chaque coup compte maintenant.</item>
+    </string-array>
+    <string-array name="coach_neutral_race_level">
+        <item>À égalité, légende. Qui le veut le plus ?</item>
+        <item>Côte à côte, capitaine. Le prochain coup est pour toi.</item>
+        <item>Égalité, boss. L\'égalité, c\'est ennuyeux. Casse-la.</item>
+        <item>Course égale. Calcul du résultat. Données insuffisantes. Rame plus fort.</item>
+        <item>Toi et ton ancien chrono, nez à nez. Choisis qui gagne.</item>
+        <item>Coude à coude, capitaine. Serre encore un peu.</item>
+        <item>Trop serré pour trancher. Tranche, boss.</item>
+        <item>À égalité avec le fantôme, légende. Il est temps de le laisser.</item>
+        <item>Juste là. Une poussée et le fantôme est derrière toi.</item>
+        <item>Égalité. Le robot est au bord de son siège. Il n\'a pas de siège.</item>
+        <item>Course serrée. Mène avec les jambes.</item>
+        <item>Égalité, capitaine. Dix coups durs. Maintenant.</item>
+        <item>Coude à coude. C\'est le moment amusant, légende.</item>
+        <item>Égalité. Plus pour longtemps, boss. Fais ton coup.</item>
+        <item>Le fantôme est juste à côté de toi. Dis bonjour. Puis file.</item>
+        <item>Égalité parfaite. Quelqu\'un doit cligner des yeux. Pas toi.</item>
+        <item>Course serrée, capitaine. Reste gourmand.</item>
+        <item>Proche. Si proche. Pousse, légende.</item>
+    </string-array>
+    <string-array name="coach_neutral_race_ahead">
+        <item>Tu gagnes, légende. Continue.</item>
+        <item>Devant ton record, capitaine. Ne regarde pas derrière. Bon, une fois.</item>
+        <item>Tu mènes, boss. Tiens bon.</item>
+        <item>Ton ancien chrono souffre. Toi, tu l\'écrases.</item>
+        <item>Nouveau record en approche. Reste calme.</item>
+        <item>Victoire en vue. Recalcul du record. Merci de patienter.</item>
+        <item>Devant, boss. Le fantôme est très déçu.</item>
+        <item>Continue, légende. Le fantôme ne te rattrapera pas comme ça.</item>
+        <item>Tu t\'échappes, capitaine. Souple et fort.</item>
+        <item>Tu mènes, légende. Fais comme si c\'était l\'habitude.</item>
+        <item>C\'est comme ça qu\'on fait. Garde l\'écart.</item>
+        <item>Le robot a mis à jour ton classement. Classement : légende.</item>
+        <item>L\'écart grandit, boss. Magnifique.</item>
+        <item>Tu te bats toi-même. Dans le bon sens.</item>
+        <item>Tu gagnes, capitaine. On fête à l\'arrivée seulement.</item>
+        <item>Garde la tête, légende. Ne te relâche pas.</item>
+        <item>Le fantôme s\'efface, boss. Maintiens la pression.</item>
+        <item>Probabilité de victoire : élevée. Effort requis : toujours élevé.</item>
+        <item>Devant ton record. Appelez la presse.</item>
+    </string-array>
+</resources>

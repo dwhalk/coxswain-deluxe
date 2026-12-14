@@ -8,47 +8,52 @@ import svenmeier.coxswain.rower.EnergyAdjuster;
 import static org.junit.Assert.assertEquals;
 
 /**
- * Test for {@link EnergyAdjuster}.
+ * Test for {@link EnergyAdjuster}: the weight difference is calories per hour.
  */
 public class EnergyAdjusterTest {
 
-	private void assertAdjusted(int out, int weight, int in) {
+	private int adjusted(int weight, int seconds, int energy) {
 		Measurement measurement = new Measurement();
+		EnergyAdjuster adjuster = new EnergyAdjuster(measurement, weight);
 
 		// needs distance to adjust
-		measurement.setDistance(1);
+		adjuster.setDistance(1);
+		adjuster.setDuration(seconds);
+		adjuster.setEnergy(energy);
 
-		assertEquals(out, new EnergyAdjuster(weight).adjust(measurement, in));
+		return measurement.getEnergy();
 	}
 
 	@Test
-	public void test() {
-		assertAdjusted(0, 68, 0);
+	public void sameWeightAsS4() {
+		assertEquals(100, adjusted(68, 1800, 100));
 	}
 
 	@Test
-	public void test26minutes() {
-		assertAdjusted(261, 65, 273);
-		assertAdjusted(299, 75, 273);
-		assertAdjusted(337, 85, 273);
-
-		assertAdjusted(355, 90, 273);
-
-		assertAdjusted(374, 95, 273);
-		assertAdjusted(412, 105, 273);
-		assertAdjusted(450, 115, 273);
-		assertAdjusted(488, 125, 273);
+	public void shortRowBarelyChanges() {
+		// 80 kg for 64 seconds: 45 kcal per hour more, i.e. 0.8 kcal
+		assertEquals(6, adjusted(80, 64, 5));
 	}
 
 	@Test
-	public void test40minutes() {
-		assertAdjusted(408, 65, 420);
-		assertAdjusted(484, 85, 420);
+	public void perHour() {
+		// 90 kg: 1.714 * 198.4 lb - 257.1 = 83 kcal per hour more
+		assertEquals(400 + 83, adjusted(90, 3600, 400));
+		assertEquals(400 + 41, adjusted(90, 1800, 400));
+	}
 
-		assertAdjusted(502, 90, 420);
+	@Test
+	public void lighterNeverBelowZero() {
+		assertEquals(0, adjusted(40, 3600, 10));
+	}
 
-		assertAdjusted(521, 95, 420);
-		assertAdjusted(559, 105, 420);
-		assertAdjusted(635, 125, 420);
+	@Test
+	public void noDistanceUnadjusted() {
+		Measurement measurement = new Measurement();
+		EnergyAdjuster adjuster = new EnergyAdjuster(measurement, 120);
+		adjuster.setDuration(3600);
+		adjuster.setEnergy(7);
+
+		assertEquals(7, measurement.getEnergy());
 	}
 }

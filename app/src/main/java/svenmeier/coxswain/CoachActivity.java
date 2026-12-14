@@ -448,7 +448,13 @@ public class CoachActivity extends AbstractActivity {
 		day.setVisibility(label.isEmpty() ? View.GONE : View.VISIBLE);
 
 		((TextView) row.findViewById(R.id.session_name)).setText(session.program.name.get());
-		((TextView) row.findViewById(R.id.session_info)).setText(Ui.describeTotal(context, session.program));
+		String info = Ui.describeTotal(context, session.program);
+		if (session.date > 0) {
+			String when = session.date == Coach.today() ? context.getString(R.string.coach_today)
+					: DateUtils.formatDateTime(context, session.date, DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_NO_YEAR | DateUtils.FORMAT_ABBREV_MONTH);
+			info = when + " · " + info;
+		}
+		((TextView) row.findViewById(R.id.session_info)).setText(info);
 		((SegmentsView) row.findViewById(R.id.session_segments)).setData(new SegmentsData(session.program));
 
 		TextView notes = row.findViewById(R.id.session_notes);

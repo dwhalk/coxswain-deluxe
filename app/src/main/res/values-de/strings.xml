@@ -552,4 +552,91 @@
         <item quantity="one">Plan mit %d Einheit importieren?</item>
         <item quantity="other">Plan mit %d Einheiten importieren?</item>
     </plurals>
+    <string name="home_today_overline">Heute · Trainingsplan</string>
+    <string name="home_today_done">Heute erledigt ✓</string>
+    <string name="home_today_details">Details &amp; Rennen</string>
+    <string name="home_today_start">%s starten</string>
+    <string name="coach_today">Heute</string>
+    <string name="home_coming_up">Als Nächstes</string>
+    <string name="home_manual">Einheit von Hand eintragen</string>
+    <string name="home_manual_hint">Keine Verbindung zum Ruderer? Zeit und Meter eingeben.</string>
+    <string name="manual_title">Einheit eintragen</string>
+    <string name="manual_message">Gib Zeit und Strecke vom Monitor ein. Split, Schläge und Kalorien werden geschätzt.</string>
+    <string name="manual_time">Zeit</string>
+    <string name="manual_time_hint">mm:ss</string>
+    <string name="manual_meters">Meter</string>
+    <string name="manual_meters_hint">5000</string>
+    <string name="manual_rate">Schlagzahl (optional)</string>
+    <string name="manual_rate_hint">Leer = geschätzt</string>
+    <string name="manual_program">Programm</string>
+    <string name="manual_when">Wann</string>
+    <string name="manual_save">Speichern</string>
+    <string name="manual_hint">Zeit wie 32:10 (oder 1:02:30), Strecke in Metern.</string>
+    <string name="manual_implausible">Dieses Tempo passt nicht zum Rudern. Prüfe Zeit und Meter.</string>
+    <string name="manual_spm">%d SPM</string>
+    <string name="manual_strokes">%d Schläge</string>
+    <string name="manual_saved">Einheit gespeichert</string>
+    <string name="manual_failed">Speichern fehlgeschlagen</string>
+    <string name="manual_future">Dieser Zeitpunkt liegt in der Zukunft.</string>
+    <string name="s4_record">S4-Daten aufzeichnen</string>
+    <string name="s4_record_hint">Speichert alles, was der Rudercomputer sendet, um die App mit der Anzeige zu vergleichen. Ab der nächsten Verbindung.</string>
+    <string name="s4_record_share">S4-Aufzeichnungen teilen</string>
+    <string name="s4_record_none">Noch keine Aufzeichnungen</string>
+    <string name="s4_record_delete">S4-Aufzeichnungen löschen</string>
+    <string name="s4_record_delete_confirm">Löschen</string>
+    <string name="s4_panel_waiting">Aufzeichnung an · warte auf den S4…</string>
+    <string name="s4_panel_expand">tippen zum Anzeigen</string>
+    <string name="s4_note">S4-Anzeige notieren</string>
+    <string name="s4_note_title">Was zeigt der S4?</string>
+    <string name="s4_note_message">Gib ein, was die Anzeige gerade zeigt. Lass weg, was nicht angezeigt wird.</string>
+    <string name="s4_note_meters">Meter</string>
+    <string name="s4_note_time">Zeit (h:mm:ss)</string>
+    <string name="s4_note_rate">Schlagzahl</string>
+    <string name="s4_note_split">Split /500 m (m:ss)</string>
+    <string name="s4_note_watts">Watt</string>
+    <string name="s4_note_kcal">Kalorien</string>
+    <string name="s4_note_other">Sonstiges</string>
+    <string name="s4_note_save">Speichern</string>
+    <string name="s4_noted">In der Aufzeichnung notiert</string>
+    <plurals name="s4_record_count">
+        <item quantity="one">%d Aufzeichnung</item>
+        <item quantity="other">%d Aufzeichnungen</item>
+    </plurals>
+    <string name="preference_audio_coach_title">Sprachcoaching</string>
+    <string name="preference_audio_coach_summary">Anfeuernde Ansagen, wenn ein Abschnitt einen Ziel-Split hat oder du gegen ein früheres Training ruderst</string>
+    <string name="preference_audio_coach_voice_title">Coaching-Stimme</string>
+    <string name="preference_audio_coach_gap_title">Abstand ansagen</string>
+    <string name="preference_audio_coach_gap_summary">Z. B. \"3 Sekunden zu langsam\" vor einer Ansage</string>
+    <string name="preference_audio_coach_robot_title">Roboterstimme</string>
+    <string name="preference_audio_coach_robot_summary">Tiefer und etwas langsamer, nur für die Ansagen</string>
+    <string name="preference_audio_coach_preview_title">Coaching-Ansagen anhören</string>
+    <string name="preference_audio_coach_preview_summary">Jede Ansage jeder Stimme anhören</string>
+    <string name="coach_voice_profile">Wie im Profil</string>
+    <string name="coach_voice_neutral">Neutral</string>
+    <string name="coach_situation_slow">Langsamer als der Ziel-Split</string>
+    <string name="coach_situation_on">Im Ziel-Split</string>
+    <string name="coach_situation_fast">Schneller als der Ziel-Split</string>
+    <string name="coach_situation_race_behind">Hinten im Rennen</string>
+    <string name="coach_situation_race_level">Kopf an Kopf</string>
+    <string name="coach_situation_race_ahead">Vorne im Rennen</string>
+    <string name="coach_preview_hint">Tippe auf eine Ansage, um sie wie beim Rudern zu hören.</string>
+    <string name="coach_preview_gaps">Abstände, vor einer Ansage</string>
+    <string name="coach_preview_random">Zufällige Ansage abspielen</string>
+    <string name="coach_preview_no_voice">Sprachausgabe ist auf diesem Telefon nicht verfügbar</string>
+    <plurals name="coach_gap_slow">
+        <item quantity="one">%d Sekunde zu langsam</item>
+        <item quantity="other">%d Sekunden zu langsam</item>
+    </plurals>
+    <plurals name="coach_gap_fast">
+        <item quantity="one">%d Sekunde zu schnell</item>
+        <item quantity="other">%d Sekunden zu schnell</item>
+    </plurals>
+    <plurals name="coach_gap_behind">
+        <item quantity="one">%d Meter zurück</item>
+        <item quantity="other">%d Meter zurück</item>
+    </plurals>
+    <plurals name="coach_gap_ahead">
+        <item quantity="one">%d Meter vorne</item>
+        <item quantity="other">%d Meter vorne</item>
+    </plurals>
 </resources>

@@ -47,6 +47,13 @@ public class FileTrace implements ITrace {
 
     }
 
+    /**
+     * Trace into the given file, e.g. a recording in the app's own files.
+     */
+    public FileTrace(File file) throws IOException {
+        writer = new BufferedWriter(new FileWriter(file));
+    }
+
     @Override
     public void comment(CharSequence string) {
         trace('#', string);

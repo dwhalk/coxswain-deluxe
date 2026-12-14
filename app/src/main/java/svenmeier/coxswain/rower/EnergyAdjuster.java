@@ -63,9 +63,13 @@ public class EnergyAdjuster extends Adjuster {
             // leave unadjusted
 	        super.setEnergy(energy);
         } else {
-            double adjusted = ((double)energy) - S4_CALORIES_FOR_WEIGHT + (CALORIES_FACTOR * (weight * KG_TO_POUNDS));
+            // the S4 assumes a fixed body weight, the difference is calories per hour
+            double perHour = (CALORIES_FACTOR * (weight * KG_TO_POUNDS)) - S4_CALORIES_FOR_WEIGHT;
+            double hours = getDuration() / 3600d;
 
-            super.setEnergy(Math.max(0, (int)adjusted));
+            double adjusted = ((double)energy) + perHour * hours;
+
+            super.setEnergy(Math.max(0, (int) Math.round(adjusted)));
         }
     }
 }

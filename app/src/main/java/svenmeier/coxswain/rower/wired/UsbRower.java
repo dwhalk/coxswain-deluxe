@@ -108,7 +108,13 @@ public class UsbRower extends Rower implements Runnable {
         if (Preference.getBoolean(context, R.string.preference_hardware_legacy).get()) {
             protocol = new Protocol3(transfer, trace);
         } else {
-            protocol = new Protocol4(transfer, trace);
+            Protocol4 protocol4 = new Protocol4(transfer, trace);
+            if (recording != null) {
+                S4Probe probe = new S4Probe(trace, recording.getName());
+                protocol4.setProbe(probe);
+                S4Probe.set(probe);
+            }
+            protocol = protocol4;
         }
 
         callback.onConnected();
@@ -123,6 +129,8 @@ public class UsbRower extends Rower implements Runnable {
 
     @Override
     public void close() {
+        S4Probe.set(null);
+
         super.close();
 
     	if (receiver != null) {
