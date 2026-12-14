@@ -62,7 +62,8 @@ public class WorkoutActivity extends AbstractActivity implements View.OnSystemUi
 			ValueBinding.SPLIT,
 			ValueBinding.PULSE,
 			ValueBinding.STROKE_RATE,
-			ValueBinding.ENERGY);
+			ValueBinding.ENERGY,
+			ValueBinding.AVERAGE_POWER);
 
 	private static final List<ValueBinding> DEFAULT_PACE_BINDING = Arrays.asList(
 			ValueBinding.DURATION,
@@ -73,7 +74,8 @@ public class WorkoutActivity extends AbstractActivity implements View.OnSystemUi
 			ValueBinding.SPLIT,
 			ValueBinding.DELTA_DISTANCE,
 			ValueBinding.STROKE_RATE,
-			ValueBinding.ENERGY);
+			ValueBinding.ENERGY,
+			ValueBinding.AVERAGE_POWER);
 
 	private static final int LEAN_BACK =
 			View.SYSTEM_UI_FLAG_LAYOUT_STABLE |
@@ -332,10 +334,15 @@ public class WorkoutActivity extends AbstractActivity implements View.OnSystemUi
 	}
 
 	/**
-	 * Once: saved tiles show the 500m split instead of the speed, plus calories.
+	 * Once each: saved tiles show the 500m split instead of the speed, plus calories, plus average watts.
 	 */
 	static void splitAndCalories(android.content.Context context) {
-		Preference<Boolean> done = Preference.getBoolean(context, R.string.preference_workout_binding_split).fallback(false);
+		updateTiles(context, R.string.preference_workout_binding_split, ValueBinding.ENERGY, true);
+		updateTiles(context, R.string.preference_workout_binding_watts, ValueBinding.AVERAGE_POWER, false);
+	}
+
+	private static void updateTiles(android.content.Context context, int flag, ValueBinding add, boolean split) {
+		Preference<Boolean> done = Preference.getBoolean(context, flag).fallback(false);
 		if (done.get()) {
 			return;
 		}
@@ -349,10 +356,10 @@ public class WorkoutActivity extends AbstractActivity implements View.OnSystemUi
 				}
 				List<ValueBinding> changed = new ArrayList<>();
 				for (ValueBinding binding : saved) {
-					changed.add(binding == ValueBinding.SPEED ? ValueBinding.SPLIT : binding);
+					changed.add(split && binding == ValueBinding.SPEED ? ValueBinding.SPLIT : binding);
 				}
-				if (!changed.contains(ValueBinding.ENERGY)) {
-					changed.add(ValueBinding.ENERGY);
+				if (!changed.contains(add)) {
+					changed.add(add);
 				}
 				preference.setList(changed);
 			} catch (Exception unreadable) {

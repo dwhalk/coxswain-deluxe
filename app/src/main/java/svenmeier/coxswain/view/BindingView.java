@@ -185,6 +185,9 @@ public class BindingView extends LinearLayout {
             case POWER:
                 limit(measurement.getPower(), limitPower);
                 break;
+            case AVERAGE_POWER:
+                limit(gym.getAveragePower(), 0);
+                break;
             case STROKE_RATIO:
                 limit(measurement.getStrokeRatio(), 0);
                 break;

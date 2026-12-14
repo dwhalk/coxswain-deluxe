@@ -28,6 +28,7 @@ public class BindingDialogFragment extends DialogFragment {
 			ValueBinding.STROKE_RATE,
 			ValueBinding.STROKE_RATIO,
 			ValueBinding.POWER,
+			ValueBinding.AVERAGE_POWER,
 			ValueBinding.TIME,
 			ValueBinding.SPLIT,
 			ValueBinding.AVERAGE_SPLIT,

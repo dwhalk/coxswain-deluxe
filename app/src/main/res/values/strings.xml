@@ -69,7 +69,7 @@
     <string name="power_watts">%d watts</string>
     <string name="power_label">Power</string>
     <string name="power_pattern">-000</string>
-    <string name="average_power_label">⌀ Power</string>
+    <string name="average_power_label">⌀ Watts</string>
     <string name="strokeRatio_label">Strokeratio</string>
     <string name="strokeRatio_pattern">1:0.0</string>
     <string name="time_label">Time</string>
@@ -227,6 +227,7 @@
     <string name="preference_workout_bindings_reset_summary">Reset workout bindings to defaults
     </string>
     <string name="preference_workout_binding_split" translatable="false">preference_workout_binding_split</string>
+    <string name="preference_workout_binding_watts" translatable="false">preference_workout_binding_watts</string>
     <string name="preference_workout_binding" translatable="false">preference_workout_binding
     </string>
     <string name="preference_workout_binding_pace" translatable="false">
