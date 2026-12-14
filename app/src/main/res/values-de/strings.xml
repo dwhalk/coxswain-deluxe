@@ -46,7 +46,7 @@
     <string name="energy_kilocalories">%,d kcal</string>
     <string name="energy_watthours">%,d Wh</string>
     <string name="energy_kilojoules">%,d kJ</string>
-    <string name="energy_label">Energie</string>
+    <string name="energy_label">Kalorien</string>
     <string name="energy_pattern">0000</string>
     <string name="strokeRate_strokesPerMinute_abbr">%d spm</string>
     <string name="strokeRate_strokesPerMinute">%d Züge in der Minute</string>
@@ -603,7 +603,7 @@
         <item quantity="other">%d Aufzeichnungen</item>
     </plurals>
     <string name="preference_audio_coach_title">Sprachcoaching</string>
-    <string name="preference_audio_coach_summary">Anfeuernde Ansagen, wenn ein Abschnitt einen Ziel-Split hat oder du gegen ein früheres Training ruderst</string>
+    <string name="preference_audio_coach_summary">Anfeuernde Ansagen, wenn ein Abschnitt einen Ziel-Split hat, wenn du gegen ein früheres Training ruderst, und alle 500 m beim freien Rudern</string>
     <string name="preference_audio_coach_voice_title">Coaching-Stimme</string>
     <string name="preference_audio_coach_gap_title">Abstand ansagen</string>
     <string name="preference_audio_coach_gap_summary">Z. B. \"3 Sekunden zu langsam\" vor einer Ansage</string>
@@ -619,6 +619,8 @@
     <string name="coach_situation_race_behind">Hinten im Rennen</string>
     <string name="coach_situation_race_level">Kopf an Kopf</string>
     <string name="coach_situation_race_ahead">Vorne im Rennen</string>
+    <string name="coach_situation_free_start">Freies Rudern: Start</string>
+    <string name="coach_situation_free_500">Freies Rudern: alle 500 m</string>
     <string name="coach_preview_hint">Tippe auf eine Ansage, um sie wie beim Rudern zu hören.</string>
     <string name="coach_preview_gaps">Abstände, vor einer Ansage</string>
     <string name="coach_preview_random">Zufällige Ansage abspielen</string>
@@ -638,5 +640,9 @@
     <plurals name="coach_gap_ahead">
         <item quantity="one">%d Meter vorne</item>
         <item quantity="other">%d Meter vorne</item>
+    </plurals>
+    <plurals name="coach_free_meters">
+        <item quantity="one">%d Meter</item>
+        <item quantity="other">%d Meter</item>
     </plurals>
 </resources>

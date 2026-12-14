@@ -33,6 +33,8 @@ import svenmeier.coxswain.gym.Measurement;
 import svenmeier.coxswain.gym.Workout;
 import svenmeier.coxswain.gym.Snapshot;
 import svenmeier.coxswain.gym.Segment;
+import svenmeier.coxswain.gym.Presets;
+import svenmeier.coxswain.gym.Program;
 
 /**
  */
@@ -356,6 +358,11 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
 
         private volatile int[] raceDistances;
 
+        /**
+         * Meters at which a free row is cheered on next.
+         */
+        private int freeMark = -1;
+
         @Override
         public void init() {
             cues = new CoachCues(context, CoachCues.voice(context));
@@ -369,6 +376,11 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
 
             if (gym.pace != racing) {
                 loadRace(gym.pace);
+            }
+
+            if (freeRow()) {
+                cheer(event, measurement);
+                return;
             }
 
             if (event != Event.ACKNOWLEDGED || progress == null) {
@@ -438,6 +450,43 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
             speakCoach(text.toString());
             spoken = situation;
             spokenAt = now;
+        }
+
+        /**
+         * A free row, not racing anything: no target to coach against, just cheering.
+         */
+        private boolean freeRow() {
+            Program program = gym.program;
+            return program != null && Presets.FREE_ROW.equals(program.preset.get()) && gym.pace == null;
+        }
+
+        /**
+         * Hype at the start of a free row and every 500 m.
+         */
+        private void cheer(Event event, Measurement measurement) {
+            int distance = measurement.getDistance();
+
+            if (event == Event.PROGRAM_START) {
+                freeMark = CoachCues.nextMark(distance);
+                speakCoach(cues.next(CoachCues.Situation.FREE_START));
+                return;
+            }
+
+            if (event != Event.ACKNOWLEDGED) {
+                return;
+            }
+
+            if (freeMark < 0 || distance < freeMark - CoachCues.FREE_EVERY) {
+                // joined late or a new workout: count from here
+                freeMark = CoachCues.nextMark(distance);
+                return;
+            }
+
+            if (distance >= freeMark) {
+                int mark = distance / CoachCues.FREE_EVERY * CoachCues.FREE_EVERY;
+                speakCoach(CoachCues.meters(context, mark) + ". " + cues.next(CoachCues.Situation.FREE_500));
+                freeMark = CoachCues.nextMark(distance);
+            }
         }
 
         /**

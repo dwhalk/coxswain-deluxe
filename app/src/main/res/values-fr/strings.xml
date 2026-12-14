@@ -46,7 +46,7 @@
     <string name="energy_kilocalories">%,d kcal</string>
     <string name="energy_watthours">%,d Wh</string>
     <string name="energy_kilojoules">%,d kJ</string>
-    <string name="energy_label">Énergie</string>
+    <string name="energy_label">Calories</string>
     <string name="energy_pattern">0000</string>
     <string name="strokeRate_strokesPerMinute_abbr">%d cpm</string>
     <string name="strokeRate_strokesPerMinute">%d coups par minute</string>
@@ -603,7 +603,7 @@
         <item quantity="other">%d enregistrements</item>
     </plurals>
     <string name="preference_audio_coach_title">Coaching vocal</string>
-    <string name="preference_audio_coach_summary">Des encouragements quand un segment a un temps au 500 cible ou que tu affrontes une séance précédente</string>
+    <string name="preference_audio_coach_summary">Des encouragements quand un segment a un temps au 500 cible, quand tu affrontes une séance précédente, et tous les 500 m en rameur libre</string>
     <string name="preference_audio_coach_voice_title">Voix du coach</string>
     <string name="preference_audio_coach_gap_title">Annoncer l\'écart</string>
     <string name="preference_audio_coach_gap_summary">Par ex. \"3 secondes trop lent\" avant un encouragement</string>
@@ -619,6 +619,8 @@
     <string name="coach_situation_race_behind">En retard dans la course</string>
     <string name="coach_situation_race_level">Coude à coude</string>
     <string name="coach_situation_race_ahead">En tête de la course</string>
+    <string name="coach_situation_free_start">Rameur libre : départ</string>
+    <string name="coach_situation_free_500">Rameur libre : tous les 500 m</string>
     <string name="coach_preview_hint">Touche une phrase pour l\'entendre comme pendant l\'effort.</string>
     <string name="coach_preview_gaps">Écarts, annoncés avant une phrase</string>
     <string name="coach_preview_random">Phrase au hasard</string>
@@ -638,5 +640,9 @@
     <plurals name="coach_gap_ahead">
         <item quantity="one">%d mètre d\'avance</item>
         <item quantity="other">%d mètres d\'avance</item>
+    </plurals>
+    <plurals name="coach_free_meters">
+        <item quantity="one">%d mètre</item>
+        <item quantity="other">%d mètres</item>
     </plurals>
 </resources>

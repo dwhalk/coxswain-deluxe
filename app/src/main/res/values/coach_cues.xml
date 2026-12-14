@@ -148,6 +148,52 @@
         <item>Look at big man go. Keep it rolling.</item>
         <item>Ahead of your best. Somebody call the press.</item>
     </string-array>
+    <string-array name="coach_male_free_start">
+        <item>Row hard, big boy. Let\'s get hot.</item>
+        <item>Free row initiated. Objective: get hot. Go, big man.</item>
+        <item>Welcome, champ. Today we turn up the heat.</item>
+        <item>Thermal target: hot. Current status: lukewarm. Fix that, big guy.</item>
+        <item>Grab the handle, king. Time to get hot.</item>
+        <item>Engines on, chief. Row hard and get spicy.</item>
+        <item>Systems ready. Heating protocol engaged. Row hard, big boy.</item>
+        <item>Row hard, stud. Hot is the only acceptable outcome.</item>
+        <item>Let\'s go, big boy. We are cooking today.</item>
+        <item>Warm-up is for the weak. Just kidding. But row hard, big man.</item>
+        <item>Pull hard, champ. I want to see steam.</item>
+        <item>No target today, big guy. Just you, the water, and getting hot.</item>
+        <item>Begin rowing. Begin sweating. Begin being hot, king.</item>
+        <item>Chief detected. Row hard. Heat levels will rise.</item>
+        <item>Time to get hot, big boy. The flywheel is ready if you are.</item>
+        <item>Free row, stud. Free to row hard. Free to get hot.</item>
+        <item>Preheat complete. Row hard, big boy.</item>
+        <item>Let\'s make this rower sweat, big man. Row hard.</item>
+        <item>Row hard, champ. Hot people row. You are people.</item>
+        <item>Ignition, big guy. Get hot, stay hot.</item>
+    </string-array>
+    <string-array name="coach_male_free_500">
+        <item>You are hot, big guy. Keep going.</item>
+        <item>Temperature rising. That is you, king. You are hot.</item>
+        <item>Another 500 down. Hot and getting hotter, chief.</item>
+        <item>Warning. Big boy is overheating. Do not stop.</item>
+        <item>You are on fire, stud. Metaphorically. Please do not actually catch fire.</item>
+        <item>Hot stroke, hot split, hot you. Carry on, big boy.</item>
+        <item>My sensors confirm it. You are hot, big man.</item>
+        <item>Champ is cooking. Keep the heat on.</item>
+        <item>That 500 was hot, big guy. Do it again.</item>
+        <item>You are hotter than my processor, king. Impressive.</item>
+        <item>Spicy rowing, chief. Keep it coming.</item>
+        <item>Look at you go, big boy. Hot, hot, hot.</item>
+        <item>Heat check passed. You are hot, stud.</item>
+        <item>Steam detected, big boy. That means you are hot.</item>
+        <item>You are hot and the water knows it, big man.</item>
+        <item>Keep pulling, champ. Hot is a lifestyle.</item>
+        <item>Another 500, big guy. Somebody call the fire department.</item>
+        <item>Thermostat says hot. The thermostat is you, king.</item>
+        <item>You make this rower look good, chief. Hot work.</item>
+        <item>Status: hot. Recommendation: stay hot, big boy.</item>
+        <item>That is how hot people row, stud. Next 500.</item>
+        <item>Smoking split, big boy. Keep it hot.</item>
+    </string-array>
     <string-array name="coach_female_slow">
         <item>Come on, girl. The split is waiting for you.</item>
         <item>Pace is low. Pick it up, queen.</item>
@@ -295,6 +341,52 @@
         <item>Look at her go. Keep it rolling, girl.</item>
         <item>Ahead of your best. Somebody call the press.</item>
     </string-array>
+    <string-array name="coach_female_free_start">
+        <item>Row hard, queen. Let\'s get hot.</item>
+        <item>Free row initiated. Objective: get hot. Go, girl.</item>
+        <item>Welcome, hot stuff. Today we turn up the heat.</item>
+        <item>Thermal target: hot. Current status: lukewarm. Fix that, superstar.</item>
+        <item>Grab the handle, boss lady. Time to get hot.</item>
+        <item>Engines on, queen. Row hard and get spicy.</item>
+        <item>Systems ready. Heating protocol engaged. Row hard, girl.</item>
+        <item>Row hard, gorgeous. Hot is the only acceptable outcome.</item>
+        <item>Let\'s go, queen. We are cooking today.</item>
+        <item>Warm-up is for the weak. Just kidding. But row hard, girl.</item>
+        <item>Pull hard, hot stuff. I want to see steam.</item>
+        <item>No target today, superstar. Just you, the water, and getting hot.</item>
+        <item>Begin rowing. Begin sweating. Begin being hot, boss lady.</item>
+        <item>Queen detected. Row hard. Heat levels will rise.</item>
+        <item>Time to get hot, girl. The flywheel is ready if you are.</item>
+        <item>Free row, gorgeous. Free to row hard. Free to get hot.</item>
+        <item>Preheat complete. Row hard, queen.</item>
+        <item>Let\'s make this rower sweat, girl. Row hard.</item>
+        <item>Row hard, hot stuff. Hot people row. You are people.</item>
+        <item>Ignition, superstar. Get hot, stay hot.</item>
+    </string-array>
+    <string-array name="coach_female_free_500">
+        <item>You are hot, superstar. Keep going.</item>
+        <item>Temperature rising. That is you, boss lady. You are hot.</item>
+        <item>Another 500 down. Hot and getting hotter, queen.</item>
+        <item>Warning. Girl is overheating. Do not stop.</item>
+        <item>You are on fire, gorgeous. Metaphorically. Please do not actually catch fire.</item>
+        <item>Hot stroke, hot split, hot you. Carry on, queen.</item>
+        <item>My sensors confirm it. You are hot, girl.</item>
+        <item>Hot stuff is cooking. Keep the heat on.</item>
+        <item>That 500 was hot, superstar. Do it again.</item>
+        <item>You are hotter than my processor, boss lady. Impressive.</item>
+        <item>Spicy rowing, queen. Keep it coming.</item>
+        <item>Look at you go, girl. Hot, hot, hot.</item>
+        <item>Heat check passed. You are hot, gorgeous.</item>
+        <item>Steam detected, queen. That means you are hot.</item>
+        <item>You are hot and the water knows it, girl.</item>
+        <item>Keep pulling, hot stuff. Hot is a lifestyle.</item>
+        <item>Another 500, superstar. Somebody call the fire department.</item>
+        <item>Thermostat says hot. The thermostat is you, boss lady.</item>
+        <item>You make this rower look good, queen. Hot work.</item>
+        <item>Status: hot. Recommendation: stay hot, girl.</item>
+        <item>That is how hot people row, gorgeous. Next 500.</item>
+        <item>Smoking split, queen. Keep it hot.</item>
+    </string-array>
     <string-array name="coach_neutral_slow">
         <item>Come on, champ. The split is waiting for you.</item>
         <item>Pace is low. Pick it up, legend.</item>
@@ -441,5 +533,51 @@
         <item>Strong lead, captain. Make it a statement.</item>
         <item>Look at you go, friend. Keep it rolling.</item>
         <item>Ahead of your best. Somebody call the press.</item>
+    </string-array>
+    <string-array name="coach_neutral_free_start">
+        <item>Row hard, champ. Let\'s get hot.</item>
+        <item>Free row initiated. Objective: get hot. Go, legend.</item>
+        <item>Welcome, superstar. Today we turn up the heat.</item>
+        <item>Thermal target: hot. Current status: lukewarm. Fix that, hot stuff.</item>
+        <item>Grab the handle, boss. Time to get hot.</item>
+        <item>Engines on, ace. Row hard and get spicy.</item>
+        <item>Systems ready. Heating protocol engaged. Row hard, rock star.</item>
+        <item>Row hard, legend. Hot is the only acceptable outcome.</item>
+        <item>Let\'s go, champ. We are cooking today.</item>
+        <item>Warm-up is for the weak. Just kidding. But row hard, legend.</item>
+        <item>Pull hard, superstar. I want to see steam.</item>
+        <item>No target today, hot stuff. Just you, the water, and getting hot.</item>
+        <item>Begin rowing. Begin sweating. Begin being hot, boss.</item>
+        <item>Ace detected. Row hard. Heat levels will rise.</item>
+        <item>Time to get hot, rock star. The flywheel is ready if you are.</item>
+        <item>Free row, legend. Free to row hard. Free to get hot.</item>
+        <item>Preheat complete. Row hard, champ.</item>
+        <item>Let\'s make this rower sweat, legend. Row hard.</item>
+        <item>Row hard, superstar. Hot people row. You are people.</item>
+        <item>Ignition, hot stuff. Get hot, stay hot.</item>
+    </string-array>
+    <string-array name="coach_neutral_free_500">
+        <item>You are hot, hot stuff. Keep going.</item>
+        <item>Temperature rising. That is you, boss. You are hot.</item>
+        <item>Another 500 down. Hot and getting hotter, ace.</item>
+        <item>Warning. Rock star is overheating. Do not stop.</item>
+        <item>You are on fire, legend. Metaphorically. Please do not actually catch fire.</item>
+        <item>Hot stroke, hot split, hot you. Carry on, champ.</item>
+        <item>My sensors confirm it. You are hot, legend.</item>
+        <item>Superstar is cooking. Keep the heat on.</item>
+        <item>That 500 was hot, hot stuff. Do it again.</item>
+        <item>You are hotter than my processor, boss. Impressive.</item>
+        <item>Spicy rowing, ace. Keep it coming.</item>
+        <item>Look at you go, rock star. Hot, hot, hot.</item>
+        <item>Heat check passed. You are hot, legend.</item>
+        <item>Steam detected, champ. That means you are hot.</item>
+        <item>You are hot and the water knows it, legend.</item>
+        <item>Keep pulling, superstar. Hot is a lifestyle.</item>
+        <item>Another 500, hot stuff. Somebody call the fire department.</item>
+        <item>Thermostat says hot. The thermostat is you, boss.</item>
+        <item>You make this rower look good, ace. Hot work.</item>
+        <item>Status: hot. Recommendation: stay hot, rock star.</item>
+        <item>That is how hot people row, legend. Next 500.</item>
+        <item>Smoking split, champ. Keep it hot.</item>
     </string-array>
 </resources>

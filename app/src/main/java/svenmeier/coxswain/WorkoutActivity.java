@@ -59,19 +59,23 @@ public class WorkoutActivity extends AbstractActivity implements View.OnSystemUi
 			ValueBinding.DURATION,
 			ValueBinding.DISTANCE,
 			ValueBinding.STROKES,
-			ValueBinding.SPEED,
+			ValueBinding.SPLIT,
 			ValueBinding.PULSE,
-			ValueBinding.STROKE_RATE);
+			ValueBinding.STROKE_RATE,
+			ValueBinding.ENERGY,
+			ValueBinding.AVERAGE_POWER);
 
 	private static final List<ValueBinding> DEFAULT_PACE_BINDING = Arrays.asList(
 			ValueBinding.DURATION,
 			ValueBinding.DISTANCE,
 			ValueBinding.STROKES,
-			ValueBinding.SPEED,
+			ValueBinding.SPLIT,
 			ValueBinding.STROKES,
-			ValueBinding.SPEED,
+			ValueBinding.SPLIT,
 			ValueBinding.DELTA_DISTANCE,
-			ValueBinding.STROKE_RATE);
+			ValueBinding.STROKE_RATE,
+			ValueBinding.ENERGY,
+			ValueBinding.AVERAGE_POWER);
 
 	private static final int LEAN_BACK =
 			View.SYSTEM_UI_FLAG_LAYOUT_STABLE |
@@ -329,7 +333,46 @@ public class WorkoutActivity extends AbstractActivity implements View.OnSystemUi
 		}
 	}
 
+	/**
+	 * Once each: saved tiles show the 500m split instead of the speed, plus calories, plus average watts.
+	 */
+	static void splitAndCalories(android.content.Context context) {
+		updateTiles(context, R.string.preference_workout_binding_split, ValueBinding.ENERGY, true);
+		updateTiles(context, R.string.preference_workout_binding_watts, ValueBinding.AVERAGE_POWER, false);
+	}
+
+	private static void updateTiles(android.content.Context context, int flag, ValueBinding add, boolean split) {
+		Preference<Boolean> done = Preference.getBoolean(context, flag).fallback(false);
+		if (done.get()) {
+			return;
+		}
+
+		for (int key : new int[]{R.string.preference_workout_binding, R.string.preference_workout_binding_pace}) {
+			Preference<ValueBinding> preference = Preference.getEnum(context, ValueBinding.class, key);
+			try {
+				List<ValueBinding> saved = preference.getList();
+				if (saved == null || saved.isEmpty()) {
+					continue;
+				}
+				List<ValueBinding> changed = new ArrayList<>();
+				for (ValueBinding binding : saved) {
+					changed.add(split && binding == ValueBinding.SPEED ? ValueBinding.SPLIT : binding);
+				}
+				if (!changed.contains(add)) {
+					changed.add(add);
+				}
+				preference.setList(changed);
+			} catch (Exception unreadable) {
+				// the defaults are used anyway
+			}
+		}
+
+		done.set(true);
+	}
+
 	private void writeToGrid() {
+		splitAndCalories(this);
+
 		List<ValueBinding> defaultBinding;
 		if (gym.pace == null) {
 			defaultBinding = DEFAULT_BINDING;

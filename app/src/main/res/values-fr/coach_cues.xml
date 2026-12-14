@@ -133,6 +133,52 @@
         <item>Probabilité de victoire : élevée. Effort requis : toujours élevé.</item>
         <item>Devant ton record. Appelez la presse.</item>
     </string-array>
+    <string-array name="coach_male_free_start">
+        <item>Rame fort, mon grand. On va chauffer.</item>
+        <item>Rameur libre lancé. Objectif : chauffer. Vas-y, champion.</item>
+        <item>Bienvenue, mon roi. Aujourd\'hui, on monte le chauffage.</item>
+        <item>Cible thermique : brûlant. État actuel : tiède. Corrige ça, chef.</item>
+        <item>Attrape la poignée, beau gosse. C\'est l\'heure de chauffer.</item>
+        <item>Moteurs allumés, costaud. Rame fort et mets du piment.</item>
+        <item>Systèmes prêts. Protocole de chauffe activé. Rame fort, mon grand.</item>
+        <item>Rame fort, mon gars. La chaleur est le seul résultat acceptable.</item>
+        <item>C\'est parti, mon grand. Aujourd\'hui, on cuisine.</item>
+        <item>L\'échauffement, c\'est pour les faibles. Je plaisante. Mais rame fort, champion.</item>
+        <item>Tire fort, mon roi. Je veux voir de la vapeur.</item>
+        <item>Pas d\'objectif aujourd\'hui, chef. Juste toi, l\'eau et la chaleur.</item>
+        <item>Début de la rame. Début de la sueur. Début du feu, beau gosse.</item>
+        <item>Détection : costaud. Rame fort. La température va monter.</item>
+        <item>C\'est l\'heure de chauffer, mon grand. Le volant est prêt si tu l\'es.</item>
+        <item>Rameur libre, mon gars. Libre de ramer fort. Libre de chauffer.</item>
+        <item>Préchauffage terminé. Rame fort, mon grand.</item>
+        <item>Fais transpirer ce rameur, champion. Rame fort.</item>
+        <item>Rame fort, mon roi. Les gens en feu rament. Tu en fais partie.</item>
+        <item>Allumage, chef. Prends feu et garde le feu.</item>
+    </string-array>
+    <string-array name="coach_male_free_500">
+        <item>Tu es en feu, chef. Continue.</item>
+        <item>La température monte. C\'est toi, beau gosse. Tu es en feu.</item>
+        <item>Encore 500 de faits. Ça chauffe de plus en plus, costaud.</item>
+        <item>Alerte. Surchauffe détectée, mon grand. Ne t\'arrête pas.</item>
+        <item>Tu brûles tout, mon gars. Au sens figuré. Merci de ne pas vraiment prendre feu.</item>
+        <item>Coup chaud, split chaud, et toi en feu. Continue, mon grand.</item>
+        <item>Mes capteurs le confirment. Tu es en feu, champion.</item>
+        <item>Ça cuisine, mon roi. Garde la chaleur.</item>
+        <item>Ces 500 étaient brûlants, chef. Encore une fois.</item>
+        <item>Tu chauffes plus que mon processeur, beau gosse. Impressionnant.</item>
+        <item>Rame épicée, costaud. Continue comme ça.</item>
+        <item>Regarde-toi, mon grand. Ça chauffe, ça chauffe, ça chauffe.</item>
+        <item>Test de chaleur réussi. Tu es en feu, mon gars.</item>
+        <item>Vapeur détectée, mon grand. Ça veut dire que tu es en feu.</item>
+        <item>Tu es en feu, et l\'eau le sait, champion.</item>
+        <item>Continue de tirer, mon roi. Le feu, c\'est un mode de vie.</item>
+        <item>Encore 500, chef. Quelqu\'un appelle les pompiers.</item>
+        <item>Le thermostat dit : brûlant. Le thermostat, c\'est toi, beau gosse.</item>
+        <item>Tu fais briller ce rameur, costaud. Quel feu.</item>
+        <item>Statut : en feu. Recommandation : rester en feu, mon grand.</item>
+        <item>C\'est comme ça que rament les gens en feu, mon gars. Les 500 suivants.</item>
+        <item>Split fumant, mon grand. Garde le feu.</item>
+    </string-array>
     <string-array name="coach_female_slow">
         <item>Allez, ma grande. Le temps au 500 t\'attend.</item>
         <item>Allure trop basse. Accélère, ma reine.</item>
@@ -265,6 +311,52 @@
         <item>Probabilité de victoire : élevée. Effort requis : toujours élevé.</item>
         <item>Devant ton record. Appelez la presse.</item>
     </string-array>
+    <string-array name="coach_female_free_start">
+        <item>Rame fort, ma reine. On va chauffer.</item>
+        <item>Rameur libre lancé. Objectif : chauffer. Vas-y, championne.</item>
+        <item>Bienvenue, ma belle. Aujourd\'hui, on monte le chauffage.</item>
+        <item>Cible thermique : brûlant. État actuel : tiède. Corrige ça, patronne.</item>
+        <item>Attrape la poignée, superstar. C\'est l\'heure de chauffer.</item>
+        <item>Moteurs allumés, beauté. Rame fort et mets du piment.</item>
+        <item>Systèmes prêts. Protocole de chauffe activé. Rame fort, ma reine.</item>
+        <item>Rame fort, ma grande. La chaleur est le seul résultat acceptable.</item>
+        <item>C\'est parti, ma reine. Aujourd\'hui, on cuisine.</item>
+        <item>L\'échauffement, c\'est pour les faibles. Je plaisante. Mais rame fort, championne.</item>
+        <item>Tire fort, ma belle. Je veux voir de la vapeur.</item>
+        <item>Pas d\'objectif aujourd\'hui, patronne. Juste toi, l\'eau et la chaleur.</item>
+        <item>Début de la rame. Début de la sueur. Début du feu, superstar.</item>
+        <item>Détection : beauté. Rame fort. La température va monter.</item>
+        <item>C\'est l\'heure de chauffer, ma reine. Le volant est prêt si tu l\'es.</item>
+        <item>Rameur libre, ma grande. Libre de ramer fort. Libre de chauffer.</item>
+        <item>Préchauffage terminé. Rame fort, ma reine.</item>
+        <item>Fais transpirer ce rameur, championne. Rame fort.</item>
+        <item>Rame fort, ma belle. Les gens en feu rament. Tu en fais partie.</item>
+        <item>Allumage, patronne. Prends feu et garde le feu.</item>
+    </string-array>
+    <string-array name="coach_female_free_500">
+        <item>Tu es en feu, patronne. Continue.</item>
+        <item>La température monte. C\'est toi, superstar. Tu es en feu.</item>
+        <item>Encore 500 de faits. Ça chauffe de plus en plus, beauté.</item>
+        <item>Alerte. Surchauffe détectée, ma reine. Ne t\'arrête pas.</item>
+        <item>Tu brûles tout, ma grande. Au sens figuré. Merci de ne pas vraiment prendre feu.</item>
+        <item>Coup chaud, split chaud, et toi en feu. Continue, ma reine.</item>
+        <item>Mes capteurs le confirment. Tu es en feu, championne.</item>
+        <item>Ça cuisine, ma belle. Garde la chaleur.</item>
+        <item>Ces 500 étaient brûlants, patronne. Encore une fois.</item>
+        <item>Tu chauffes plus que mon processeur, superstar. Impressionnant.</item>
+        <item>Rame épicée, beauté. Continue comme ça.</item>
+        <item>Regarde-toi, ma reine. Ça chauffe, ça chauffe, ça chauffe.</item>
+        <item>Test de chaleur réussi. Tu es en feu, ma grande.</item>
+        <item>Vapeur détectée, ma reine. Ça veut dire que tu es en feu.</item>
+        <item>Tu es en feu, et l\'eau le sait, championne.</item>
+        <item>Continue de tirer, ma belle. Le feu, c\'est un mode de vie.</item>
+        <item>Encore 500, patronne. Quelqu\'un appelle les pompiers.</item>
+        <item>Le thermostat dit : brûlant. Le thermostat, c\'est toi, superstar.</item>
+        <item>Tu fais briller ce rameur, beauté. Quel feu.</item>
+        <item>Statut : en feu. Recommandation : rester en feu, ma reine.</item>
+        <item>C\'est comme ça que rament les gens en feu, ma grande. Les 500 suivants.</item>
+        <item>Split fumant, ma reine. Garde le feu.</item>
+    </string-array>
     <string-array name="coach_neutral_slow">
         <item>Allez, légende. Le temps au 500 t\'attend.</item>
         <item>Allure trop basse. Accélère, capitaine.</item>
@@ -396,5 +488,51 @@
         <item>Le fantôme s\'efface, boss. Maintiens la pression.</item>
         <item>Probabilité de victoire : élevée. Effort requis : toujours élevé.</item>
         <item>Devant ton record. Appelez la presse.</item>
+    </string-array>
+    <string-array name="coach_neutral_free_start">
+        <item>Rame fort, superstar. On va chauffer.</item>
+        <item>Rameur libre lancé. Objectif : chauffer. Vas-y, légende.</item>
+        <item>Bienvenue, star. Aujourd\'hui, on monte le chauffage.</item>
+        <item>Cible thermique : brûlant. État actuel : tiède. Corrige ça, machine.</item>
+        <item>Attrape la poignée, crack. C\'est l\'heure de chauffer.</item>
+        <item>Moteurs allumés, fusée. Rame fort et mets du piment.</item>
+        <item>Systèmes prêts. Protocole de chauffe activé. Rame fort, légende.</item>
+        <item>Rame fort, pro. La chaleur est le seul résultat acceptable.</item>
+        <item>C\'est parti, superstar. Aujourd\'hui, on cuisine.</item>
+        <item>L\'échauffement, c\'est pour les faibles. Je plaisante. Mais rame fort, légende.</item>
+        <item>Tire fort, star. Je veux voir de la vapeur.</item>
+        <item>Pas d\'objectif aujourd\'hui, machine. Juste toi, l\'eau et la chaleur.</item>
+        <item>Début de la rame. Début de la sueur. Début du feu, crack.</item>
+        <item>Détection : fusée. Rame fort. La température va monter.</item>
+        <item>C\'est l\'heure de chauffer, légende. Le volant est prêt si tu l\'es.</item>
+        <item>Rameur libre, pro. Libre de ramer fort. Libre de chauffer.</item>
+        <item>Préchauffage terminé. Rame fort, superstar.</item>
+        <item>Fais transpirer ce rameur, légende. Rame fort.</item>
+        <item>Rame fort, star. Les gens en feu rament. Tu en fais partie.</item>
+        <item>Allumage, machine. Prends feu et garde le feu.</item>
+    </string-array>
+    <string-array name="coach_neutral_free_500">
+        <item>Tu es en feu, machine. Continue.</item>
+        <item>La température monte. C\'est toi, crack. Tu es en feu.</item>
+        <item>Encore 500 de faits. Ça chauffe de plus en plus, fusée.</item>
+        <item>Alerte. Surchauffe détectée, légende. Ne t\'arrête pas.</item>
+        <item>Tu brûles tout, pro. Au sens figuré. Merci de ne pas vraiment prendre feu.</item>
+        <item>Coup chaud, split chaud, et toi en feu. Continue, superstar.</item>
+        <item>Mes capteurs le confirment. Tu es en feu, légende.</item>
+        <item>Ça cuisine, star. Garde la chaleur.</item>
+        <item>Ces 500 étaient brûlants, machine. Encore une fois.</item>
+        <item>Tu chauffes plus que mon processeur, crack. Impressionnant.</item>
+        <item>Rame épicée, fusée. Continue comme ça.</item>
+        <item>Regarde-toi, légende. Ça chauffe, ça chauffe, ça chauffe.</item>
+        <item>Test de chaleur réussi. Tu es en feu, pro.</item>
+        <item>Vapeur détectée, superstar. Ça veut dire que tu es en feu.</item>
+        <item>Tu es en feu, et l\'eau le sait, légende.</item>
+        <item>Continue de tirer, star. Le feu, c\'est un mode de vie.</item>
+        <item>Encore 500, machine. Quelqu\'un appelle les pompiers.</item>
+        <item>Le thermostat dit : brûlant. Le thermostat, c\'est toi, crack.</item>
+        <item>Tu fais briller ce rameur, fusée. Quel feu.</item>
+        <item>Statut : en feu. Recommandation : rester en feu, légende.</item>
+        <item>C\'est comme ça que rament les gens en feu, pro. Les 500 suivants.</item>
+        <item>Split fumant, superstar. Garde le feu.</item>
     </string-array>
 </resources>

@@ -69,6 +69,13 @@ public class Gym {
     private Measurement measurement = new Measurement();
 
     /**
+     * Watt-seconds rowed so far and the duration they cover, for the average power.
+     */
+    private long powerSum;
+
+    private int powerDuration;
+
+    /**
      * The selected program.
      */
     public Program program;
@@ -425,6 +432,8 @@ public class Gym {
 
         this.measurement = measurement;
 
+        sumPower(measurement);
+
         if (program != null) {
             // program is selected
 
@@ -585,6 +594,26 @@ public class Gym {
     /**
      * The last measurement.
      */
+    private void sumPower(Measurement measurement) {
+        int duration = measurement.getDuration();
+        if (duration < powerDuration) {
+            // a new workout
+            powerSum = 0;
+            powerDuration = 0;
+        }
+        if (duration > powerDuration) {
+            powerSum += (long) measurement.getPower() * (duration - powerDuration);
+            powerDuration = duration;
+        }
+    }
+
+    /**
+     * Average power in watts over the duration of the current workout.
+     */
+    public int getAveragePower() {
+        return powerDuration == 0 ? 0 : (int) (powerSum / powerDuration);
+    }
+
     public Measurement getMeasurement() {
         return measurement;
     }

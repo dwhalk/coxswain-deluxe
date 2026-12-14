@@ -133,6 +133,52 @@
         <item>Siegchance: hoch. Benötigter Einsatz: immer noch hoch.</item>
         <item>Vor deiner Bestzeit. Ruft jemand die Presse an.</item>
     </string-array>
+    <string-array name="coach_male_free_start">
+        <item>Ruder hart, großer Junge. Jetzt wird es heiß.</item>
+        <item>Freies Rudern gestartet. Ziel: heiß werden. Los, Großer.</item>
+        <item>Willkommen, Champ. Heute drehen wir die Hitze auf.</item>
+        <item>Temperaturziel: heiß. Aktueller Zustand: lauwarm. Ändere das, König.</item>
+        <item>Schnapp dir den Griff, Chef. Zeit, heiß zu werden.</item>
+        <item>Motoren an, Kumpel. Ruder hart und bring Würze rein.</item>
+        <item>Systeme bereit. Heizprotokoll aktiviert. Ruder hart, großer Junge.</item>
+        <item>Ruder hart, Kraftprotz. Heiß ist das einzig akzeptable Ergebnis.</item>
+        <item>Los geht\'s, großer Junge. Heute wird gekocht.</item>
+        <item>Aufwärmen ist für Schwache. Kleiner Scherz. Aber ruder hart, Großer.</item>
+        <item>Zieh hart, Champ. Ich will Dampf sehen.</item>
+        <item>Heute kein Ziel, König. Nur du, das Wasser und die Hitze.</item>
+        <item>Rudern beginnen. Schwitzen beginnen. Heiß sein beginnen, Chef.</item>
+        <item>Kumpel erkannt. Ruder hart. Die Temperatur wird steigen.</item>
+        <item>Zeit, heiß zu werden, großer Junge. Das Schwungrad ist bereit, wenn du es bist.</item>
+        <item>Freies Rudern, Kraftprotz. Frei, hart zu rudern. Frei, heiß zu werden.</item>
+        <item>Vorheizen abgeschlossen. Ruder hart, großer Junge.</item>
+        <item>Bring dieses Rudergerät zum Schwitzen, Großer. Ruder hart.</item>
+        <item>Ruder hart, Champ. Heiße Leute rudern. Du gehörst dazu.</item>
+        <item>Zündung, König. Werd heiß, bleib heiß.</item>
+    </string-array>
+    <string-array name="coach_male_free_500">
+        <item>Du bist heiß, König. Weiter so.</item>
+        <item>Temperatur steigt. Das bist du, Chef. Du bist heiß.</item>
+        <item>Wieder 500 geschafft. Heiß und immer heißer, Kumpel.</item>
+        <item>Warnung. Großer Junge überhitzt. Nicht anhalten.</item>
+        <item>Du brennst, Kraftprotz. Im übertragenen Sinne. Bitte nicht wirklich Feuer fangen.</item>
+        <item>Heißer Schlag, heißer Split, heißes Du. Weiter, großer Junge.</item>
+        <item>Meine Sensoren bestätigen es. Du bist heiß, Großer.</item>
+        <item>Champ kocht. Halt die Hitze.</item>
+        <item>Die 500 waren heiß, König. Gleich nochmal.</item>
+        <item>Du bist heißer als mein Prozessor, Chef. Beeindruckend.</item>
+        <item>Scharfes Rudern, Kumpel. Mehr davon.</item>
+        <item>Schau dich an, großer Junge. Heiß, heiß, heiß.</item>
+        <item>Hitzetest bestanden. Du bist heiß, Kraftprotz.</item>
+        <item>Dampf erkannt, großer Junge. Das heißt, du bist heiß.</item>
+        <item>Du bist heiß, und das Wasser weiß es, Großer.</item>
+        <item>Weiterziehen, Champ. Heiß ist ein Lebensstil.</item>
+        <item>Wieder 500, König. Ruft jemand die Feuerwehr?</item>
+        <item>Das Thermostat sagt heiß. Das Thermostat bist du, Chef.</item>
+        <item>Du lässt dieses Rudergerät gut aussehen, Kumpel. Heiße Arbeit.</item>
+        <item>Status: heiß. Empfehlung: heiß bleiben, großer Junge.</item>
+        <item>So rudern heiße Leute, Kraftprotz. Nächste 500.</item>
+        <item>Rauchender Split, großer Junge. Bleib heiß.</item>
+    </string-array>
     <string-array name="coach_female_slow">
         <item>Komm schon, Mädel. Der Split wartet auf dich.</item>
         <item>Tempo zu niedrig. Leg zu, Königin.</item>
@@ -265,6 +311,52 @@
         <item>Siegchance: hoch. Benötigter Einsatz: immer noch hoch.</item>
         <item>Vor deiner Bestzeit. Ruft jemand die Presse an.</item>
     </string-array>
+    <string-array name="coach_female_free_start">
+        <item>Ruder hart, Königin. Jetzt wird es heiß.</item>
+        <item>Freies Rudern gestartet. Ziel: heiß werden. Los, Mädel.</item>
+        <item>Willkommen, Superstar. Heute drehen wir die Hitze auf.</item>
+        <item>Temperaturziel: heiß. Aktueller Zustand: lauwarm. Ändere das, Chefin.</item>
+        <item>Schnapp dir den Griff, Queen. Zeit, heiß zu werden.</item>
+        <item>Motoren an, Lady. Ruder hart und bring Würze rein.</item>
+        <item>Systeme bereit. Heizprotokoll aktiviert. Ruder hart, Königin.</item>
+        <item>Ruder hart, Hübsche. Heiß ist das einzig akzeptable Ergebnis.</item>
+        <item>Los geht\'s, Königin. Heute wird gekocht.</item>
+        <item>Aufwärmen ist für Schwache. Kleiner Scherz. Aber ruder hart, Mädel.</item>
+        <item>Zieh hart, Superstar. Ich will Dampf sehen.</item>
+        <item>Heute kein Ziel, Chefin. Nur du, das Wasser und die Hitze.</item>
+        <item>Rudern beginnen. Schwitzen beginnen. Heiß sein beginnen, Queen.</item>
+        <item>Lady erkannt. Ruder hart. Die Temperatur wird steigen.</item>
+        <item>Zeit, heiß zu werden, Königin. Das Schwungrad ist bereit, wenn du es bist.</item>
+        <item>Freies Rudern, Hübsche. Frei, hart zu rudern. Frei, heiß zu werden.</item>
+        <item>Vorheizen abgeschlossen. Ruder hart, Königin.</item>
+        <item>Bring dieses Rudergerät zum Schwitzen, Mädel. Ruder hart.</item>
+        <item>Ruder hart, Superstar. Heiße Leute rudern. Du gehörst dazu.</item>
+        <item>Zündung, Chefin. Werd heiß, bleib heiß.</item>
+    </string-array>
+    <string-array name="coach_female_free_500">
+        <item>Du bist heiß, Chefin. Weiter so.</item>
+        <item>Temperatur steigt. Das bist du, Queen. Du bist heiß.</item>
+        <item>Wieder 500 geschafft. Heiß und immer heißer, Lady.</item>
+        <item>Warnung. Königin überhitzt. Nicht anhalten.</item>
+        <item>Du brennst, Hübsche. Im übertragenen Sinne. Bitte nicht wirklich Feuer fangen.</item>
+        <item>Heißer Schlag, heißer Split, heißes Du. Weiter, Königin.</item>
+        <item>Meine Sensoren bestätigen es. Du bist heiß, Mädel.</item>
+        <item>Superstar kocht. Halt die Hitze.</item>
+        <item>Die 500 waren heiß, Chefin. Gleich nochmal.</item>
+        <item>Du bist heißer als mein Prozessor, Queen. Beeindruckend.</item>
+        <item>Scharfes Rudern, Lady. Mehr davon.</item>
+        <item>Schau dich an, Königin. Heiß, heiß, heiß.</item>
+        <item>Hitzetest bestanden. Du bist heiß, Hübsche.</item>
+        <item>Dampf erkannt, Königin. Das heißt, du bist heiß.</item>
+        <item>Du bist heiß, und das Wasser weiß es, Mädel.</item>
+        <item>Weiterziehen, Superstar. Heiß ist ein Lebensstil.</item>
+        <item>Wieder 500, Chefin. Ruft jemand die Feuerwehr?</item>
+        <item>Das Thermostat sagt heiß. Das Thermostat bist du, Queen.</item>
+        <item>Du lässt dieses Rudergerät gut aussehen, Lady. Heiße Arbeit.</item>
+        <item>Status: heiß. Empfehlung: heiß bleiben, Königin.</item>
+        <item>So rudern heiße Leute, Hübsche. Nächste 500.</item>
+        <item>Rauchender Split, Königin. Bleib heiß.</item>
+    </string-array>
     <string-array name="coach_neutral_slow">
         <item>Komm schon, Legende. Der Split wartet auf dich.</item>
         <item>Tempo zu niedrig. Leg zu, Boss.</item>
@@ -396,5 +488,51 @@
         <item>Der Geist verblasst, Boss. Bleib dran.</item>
         <item>Siegchance: hoch. Benötigter Einsatz: immer noch hoch.</item>
         <item>Vor deiner Bestzeit. Ruft jemand die Presse an.</item>
+    </string-array>
+    <string-array name="coach_neutral_free_start">
+        <item>Ruder hart, Champ. Jetzt wird es heiß.</item>
+        <item>Freies Rudern gestartet. Ziel: heiß werden. Los, Legende.</item>
+        <item>Willkommen, Superstar. Heute drehen wir die Hitze auf.</item>
+        <item>Temperaturziel: heiß. Aktueller Zustand: lauwarm. Ändere das, Ass.</item>
+        <item>Schnapp dir den Griff, Kraftpaket. Zeit, heiß zu werden.</item>
+        <item>Motoren an, Rakete. Ruder hart und bring Würze rein.</item>
+        <item>Systeme bereit. Heizprotokoll aktiviert. Ruder hart, Legende.</item>
+        <item>Ruder hart, Profi. Heiß ist das einzig akzeptable Ergebnis.</item>
+        <item>Los geht\'s, Champ. Heute wird gekocht.</item>
+        <item>Aufwärmen ist für Schwache. Kleiner Scherz. Aber ruder hart, Legende.</item>
+        <item>Zieh hart, Superstar. Ich will Dampf sehen.</item>
+        <item>Heute kein Ziel, Ass. Nur du, das Wasser und die Hitze.</item>
+        <item>Rudern beginnen. Schwitzen beginnen. Heiß sein beginnen, Kraftpaket.</item>
+        <item>Rakete erkannt. Ruder hart. Die Temperatur wird steigen.</item>
+        <item>Zeit, heiß zu werden, Legende. Das Schwungrad ist bereit, wenn du es bist.</item>
+        <item>Freies Rudern, Profi. Frei, hart zu rudern. Frei, heiß zu werden.</item>
+        <item>Vorheizen abgeschlossen. Ruder hart, Champ.</item>
+        <item>Bring dieses Rudergerät zum Schwitzen, Legende. Ruder hart.</item>
+        <item>Ruder hart, Superstar. Heiße Leute rudern. Du gehörst dazu.</item>
+        <item>Zündung, Ass. Werd heiß, bleib heiß.</item>
+    </string-array>
+    <string-array name="coach_neutral_free_500">
+        <item>Du bist heiß, Ass. Weiter so.</item>
+        <item>Temperatur steigt. Das bist du, Kraftpaket. Du bist heiß.</item>
+        <item>Wieder 500 geschafft. Heiß und immer heißer, Rakete.</item>
+        <item>Warnung. Legende überhitzt. Nicht anhalten.</item>
+        <item>Du brennst, Profi. Im übertragenen Sinne. Bitte nicht wirklich Feuer fangen.</item>
+        <item>Heißer Schlag, heißer Split, heißes Du. Weiter, Champ.</item>
+        <item>Meine Sensoren bestätigen es. Du bist heiß, Legende.</item>
+        <item>Superstar kocht. Halt die Hitze.</item>
+        <item>Die 500 waren heiß, Ass. Gleich nochmal.</item>
+        <item>Du bist heißer als mein Prozessor, Kraftpaket. Beeindruckend.</item>
+        <item>Scharfes Rudern, Rakete. Mehr davon.</item>
+        <item>Schau dich an, Legende. Heiß, heiß, heiß.</item>
+        <item>Hitzetest bestanden. Du bist heiß, Profi.</item>
+        <item>Dampf erkannt, Champ. Das heißt, du bist heiß.</item>
+        <item>Du bist heiß, und das Wasser weiß es, Legende.</item>
+        <item>Weiterziehen, Superstar. Heiß ist ein Lebensstil.</item>
+        <item>Wieder 500, Ass. Ruft jemand die Feuerwehr?</item>
+        <item>Das Thermostat sagt heiß. Das Thermostat bist du, Kraftpaket.</item>
+        <item>Du lässt dieses Rudergerät gut aussehen, Rakete. Heiße Arbeit.</item>
+        <item>Status: heiß. Empfehlung: heiß bleiben, Legende.</item>
+        <item>So rudern heiße Leute, Profi. Nächste 500.</item>
+        <item>Rauchender Split, Champ. Bleib heiß.</item>
     </string-array>
 </resources>

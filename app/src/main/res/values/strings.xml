@@ -49,7 +49,7 @@
     <string name="energy_kilocalories">%,d kcal</string>
     <string name="energy_watthours">%,d Wh</string>
     <string name="energy_kilojoules">%,d kJ</string>
-    <string name="energy_label">Energy</string>
+    <string name="energy_label">Calories</string>
     <string name="energy_pattern">0000</string>
     <string name="strokeRate_strokesPerMinute_abbr">%d spm</string>
     <string name="strokeRate_strokesPerMinute">%d strokes per minute</string>
@@ -69,7 +69,7 @@
     <string name="power_watts">%d watts</string>
     <string name="power_label">Power</string>
     <string name="power_pattern">-000</string>
-    <string name="average_power_label">⌀ Power</string>
+    <string name="average_power_label">⌀ Watts</string>
     <string name="strokeRatio_label">Strokeratio</string>
     <string name="strokeRatio_pattern">1:0.0</string>
     <string name="time_label">Time</string>
@@ -226,6 +226,8 @@
     <string name="preference_workout_bindings_reset_title">Reset bindings</string>
     <string name="preference_workout_bindings_reset_summary">Reset workout bindings to defaults
     </string>
+    <string name="preference_workout_binding_split" translatable="false">preference_workout_binding_split</string>
+    <string name="preference_workout_binding_watts" translatable="false">preference_workout_binding_watts</string>
     <string name="preference_workout_binding" translatable="false">preference_workout_binding
     </string>
     <string name="preference_workout_binding_pace" translatable="false">
@@ -704,7 +706,7 @@
     <string name="preference_audio_coach_robot" translatable="false">preference_audio_coach_robot</string>
     <string name="preference_audio_coach_preview" translatable="false">preference_audio_coach_preview</string>
     <string name="preference_audio_coach_title">Voice coaching</string>
-    <string name="preference_audio_coach_summary">Encouraging cues when a segment has a target split or you race a previous workout</string>
+    <string name="preference_audio_coach_summary">Encouraging cues when a segment has a target split, when you race a previous workout, and every 500 m of a free row</string>
     <string name="preference_audio_coach_voice_title">Coaching voice</string>
     <string name="preference_audio_coach_gap_title">Say the gap</string>
     <string name="preference_audio_coach_gap_summary">E.g. \"3 seconds slow\" before a cue</string>
@@ -720,6 +722,8 @@
     <string name="coach_situation_race_behind">Behind the race</string>
     <string name="coach_situation_race_level">Neck and neck</string>
     <string name="coach_situation_race_ahead">Beating the race</string>
+    <string name="coach_situation_free_start">Free row: start</string>
+    <string name="coach_situation_free_500">Free row: every 500 m</string>
     <string name="coach_preview_hint">Tap a cue to hear it as you would while rowing.</string>
     <string name="coach_preview_gaps">Gaps, said before a cue</string>
     <string name="coach_preview_random">Play a random cue</string>
@@ -739,5 +743,9 @@
     <plurals name="coach_gap_ahead">
         <item quantity="one">%d meter ahead</item>
         <item quantity="other">%d meters ahead</item>
+    </plurals>
+    <plurals name="coach_free_meters">
+        <item quantity="one">%d meter</item>
+        <item quantity="other">%d meters</item>
     </plurals>
 </resources>
