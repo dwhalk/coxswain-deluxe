@@ -53,6 +53,13 @@ public class Protocol4 implements IProtocol {
 
     private long lastDuration = 0;
 
+    /**
+     * No stroke for this long means the rower has stopped.
+     */
+    private static final long STOPPED = 6000;
+
+    private long lastStroke = 0;
+
     public Protocol4(ITransfer transfer, ITrace aTrace) {
         this.transfer = transfer;
 
@@ -125,8 +132,10 @@ public class Protocol4 implements IProtocol {
         fields.add(new Field(null, "SS") {
             @Override
             protected void onInput(String message, Measurement measurement) {
-                ratioCalculator.strokeStart(measurement, System.currentTimeMillis());
-                powerCalculator.strokeStart(measurement, System.currentTimeMillis());
+                lastStroke = System.currentTimeMillis();
+
+                ratioCalculator.strokeStart(measurement, lastStroke);
+                powerCalculator.strokeStart(measurement, lastStroke);
             }
         });
 
@@ -298,6 +307,13 @@ public class Protocol4 implements IProtocol {
     public void transfer(Measurement measurement) {
 
         input(measurement);
+
+        if (lastStroke > 0 && System.currentTimeMillis() - lastStroke > STOPPED) {
+            // power is only updated on stroke start, so drop it when strokes stop
+            lastStroke = 0;
+            powerCalculator.clear(measurement);
+            trace.comment("stopped");
+        }
 
         if (System.currentTimeMillis() - lastTransfer < throttle) {
             return;

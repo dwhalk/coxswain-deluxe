@@ -18,21 +18,12 @@ package svenmeier.coxswain.rower;
 import svenmeier.coxswain.gym.Measurement;
 
 /**
- * Ignore speed and calculate from power instead.
+ * Ignore speed and calculate from power instead, distance stays as the rower counts it.
  */
 public class SpeedAdjuster extends Adjuster {
 
-    private int cms;
-
     public SpeedAdjuster(Measurement measurement) {
         super(measurement);
-    }
-
-    @Override
-    public void reset() {
-        super.reset();
-
-        cms = 0;
     }
 
     @Override
@@ -42,27 +33,5 @@ public class SpeedAdjuster extends Adjuster {
         float mps = 0.709492f * (float) Math.pow(getPower(), 1d / 3d);
 
         super.setSpeed(Math.round(mps * 100));
-    }
-
-    @Override
-    public void setDistance(int untrustedDistance) {
-        if (untrustedDistance == 0) {
-            super.setDistance(0);
-        }
-    }
-
-    @Override
-    public void setDuration(int newDuration) {
-        int oldDuration = super.getDuration();
-
-        super.setDuration(newDuration);
-
-        if (newDuration > oldDuration) {
-            int delta = newDuration - oldDuration;
-
-            cms += delta * getSpeed();
-
-            super.setDistance(cms / 100);
-        }
     }
 }
