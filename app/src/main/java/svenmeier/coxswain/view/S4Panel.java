@@ -7,6 +7,7 @@ import android.text.InputType;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowInsets;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
@@ -105,6 +106,19 @@ public class S4Panel {
 
 		ViewGroup content = activity.findViewById(android.R.id.content);
 		content.addView(panel, params);
+
+		// the workout draws under the hidden system bars: keep the panel clear of them
+		final int base = margin;
+		panel.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+			@Override
+			public WindowInsets onApplyWindowInsets(View v, WindowInsets insets) {
+				FrameLayout.LayoutParams p = (FrameLayout.LayoutParams) v.getLayoutParams();
+				p.setMargins(base + insets.getStableInsetLeft(), base, base + insets.getStableInsetRight(), base + insets.getStableInsetBottom());
+				v.setLayoutParams(p);
+				return insets;
+			}
+		});
+		panel.requestApplyInsets();
 
 		panel.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
 			@Override
