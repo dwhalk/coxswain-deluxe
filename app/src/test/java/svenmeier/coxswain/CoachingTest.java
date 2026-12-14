@@ -154,4 +154,42 @@ public class CoachingTest {
 		assertTrue(spoken.get(0), spoken.get(0).startsWith("15: 15 meters behind. "));
 		assertCues(spoken, CoachCues.Situation.RACE_BEHIND);
 	}
+
+	@Test
+	public void freeRow() {
+		gym.program = gym.getFreeRow();
+		try {
+			Segment segment = gym.program.getSegment(0);
+			Gym.Progress progress = gym.new Progress(segment, new Measurement());
+			Measurement measurement = new Measurement();
+
+			motivator.onEvent(Event.PROGRAM_START, measurement, progress);
+			String start = speech.getLastSpokenText();
+			assertTrue(start, Arrays.asList(CoachCues.Voice.MALE.cues(context, CoachCues.Situation.FREE_START)).contains(start));
+
+			// 4 m/s for 6 minutes: 1440 m
+			List<String> spoken = new ArrayList<>();
+			String last = start;
+			for (int s = 1; s <= 360; s++) {
+				measurement.setDuration(s);
+				measurement.setSpeed(400);
+				measurement.setDistance(s * 4);
+				motivator.onEvent(Event.ACKNOWLEDGED, measurement, progress);
+
+				String now = speech.getLastSpokenText();
+				if (now != null && !now.equals(last)) {
+					spoken.add(s + ": " + now);
+					last = now;
+				}
+			}
+			System.out.println("free " + spoken);
+
+			assertEquals(2, spoken.size());
+			assertTrue(spoken.get(0), spoken.get(0).startsWith("125: 500 meters. "));
+			assertTrue(spoken.get(1), spoken.get(1).startsWith("250: 1000 meters. "));
+			assertCues(spoken, CoachCues.Situation.FREE_500);
+		} finally {
+			gym.program = null;
+		}
+	}
 }

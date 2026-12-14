@@ -39,7 +39,9 @@ public class CoachCues {
 		FAST(R.string.coach_situation_fast),
 		RACE_BEHIND(R.string.coach_situation_race_behind),
 		RACE_LEVEL(R.string.coach_situation_race_level),
-		RACE_AHEAD(R.string.coach_situation_race_ahead);
+		RACE_AHEAD(R.string.coach_situation_race_ahead),
+		FREE_START(R.string.coach_situation_free_start),
+		FREE_500(R.string.coach_situation_free_500);
 
 		public final int title;
 
@@ -50,11 +52,14 @@ public class CoachCues {
 
 	public enum Voice {
 		MALE(R.string.profile_sex_male, new int[]{R.array.coach_male_slow, R.array.coach_male_on, R.array.coach_male_fast,
-				R.array.coach_male_race_behind, R.array.coach_male_race_level, R.array.coach_male_race_ahead}),
+				R.array.coach_male_race_behind, R.array.coach_male_race_level, R.array.coach_male_race_ahead,
+				R.array.coach_male_free_start, R.array.coach_male_free_500}),
 		FEMALE(R.string.profile_sex_female, new int[]{R.array.coach_female_slow, R.array.coach_female_on, R.array.coach_female_fast,
-				R.array.coach_female_race_behind, R.array.coach_female_race_level, R.array.coach_female_race_ahead}),
+				R.array.coach_female_race_behind, R.array.coach_female_race_level, R.array.coach_female_race_ahead,
+				R.array.coach_female_free_start, R.array.coach_female_free_500}),
 		NEUTRAL(R.string.coach_voice_neutral, new int[]{R.array.coach_neutral_slow, R.array.coach_neutral_on, R.array.coach_neutral_fast,
-				R.array.coach_neutral_race_behind, R.array.coach_neutral_race_level, R.array.coach_neutral_race_ahead});
+				R.array.coach_neutral_race_behind, R.array.coach_neutral_race_level, R.array.coach_neutral_race_ahead,
+				R.array.coach_neutral_free_start, R.array.coach_neutral_free_500});
 
 		public final int title;
 
@@ -183,6 +188,25 @@ public class CoachCues {
 				return null;
 		}
 		return context.getResources().getQuantityString(plural, amount, amount);
+	}
+
+	/**
+	 * Every how many meters a free row is cheered on.
+	 */
+	public static final int FREE_EVERY = 500;
+
+	/**
+	 * The meters rowed, spoken before a free row cue, e.g. "1000 meters".
+	 */
+	public static String meters(Context context, int meters) {
+		return context.getResources().getQuantityString(R.plurals.coach_free_meters, meters, meters);
+	}
+
+	/**
+	 * The next mark after the given meters, at which a free row is cheered on.
+	 */
+	public static int nextMark(int meters) {
+		return (Math.max(meters, 0) / FREE_EVERY + 1) * FREE_EVERY;
 	}
 
 	public static boolean robot(Context context) {
