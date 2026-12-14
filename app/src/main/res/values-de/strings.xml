@@ -645,4 +645,15 @@
         <item quantity="one">%d Meter</item>
         <item quantity="other">%d Meter</item>
     </plurals>
+    <string name="home_heart_description">Puls: %s</string>
+    <string name="home_heart_off">nicht eingerichtet</string>
+    <string name="home_heart_ready">%s, verbindet beim Rudern</string>
+    <string name="heart_setup_title">Puls</string>
+    <string name="heart_setup_message">Sieh deinen Puls live beim Rudern, von einem Bluetooth-Pulsmesser.\n\nEine Galaxy Watch muss ihn senden: Öffne zuerst eine App auf der Uhr, die den Puls über Bluetooth überträgt, und suche dann.</string>
+    <string name="heart_setup_search">Suchen</string>
+    <string name="heart_ready_message">Der Puls kommt von %s. Die Verbindung startet, wenn du losruderst.</string>
+    <string name="heart_ready_change">Ändern</string>
+    <string name="heart_ready_off">Ausschalten</string>
+    <string name="heart_ready_close">Schließen</string>
+    <string name="heart_ready_toast">Puls von %s. Die Verbindung startet, wenn du losruderst.</string>
 </resources>

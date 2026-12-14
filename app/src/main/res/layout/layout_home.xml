@@ -64,6 +64,23 @@
                 android:ellipsize="end"
                 />
 
+            <TextView
+                android:id="@+id/home_heart"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginLeft="6dp"
+                android:minWidth="40dp"
+                android:background="@drawable/bg_pill"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:paddingLeft="11dp"
+                android:paddingRight="11dp"
+                android:textColor="?attr/cx_text"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:singleLine="true"
+                />
+
             <ImageButton
                 android:id="@+id/home_more"
                 style="@style/MenuButton"

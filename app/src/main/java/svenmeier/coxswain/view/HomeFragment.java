@@ -69,6 +69,12 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 
 	private TextView connectionView;
 
+	private TextView heartView;
+
+	private HeartSetup heartSetup;
+
+	private int heartShown = -1;
+
 	private LinearLayout presetsView;
 
 	private LinearLayout programsView;
@@ -111,6 +117,20 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 			@Override
 			public void onClick(View v) {
 				showConnect(false);
+			}
+		});
+
+		heartSetup = new HeartSetup(getActivity(), new Runnable() {
+			@Override
+			public void run() {
+				updateHeart();
+			}
+		});
+		heartView = root.findViewById(R.id.home_heart);
+		heartView.setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View v) {
+				heartSetup.show();
 			}
 		});
 
@@ -227,6 +247,15 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 
 		gym.addListener(this);
 		updateConnection();
+	}
+
+	@Override
+	public void onDestroyView() {
+		if (heartSetup != null) {
+			heartSetup.destroy();
+		}
+
+		super.onDestroyView();
 	}
 
 	@Override
@@ -404,6 +433,8 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 	public void changed(Object scope) {
 		if (scope == Gym.CONNECTION) {
 			updateConnection();
+		} else if (scope instanceof svenmeier.coxswain.gym.Measurement) {
+			updateHeart();
 		}
 	}
 
@@ -462,6 +493,43 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 		circle.setBounds(0, 0, size, size);
 		connectionView.setCompoundDrawables(circle, null, null, null);
 		connectionView.setContentDescription(getString(R.string.home_connection_description, text));
+
+		updateHeart();
+	}
+
+	/**
+	 * The heart beside the connection: grey if no monitor is set up, red if it is, with the pulse while rowing.
+	 */
+	private void updateHeart() {
+		if (heartView == null || getActivity() == null) {
+			return;
+		}
+
+		String device = HeartSetup.device(getActivity());
+		int pulse = gym.connection != null ? gym.getMeasurement().getPulse() : 0;
+		int state = device == null ? -2 : pulse;
+		if (state == heartShown) {
+			return;
+		}
+		heartShown = state;
+
+		android.graphics.drawable.Drawable heart = androidx.core.content.ContextCompat.getDrawable(getActivity(), R.drawable.ic_cx_heart).mutate();
+		heart.setTint(Ui.color(getActivity(), device == null ? R.attr.cx_muted : R.attr.cx_danger));
+		int size = Ui.dp(getActivity(), 18);
+		heart.setBounds(0, 0, size, size);
+		heartView.setCompoundDrawables(heart, null, null, null);
+
+		String description;
+		if (pulse > 0) {
+			heartView.setText(String.valueOf(pulse));
+			heartView.setCompoundDrawablePadding(Ui.dp(getActivity(), 5));
+			description = pulse + " bpm";
+		} else {
+			heartView.setText(null);
+			heartView.setCompoundDrawablePadding(0);
+			description = device == null ? getString(R.string.home_heart_off) : getString(R.string.home_heart_ready, device);
+		}
+		heartView.setContentDescription(getString(R.string.home_heart_description, description));
 	}
 
 	private void updatePrograms() {

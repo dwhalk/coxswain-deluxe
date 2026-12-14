@@ -645,4 +645,15 @@
         <item quantity="one">%d mètre</item>
         <item quantity="other">%d mètres</item>
     </plurals>
+    <string name="home_heart_description">Fréquence cardiaque : %s</string>
+    <string name="home_heart_off">non configuré</string>
+    <string name="home_heart_ready">%s, se connecte quand tu rames</string>
+    <string name="heart_setup_title">Fréquence cardiaque</string>
+    <string name="heart_setup_message">Vois ta fréquence cardiaque en direct pendant que tu rames, depuis un cardiofréquencemètre Bluetooth.\n\nUne Galaxy Watch doit l\'envoyer : ouvre d\'abord sur la montre une appli qui diffuse la fréquence cardiaque en Bluetooth, puis lance la recherche.</string>
+    <string name="heart_setup_search">Rechercher</string>
+    <string name="heart_ready_message">La fréquence cardiaque vient de %s. La connexion se fait quand tu commences à ramer.</string>
+    <string name="heart_ready_change">Changer</string>
+    <string name="heart_ready_off">Désactiver</string>
+    <string name="heart_ready_close">Fermer</string>
+    <string name="heart_ready_toast">Fréquence cardiaque de %s. La connexion se fait quand tu commences à ramer.</string>
 </resources>
