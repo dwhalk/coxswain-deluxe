@@ -110,6 +110,18 @@ public class SettingsFragment extends PreferenceFragmentCompat {
             }
         });
 
+        Preference coachPreview = findPreference(getString(R.string.preference_audio_coach_preview));
+        coachPreview.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+            @Override
+            public boolean onPreferenceClick(Preference preference) {
+                FragmentTransaction transaction = getParentFragmentManager().beginTransaction();
+                transaction.replace(R.id.settings_fragment, new CoachCuesFragment());
+                transaction.addToBackStack(null);
+                transaction.commit();
+                return true;
+            }
+        });
+
         Preference devices = findPreference(getString(R.string.preference_devices));
         devices.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
             @Override

@@ -602,4 +602,41 @@
         <item quantity="one">%d enregistrement</item>
         <item quantity="other">%d enregistrements</item>
     </plurals>
+    <string name="preference_audio_coach_title">Coaching vocal</string>
+    <string name="preference_audio_coach_summary">Des encouragements quand un segment a un temps au 500 cible ou que tu affrontes une séance précédente</string>
+    <string name="preference_audio_coach_voice_title">Voix du coach</string>
+    <string name="preference_audio_coach_gap_title">Annoncer l\'écart</string>
+    <string name="preference_audio_coach_gap_summary">Par ex. \"3 secondes trop lent\" avant un encouragement</string>
+    <string name="preference_audio_coach_robot_title">Voix de robot</string>
+    <string name="preference_audio_coach_robot_summary">Plus grave et un peu plus lente, seulement pour le coach</string>
+    <string name="preference_audio_coach_preview_title">Écouter les encouragements</string>
+    <string name="preference_audio_coach_preview_summary">Écouter chaque phrase de chaque voix</string>
+    <string name="coach_voice_profile">Comme dans le profil</string>
+    <string name="coach_voice_neutral">Neutre</string>
+    <string name="coach_situation_slow">Plus lent que l\'objectif</string>
+    <string name="coach_situation_on">Dans l\'objectif</string>
+    <string name="coach_situation_fast">Plus rapide que l\'objectif</string>
+    <string name="coach_situation_race_behind">En retard dans la course</string>
+    <string name="coach_situation_race_level">Coude à coude</string>
+    <string name="coach_situation_race_ahead">En tête de la course</string>
+    <string name="coach_preview_hint">Touche une phrase pour l\'entendre comme pendant l\'effort.</string>
+    <string name="coach_preview_gaps">Écarts, annoncés avant une phrase</string>
+    <string name="coach_preview_random">Phrase au hasard</string>
+    <string name="coach_preview_no_voice">La synthèse vocale n\'est pas disponible sur ce téléphone</string>
+    <plurals name="coach_gap_slow">
+        <item quantity="one">%d seconde trop lent</item>
+        <item quantity="other">%d secondes trop lent</item>
+    </plurals>
+    <plurals name="coach_gap_fast">
+        <item quantity="one">%d seconde trop rapide</item>
+        <item quantity="other">%d secondes trop rapide</item>
+    </plurals>
+    <plurals name="coach_gap_behind">
+        <item quantity="one">%d mètre de retard</item>
+        <item quantity="other">%d mètres de retard</item>
+    </plurals>
+    <plurals name="coach_gap_ahead">
+        <item quantity="one">%d mètre d\'avance</item>
+        <item quantity="other">%d mètres d\'avance</item>
+    </plurals>
 </resources>

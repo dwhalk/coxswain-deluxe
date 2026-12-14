@@ -37,4 +37,17 @@
         <item>beep</item>
         <item>voice</item>
     </string-array>
+    <string-array name="coach_voices">
+        <item>@string/coach_voice_profile</item>
+        <item>@string/profile_sex_male</item>
+        <item>@string/profile_sex_female</item>
+        <item>@string/coach_voice_neutral</item>
+    </string-array>
+
+    <string-array name="coach_voice_values" translatable="false">
+        <item>profile</item>
+        <item>male</item>
+        <item>female</item>
+        <item>neutral</item>
+    </string-array>
 </resources>

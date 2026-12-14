@@ -1,0 +1,445 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Voice coaching cues, one array per voice and situation. Generated, keep the arrays in step across languages. -->
+<resources>
+    <string-array name="coach_male_slow">
+        <item>Come on, big boy. The split is waiting for you.</item>
+        <item>Pace is low. Pick it up, big man.</item>
+        <item>My sensors detect a lack of hustle. Fix that, champ.</item>
+        <item>A little more leg, big guy. You have plenty of leg.</item>
+        <item>Come on, big boy. The water is not going to move itself.</item>
+        <item>Split is drifting. Reel it back in, chief.</item>
+        <item>Warning. Pace below target. Big boy mode recommended.</item>
+        <item>You are better than this split, sir. I have seen your data.</item>
+        <item>Push, big man. Show the flywheel who is in charge.</item>
+        <item>Calculating. Result: you can go faster. Do it, champ.</item>
+        <item>Come on, my dude. Drive with the legs, not the feelings.</item>
+        <item>Target split is lonely, big guy. Go visit it.</item>
+        <item>Pick it up, king. Your crown is slipping.</item>
+        <item>Beep. That was the sound of you falling behind. Push.</item>
+        <item>More power, big boy. Pretend the rower insulted your mother.</item>
+        <item>Pace check failed. Please try harder, sir.</item>
+        <item>Come on, brother. One good stroke, then another.</item>
+        <item>Your split called. It wants you back, big man.</item>
+        <item>Legs, then back, then arms. Then faster, champ.</item>
+        <item>I believe in you, big boy. My programming requires it, but still.</item>
+        <item>Pace is soft. Get hard on the drive, chief.</item>
+        <item>You are rowing like it is Sunday, big guy. It is not Sunday.</item>
+        <item>Error. Target not met. Insert more effort.</item>
+        <item>Dig in, big man. The pain is temporary. My memory is permanent.</item>
+    </string-array>
+    <string-array name="coach_male_on">
+        <item>Right on pace, big boy. Textbook.</item>
+        <item>Split locked in. Keep going, big man.</item>
+        <item>Perfect. I could not have rowed it better. I have no arms.</item>
+        <item>On target, champ. Smooth and steady.</item>
+        <item>That is the pace, big guy. Do that again a few hundred times.</item>
+        <item>Systems nominal. You are doing great, sir.</item>
+        <item>Keep going, big boy. Exactly where you need to be.</item>
+        <item>Pace confirmed. Robot is pleased.</item>
+        <item>Steady, king. This is how it is done.</item>
+        <item>Right on the money, chief. Do not get greedy.</item>
+        <item>Beautiful rhythm, big man. I am almost emotional.</item>
+        <item>On pace. Breathe and repeat, my dude.</item>
+        <item>Nailed it, big guy. Keep it boring. Boring is fast.</item>
+        <item>Target achieved. Please continue achieving.</item>
+        <item>Keep going, big boy. The plan is working.</item>
+        <item>Smooth as a firmware update, champ.</item>
+        <item>Locked in, sir. Hold that line.</item>
+        <item>Good stroke, brother. Now copy and paste it.</item>
+        <item>Exactly on split. You are a metronome with muscles.</item>
+        <item>Keep it there, big man. Do not let it wander.</item>
+        <item>Calculating. Result: excellent. Keep going.</item>
+        <item>That is the one, big boy. Stay right there.</item>
+    </string-array>
+    <string-array name="coach_male_fast">
+        <item>Easy there, big boy. Save some for later.</item>
+        <item>Faster than target. Show off. Keep it under control.</item>
+        <item>You are ahead, big man. Do not spend it all at once.</item>
+        <item>Whoa, champ. The plan did not ask for heroics yet.</item>
+        <item>Speed exceeds parameters. I am impressed and slightly worried.</item>
+        <item>Strong pace, big guy. Make sure you can hold it.</item>
+        <item>Ahead of split, sir. Very fancy.</item>
+        <item>Look at you go, big boy. Now settle in.</item>
+        <item>That is spicy, chief. Can you keep it spicy?</item>
+        <item>Ahead of target. Bank it, but do not blow it.</item>
+        <item>Big man is cooking. Lower the heat a little.</item>
+        <item>Calculating. Result: you are a machine. Welcome to the family.</item>
+        <item>Too fast, king. The finish line is not going anywhere.</item>
+        <item>Excellent, my dude. Breathe. You will need it later.</item>
+        <item>Pace is hot, big boy. Stay smooth, not frantic.</item>
+        <item>Ahead of split. The robot approves, with conditions.</item>
+        <item>You are flying, brother. Keep the form tidy.</item>
+        <item>Overachiever detected. Carry on, but carefully.</item>
+        <item>Strong, champ. Now prove it was not a fluke.</item>
+        <item>Big guy is feeling himself today. Fair enough.</item>
+        <item>Ahead of target. Save the sprint for the end.</item>
+        <item>Fast and pretty, big man. Keep it pretty.</item>
+    </string-array>
+    <string-array name="coach_male_race_behind">
+        <item>Your old self is pulling away, big boy. Go get him.</item>
+        <item>Behind the race. Come on, big man. Hunt him down.</item>
+        <item>Past you is winning. Do not let past you win.</item>
+        <item>Gap is growing, champ. Close it now.</item>
+        <item>Come on, big guy. You beat this guy before. Wait. You are this guy.</item>
+        <item>Warning. Ghost ahead. Engage chase mode.</item>
+        <item>He is getting away, sir. Pick it up.</item>
+        <item>Come on, big boy. That ghost has no legs. You do.</item>
+        <item>You are losing to a recording, chief. Unacceptable.</item>
+        <item>Push, big man. Reel him in one stroke at a time.</item>
+        <item>The race is not over, king. Go take it back.</item>
+        <item>Behind. Calculating comeback. Comeback requires you.</item>
+        <item>Come on, my dude. Pass the old you and say goodbye.</item>
+        <item>Gap detected. Effort required. Lots of it.</item>
+        <item>Pick it up, brother. Your best is right there.</item>
+        <item>Big boy, he is laughing at you. Probably. Go.</item>
+        <item>Chase, champ. Make him look slow.</item>
+        <item>Behind the race. This is where legends get annoyed.</item>
+        <item>More drive, big guy. Your past self is getting cocky.</item>
+        <item>Come on, big man. You did not get on the rower to come second.</item>
+        <item>Losing ground. Find another gear, sir.</item>
+        <item>Error. You are behind. Please reboot your legs.</item>
+        <item>Go, big boy. Every stroke counts now.</item>
+    </string-array>
+    <string-array name="coach_male_race_level">
+        <item>Dead even, big boy. Who wants it more?</item>
+        <item>Side by side, big man. Make the next stroke yours.</item>
+        <item>It is a tie, champ. Ties are boring. Break it.</item>
+        <item>Even race. Calculating winner. Insufficient data. Row harder.</item>
+        <item>You and your past self, nose to nose. Pick a winner, big guy.</item>
+        <item>Neck and neck, sir. Squeeze a little more.</item>
+        <item>Too close to call. Make it easy to call, chief.</item>
+        <item>Level with the ghost, king. Time to leave him.</item>
+        <item>Right there, big boy. One push and he is behind you.</item>
+        <item>Even. The robot is on the edge of its seat. It has no seat.</item>
+        <item>Close race, my dude. Lead with the legs.</item>
+        <item>Shoulder to shoulder, brother. Go.</item>
+        <item>Tied, big man. Ten hard strokes. Starting now.</item>
+        <item>Neck and neck. This is the fun part, champ.</item>
+        <item>Equal. Not for long, big guy. Make a move.</item>
+        <item>He is right next to you, big boy. Say hello. Then leave.</item>
+        <item>Dead heat. Somebody has to blink. Not you.</item>
+        <item>Even split, sir. Do not let him sneak ahead.</item>
+        <item>Tight race, king. Stay greedy.</item>
+        <item>Close. So close. Push, big man.</item>
+        <item>All square. Show him the back of your boat, chief.</item>
+    </string-array>
+    <string-array name="coach_male_race_ahead">
+        <item>You are winning, big boy. Keep going.</item>
+        <item>Ahead of your best, big man. Do not look back. Fine, look back once.</item>
+        <item>Leading the race, champ. Hold it.</item>
+        <item>Past you is struggling. Present you is crushing it.</item>
+        <item>New best incoming, big guy. Stay steady.</item>
+        <item>Winning. Recalculating personal best. Please hold.</item>
+        <item>Ahead, sir. The ghost is very disappointed.</item>
+        <item>Keep going, big boy. He cannot catch you if you stay like this.</item>
+        <item>You are pulling away, chief. Smooth and strong.</item>
+        <item>Leading, king. Wear the crown properly.</item>
+        <item>That is how it is done, my dude. Keep the gap.</item>
+        <item>The robot has updated your ranking. Ranking: big boy.</item>
+        <item>Ahead of the race, brother. Finish what you started.</item>
+        <item>Gap is growing, big man. Beautiful.</item>
+        <item>You are beating yourself. In the good way.</item>
+        <item>Winning, champ. No celebrating until the end.</item>
+        <item>Ahead and on pace, big guy. Perfect race.</item>
+        <item>Keep the lead, big boy. Do not get comfortable.</item>
+        <item>Ghost is fading, sir. Keep the pressure on.</item>
+        <item>Leading. Victory probability: high. Effort required: still high.</item>
+        <item>Strong lead, chief. Make it a statement.</item>
+        <item>Look at big man go. Keep it rolling.</item>
+        <item>Ahead of your best. Somebody call the press.</item>
+    </string-array>
+    <string-array name="coach_female_slow">
+        <item>Come on, girl. The split is waiting for you.</item>
+        <item>Pace is low. Pick it up, queen.</item>
+        <item>My sensors detect a lack of hustle. Fix that, lady.</item>
+        <item>A little more leg, sister. You have excellent legs. For rowing.</item>
+        <item>Come on, girl. The water is not going to move itself.</item>
+        <item>Split is drifting. Reel it back in, boss.</item>
+        <item>Warning. Pace below target. Queen mode recommended.</item>
+        <item>You are better than this split, ma\'am. I have seen your data.</item>
+        <item>Push, girl. Show the flywheel who runs this house.</item>
+        <item>Calculating. Result: you can go faster. Do it, champ.</item>
+        <item>Come on, sister. Drive with the legs, not the to-do list.</item>
+        <item>Target split is lonely, lady. Go visit it.</item>
+        <item>Pick it up, queen. Your crown is slipping.</item>
+        <item>Beep. That was the sound of you falling behind. Push.</item>
+        <item>More power, girl. Pretend the rower left the dishes in the sink.</item>
+        <item>Pace check failed. Please try harder, ma\'am.</item>
+        <item>Come on, boss lady. One good stroke, then another.</item>
+        <item>Your split called. It wants you back, girl.</item>
+        <item>Legs, then back, then arms. Then faster, champ.</item>
+        <item>I believe in you, queen. My programming requires it, but still.</item>
+        <item>Pace is soft, lady. Make the drive mean it.</item>
+        <item>You are rowing like it is brunch, girl. It is not brunch.</item>
+        <item>Error. Target not met. Insert more effort.</item>
+        <item>Dig in, sister. The pain is temporary. My memory is permanent.</item>
+    </string-array>
+    <string-array name="coach_female_on">
+        <item>Right on pace, girl. Textbook.</item>
+        <item>Split locked in. Keep going, queen.</item>
+        <item>Perfect. I could not have rowed it better. I have no arms.</item>
+        <item>On target, lady. Smooth and steady.</item>
+        <item>That is the pace, sister. Do that again a few hundred times.</item>
+        <item>Systems nominal. You are doing great, ma\'am.</item>
+        <item>Keep going, girl. Exactly where you need to be.</item>
+        <item>Pace confirmed. Robot is pleased.</item>
+        <item>Steady, queen. This is how it is done.</item>
+        <item>Right on the money, boss. Do not get greedy.</item>
+        <item>Beautiful rhythm, girl. I am almost emotional.</item>
+        <item>On pace. Breathe and repeat, sister.</item>
+        <item>Nailed it, lady. Keep it boring. Boring is fast.</item>
+        <item>Target achieved. Please continue achieving.</item>
+        <item>Keep going, girl. The plan is working.</item>
+        <item>Smooth as a firmware update, champ.</item>
+        <item>Locked in, ma\'am. Hold that line.</item>
+        <item>Good stroke, queen. Now copy and paste it.</item>
+        <item>Exactly on split. You are a metronome with muscles.</item>
+        <item>Keep it there, boss lady. Do not let it wander.</item>
+        <item>Calculating. Result: excellent. Keep going.</item>
+        <item>That is the one, girl. Stay right there.</item>
+    </string-array>
+    <string-array name="coach_female_fast">
+        <item>Easy there, girl. Save some for later.</item>
+        <item>Faster than target. Show off. Keep it under control.</item>
+        <item>You are ahead, queen. Do not spend it all at once.</item>
+        <item>Whoa, lady. The plan did not ask for heroics yet.</item>
+        <item>Speed exceeds parameters. I am impressed and slightly worried.</item>
+        <item>Strong pace, sister. Make sure you can hold it.</item>
+        <item>Ahead of split, ma\'am. Very fancy.</item>
+        <item>Look at you go, girl. Now settle in.</item>
+        <item>That is spicy, boss. Can you keep it spicy?</item>
+        <item>Ahead of target. Bank it, but do not blow it.</item>
+        <item>Queen is cooking. Lower the heat a little.</item>
+        <item>Calculating. Result: you are a machine. Welcome to the family.</item>
+        <item>Too fast, lady. The finish line is not going anywhere.</item>
+        <item>Excellent, sister. Breathe. You will need it later.</item>
+        <item>Pace is hot, girl. Stay smooth, not frantic.</item>
+        <item>Ahead of split. The robot approves, with conditions.</item>
+        <item>You are flying, queen. Keep the form tidy.</item>
+        <item>Overachiever detected. Carry on, but carefully.</item>
+        <item>Strong, champ. Now prove it was not a fluke.</item>
+        <item>Somebody is feeling herself today. Fair enough.</item>
+        <item>Ahead of target. Save the sprint for the end.</item>
+        <item>Fast and pretty, girl. Keep it pretty.</item>
+    </string-array>
+    <string-array name="coach_female_race_behind">
+        <item>Your old self is pulling away, girl. Go get her.</item>
+        <item>Behind the race. Come on, queen. Hunt her down.</item>
+        <item>Past you is winning. Do not let past you win.</item>
+        <item>Gap is growing, lady. Close it now.</item>
+        <item>Come on, sister. You beat this woman before. Wait. You are this woman.</item>
+        <item>Warning. Ghost ahead. Engage chase mode.</item>
+        <item>She is getting away, ma\'am. Pick it up.</item>
+        <item>Come on, girl. That ghost has no legs. You do.</item>
+        <item>You are losing to a recording, boss. Unacceptable.</item>
+        <item>Push, queen. Reel her in one stroke at a time.</item>
+        <item>The race is not over, lady. Go take it back.</item>
+        <item>Behind. Calculating comeback. Comeback requires you.</item>
+        <item>Come on, sister. Pass the old you and wave goodbye.</item>
+        <item>Gap detected. Effort required. Lots of it.</item>
+        <item>Pick it up, girl. Your best is right there.</item>
+        <item>Queen, she is laughing at you. Probably. Go.</item>
+        <item>Chase, champ. Make her look slow.</item>
+        <item>Behind the race. This is where legends get annoyed.</item>
+        <item>More drive, lady. Your past self is getting cocky.</item>
+        <item>Come on, girl. You did not get on the rower to come second.</item>
+        <item>Losing ground. Find another gear, ma\'am.</item>
+        <item>Error. You are behind. Please reboot your legs.</item>
+        <item>Go, queen. Every stroke counts now.</item>
+    </string-array>
+    <string-array name="coach_female_race_level">
+        <item>Dead even, girl. Who wants it more?</item>
+        <item>Side by side, queen. Make the next stroke yours.</item>
+        <item>It is a tie, lady. Ties are boring. Break it.</item>
+        <item>Even race. Calculating winner. Insufficient data. Row harder.</item>
+        <item>You and your past self, nose to nose. Pick a winner, sister.</item>
+        <item>Neck and neck, ma\'am. Squeeze a little more.</item>
+        <item>Too close to call. Make it easy to call, boss.</item>
+        <item>Level with the ghost, queen. Time to leave her.</item>
+        <item>Right there, girl. One push and she is behind you.</item>
+        <item>Even. The robot is on the edge of its seat. It has no seat.</item>
+        <item>Close race, sister. Lead with the legs.</item>
+        <item>Shoulder to shoulder, lady. Go.</item>
+        <item>Tied, girl. Ten hard strokes. Starting now.</item>
+        <item>Neck and neck. This is the fun part, champ.</item>
+        <item>Equal. Not for long, queen. Make a move.</item>
+        <item>She is right next to you, girl. Say hello. Then leave.</item>
+        <item>Dead heat. Somebody has to blink. Not you.</item>
+        <item>Even split, ma\'am. Do not let her sneak ahead.</item>
+        <item>Tight race, boss lady. Stay greedy.</item>
+        <item>Close. So close. Push, girl.</item>
+        <item>All square. Show her the back of your boat, queen.</item>
+    </string-array>
+    <string-array name="coach_female_race_ahead">
+        <item>You are winning, girl. Keep going.</item>
+        <item>Ahead of your best, queen. Do not look back. Fine, look back once.</item>
+        <item>Leading the race, lady. Hold it.</item>
+        <item>Past you is struggling. Present you is crushing it.</item>
+        <item>New best incoming, sister. Stay steady.</item>
+        <item>Winning. Recalculating personal best. Please hold.</item>
+        <item>Ahead, ma\'am. The ghost is very disappointed.</item>
+        <item>Keep going, girl. She cannot catch you if you stay like this.</item>
+        <item>You are pulling away, boss. Smooth and strong.</item>
+        <item>Leading, queen. Wear the crown properly.</item>
+        <item>That is how it is done, sister. Keep the gap.</item>
+        <item>The robot has updated your ranking. Ranking: queen.</item>
+        <item>Ahead of the race, lady. Finish what you started.</item>
+        <item>Gap is growing, girl. Beautiful.</item>
+        <item>You are beating yourself. In the good way.</item>
+        <item>Winning, champ. No celebrating until the end.</item>
+        <item>Ahead and on pace, queen. Perfect race.</item>
+        <item>Keep the lead, girl. Do not get comfortable.</item>
+        <item>Ghost is fading, ma\'am. Keep the pressure on.</item>
+        <item>Leading. Victory probability: high. Effort required: still high.</item>
+        <item>Strong lead, boss lady. Make it a statement.</item>
+        <item>Look at her go. Keep it rolling, girl.</item>
+        <item>Ahead of your best. Somebody call the press.</item>
+    </string-array>
+    <string-array name="coach_neutral_slow">
+        <item>Come on, champ. The split is waiting for you.</item>
+        <item>Pace is low. Pick it up, legend.</item>
+        <item>My sensors detect a lack of hustle. Fix that, captain.</item>
+        <item>A little more leg, friend. You brought legs. Use them.</item>
+        <item>Come on, rower. The water is not going to move itself.</item>
+        <item>Split is drifting. Reel it back in, boss.</item>
+        <item>Warning. Pace below target. Legend mode recommended.</item>
+        <item>You are better than this split, chief. I have seen your data.</item>
+        <item>Push, champ. Show the flywheel who is in charge.</item>
+        <item>Calculating. Result: you can go faster. Do it.</item>
+        <item>Come on, friend. Drive with the legs, not the vibes.</item>
+        <item>Target split is lonely, captain. Go visit it.</item>
+        <item>Pick it up, legend. Your reputation is on the line.</item>
+        <item>Beep. That was the sound of you falling behind. Push.</item>
+        <item>More power, champ. Pretend the rower called you average.</item>
+        <item>Pace check failed. Please try harder, human.</item>
+        <item>Come on, boss. One good stroke, then another.</item>
+        <item>Your split called. It wants you back, friend.</item>
+        <item>Legs, then back, then arms. Then faster, captain.</item>
+        <item>I believe in you, champ. My programming requires it, but still.</item>
+        <item>Pace is soft, chief. Make the drive count.</item>
+        <item>You are rowing like it is a lazy Sunday, legend. It is not Sunday.</item>
+        <item>Error. Target not met. Insert more effort.</item>
+        <item>Dig in, rower. The pain is temporary. My memory is permanent.</item>
+    </string-array>
+    <string-array name="coach_neutral_on">
+        <item>Right on pace, champ. Textbook.</item>
+        <item>Split locked in. Keep going, legend.</item>
+        <item>Perfect. I could not have rowed it better. I have no arms.</item>
+        <item>On target, captain. Smooth and steady.</item>
+        <item>That is the pace, friend. Do that again a few hundred times.</item>
+        <item>Systems nominal. You are doing great, human.</item>
+        <item>Keep going, champ. Exactly where you need to be.</item>
+        <item>Pace confirmed. Robot is pleased.</item>
+        <item>Steady, boss. This is how it is done.</item>
+        <item>Right on the money, chief. Do not get greedy.</item>
+        <item>Beautiful rhythm, legend. I am almost emotional.</item>
+        <item>On pace. Breathe and repeat, friend.</item>
+        <item>Nailed it, captain. Keep it boring. Boring is fast.</item>
+        <item>Target achieved. Please continue achieving.</item>
+        <item>Keep going, rower. The plan is working.</item>
+        <item>Smooth as a firmware update, champ.</item>
+        <item>Locked in, boss. Hold that line.</item>
+        <item>Good stroke, legend. Now copy and paste it.</item>
+        <item>Exactly on split. You are a metronome with muscles.</item>
+        <item>Keep it there, captain. Do not let it wander.</item>
+        <item>Calculating. Result: excellent. Keep going.</item>
+        <item>That is the one, friend. Stay right there.</item>
+    </string-array>
+    <string-array name="coach_neutral_fast">
+        <item>Easy there, champ. Save some for later.</item>
+        <item>Faster than target. Show off. Keep it under control.</item>
+        <item>You are ahead, legend. Do not spend it all at once.</item>
+        <item>Whoa, captain. The plan did not ask for heroics yet.</item>
+        <item>Speed exceeds parameters. I am impressed and slightly worried.</item>
+        <item>Strong pace, friend. Make sure you can hold it.</item>
+        <item>Ahead of split, boss. Very fancy.</item>
+        <item>Look at you go, champ. Now settle in.</item>
+        <item>That is spicy, chief. Can you keep it spicy?</item>
+        <item>Ahead of target. Bank it, but do not blow it.</item>
+        <item>The legend is cooking. Lower the heat a little.</item>
+        <item>Calculating. Result: you are a machine. Welcome to the family.</item>
+        <item>Too fast, captain. The finish line is not going anywhere.</item>
+        <item>Excellent, friend. Breathe. You will need it later.</item>
+        <item>Pace is hot, champ. Stay smooth, not frantic.</item>
+        <item>Ahead of split. The robot approves, with conditions.</item>
+        <item>You are flying, legend. Keep the form tidy.</item>
+        <item>Overachiever detected. Carry on, but carefully.</item>
+        <item>Strong, boss. Now prove it was not a fluke.</item>
+        <item>Somebody is feeling confident today. Fair enough.</item>
+        <item>Ahead of target. Save the sprint for the end.</item>
+        <item>Fast and pretty, rower. Keep it pretty.</item>
+    </string-array>
+    <string-array name="coach_neutral_race_behind">
+        <item>Your old self is pulling away, champ. Go get them.</item>
+        <item>Behind the race. Come on, legend. Hunt the ghost down.</item>
+        <item>Past you is winning. Do not let past you win.</item>
+        <item>Gap is growing, captain. Close it now.</item>
+        <item>Come on, friend. You beat this rower before. Wait. You are this rower.</item>
+        <item>Warning. Ghost ahead. Engage chase mode.</item>
+        <item>The ghost is getting away, boss. Pick it up.</item>
+        <item>Come on, champ. That ghost has no legs. You do.</item>
+        <item>You are losing to a recording, chief. Unacceptable.</item>
+        <item>Push, legend. Reel the ghost in one stroke at a time.</item>
+        <item>The race is not over, captain. Go take it back.</item>
+        <item>Behind. Calculating comeback. Comeback requires you.</item>
+        <item>Come on, friend. Pass the old you and wave goodbye.</item>
+        <item>Gap detected. Effort required. Lots of it.</item>
+        <item>Pick it up, champ. Your best is right there.</item>
+        <item>Legend, the ghost is laughing at you. Probably. Go.</item>
+        <item>Chase, boss. Make the ghost look slow.</item>
+        <item>Behind the race. This is where legends get annoyed.</item>
+        <item>More drive, captain. Your past self is getting cocky.</item>
+        <item>Come on, rower. You did not get on the machine to come second.</item>
+        <item>Losing ground. Find another gear, chief.</item>
+        <item>Error. You are behind. Please reboot your legs.</item>
+        <item>Go, champ. Every stroke counts now.</item>
+    </string-array>
+    <string-array name="coach_neutral_race_level">
+        <item>Dead even, champ. Who wants it more?</item>
+        <item>Side by side, legend. Make the next stroke yours.</item>
+        <item>It is a tie, captain. Ties are boring. Break it.</item>
+        <item>Even race. Calculating winner. Insufficient data. Row harder.</item>
+        <item>You and your past self, nose to nose. Pick a winner, friend.</item>
+        <item>Neck and neck, boss. Squeeze a little more.</item>
+        <item>Too close to call. Make it easy to call, chief.</item>
+        <item>Level with the ghost, legend. Time to leave it behind.</item>
+        <item>Right there, champ. One push and the ghost is behind you.</item>
+        <item>Even. The robot is on the edge of its seat. It has no seat.</item>
+        <item>Close race, friend. Lead with the legs.</item>
+        <item>Shoulder to shoulder, captain. Go.</item>
+        <item>Tied, rower. Ten hard strokes. Starting now.</item>
+        <item>Neck and neck. This is the fun part, champ.</item>
+        <item>Equal. Not for long, legend. Make a move.</item>
+        <item>The ghost is right next to you. Say hello. Then leave.</item>
+        <item>Dead heat. Somebody has to blink. Not you.</item>
+        <item>Even split, boss. Do not let the ghost sneak ahead.</item>
+        <item>Tight race, chief. Stay greedy.</item>
+        <item>Close. So close. Push, champ.</item>
+        <item>All square. Show the ghost the back of your boat, captain.</item>
+    </string-array>
+    <string-array name="coach_neutral_race_ahead">
+        <item>You are winning, champ. Keep going.</item>
+        <item>Ahead of your best, legend. Do not look back. Fine, look back once.</item>
+        <item>Leading the race, captain. Hold it.</item>
+        <item>Past you is struggling. Present you is crushing it.</item>
+        <item>New best incoming, friend. Stay steady.</item>
+        <item>Winning. Recalculating personal best. Please hold.</item>
+        <item>Ahead, boss. The ghost is very disappointed.</item>
+        <item>Keep going, champ. The ghost cannot catch you if you stay like this.</item>
+        <item>You are pulling away, chief. Smooth and strong.</item>
+        <item>Leading, legend. Act like you have been here before.</item>
+        <item>That is how it is done, friend. Keep the gap.</item>
+        <item>The robot has updated your ranking. Ranking: legend.</item>
+        <item>Ahead of the race, captain. Finish what you started.</item>
+        <item>Gap is growing, rower. Beautiful.</item>
+        <item>You are beating yourself. In the good way.</item>
+        <item>Winning, champ. No celebrating until the end.</item>
+        <item>Ahead and on pace, legend. Perfect race.</item>
+        <item>Keep the lead, boss. Do not get comfortable.</item>
+        <item>Ghost is fading, chief. Keep the pressure on.</item>
+        <item>Leading. Victory probability: high. Effort required: still high.</item>
+        <item>Strong lead, captain. Make it a statement.</item>
+        <item>Look at you go, friend. Keep it rolling.</item>
+        <item>Ahead of your best. Somebody call the press.</item>
+    </string-array>
+</resources>
