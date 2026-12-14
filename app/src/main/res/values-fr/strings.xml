@@ -46,7 +46,7 @@
     <string name="energy_kilocalories">%,d kcal</string>
     <string name="energy_watthours">%,d Wh</string>
     <string name="energy_kilojoules">%,d kJ</string>
-    <string name="energy_label">Énergie</string>
+    <string name="energy_label">Calories</string>
     <string name="energy_pattern">0000</string>
     <string name="strokeRate_strokesPerMinute_abbr">%d cpm</string>
     <string name="strokeRate_strokesPerMinute">%d coups par minute</string>

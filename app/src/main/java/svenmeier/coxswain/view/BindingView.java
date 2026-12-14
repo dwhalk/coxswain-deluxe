@@ -189,7 +189,7 @@ public class BindingView extends LinearLayout {
                 limit(measurement.getStrokeRatio(), 0);
                 break;
             case SPLIT:
-                split(100f / measurement.getSpeed());
+                split(100f / measurement.getSpeed(), measurement.getSpeed(), limitSpeed);
                 break;
             case AVERAGE_SPLIT:
                 split(1f * measurement.getDuration() / measurement.getDistance());
@@ -204,7 +204,18 @@ public class BindingView extends LinearLayout {
     }
 
     private void split(float inverseSpeed) {
-        changeState(R.attr.binding_normal);
+        split(inverseSpeed, 0, 0);
+    }
+
+    /**
+     * The split, coloured against the segment's target speed if it has one.
+     */
+    private void split(float inverseSpeed, int speed, int limitSpeed) {
+        if (limitSpeed > 0) {
+            changeState(speed < limitSpeed ? R.attr.binding_limit_low : R.attr.binding_limit_high);
+        } else {
+            changeState(R.attr.binding_normal);
+        }
 
         float duration = splitDistance * inverseSpeed;
 

@@ -49,7 +49,7 @@
     <string name="energy_kilocalories">%,d kcal</string>
     <string name="energy_watthours">%,d Wh</string>
     <string name="energy_kilojoules">%,d kJ</string>
-    <string name="energy_label">Energy</string>
+    <string name="energy_label">Calories</string>
     <string name="energy_pattern">0000</string>
     <string name="strokeRate_strokesPerMinute_abbr">%d spm</string>
     <string name="strokeRate_strokesPerMinute">%d strokes per minute</string>
@@ -226,6 +226,7 @@
     <string name="preference_workout_bindings_reset_title">Reset bindings</string>
     <string name="preference_workout_bindings_reset_summary">Reset workout bindings to defaults
     </string>
+    <string name="preference_workout_binding_split" translatable="false">preference_workout_binding_split</string>
     <string name="preference_workout_binding" translatable="false">preference_workout_binding
     </string>
     <string name="preference_workout_binding_pace" translatable="false">
