@@ -60,6 +60,23 @@ public class Protocol4 implements IProtocol {
 
     private long lastStroke = 0;
 
+    /**
+     * Extra registers read while recording: three fast ones, then a slow one.
+     */
+    private static final String[] PROBE_FAST = {
+            "IRS054", "IRD055", "IRS142", "IRS143", "IRD1A5", "IRD148", "IRD1A1"
+    };
+
+    private static final String[] PROBE_SLOW = {
+            "IRS083", "IRS084", "IRS0A9", "IRT080", "IRD1E8", "IRD1EA", "IRD1EC", "IRD1EE",
+            "IRS03E", "IRS040", "IRS041", "IRS042", "IRS047", "IRS049", "IRS00D", "IRS00F",
+            "IRD1A3", "IRD1A7", "IRS14C", "IRD14D", "IRS1F9", "IRD1E2"
+    };
+
+    private S4Probe probe;
+
+    private int probeCount;
+
     public Protocol4(ITransfer transfer, ITrace aTrace) {
         this.transfer = transfer;
 
@@ -112,6 +129,10 @@ public class Protocol4 implements IProtocol {
 
                 trace.comment("version " + version);
 
+                if (probe != null) {
+                    probe.onVersion(version);
+                }
+
                 removeField(this);
             }
         });
@@ -119,7 +140,7 @@ public class Protocol4 implements IProtocol {
         fields.add(new Field(null, "PING") {
             @Override
             protected void onInput(String message, Measurement measurement) {
-                lastPing = System.currentTimeMillis();
+                lastPing = now();
             }
         });
 
@@ -129,10 +150,20 @@ public class Protocol4 implements IProtocol {
             }
         });
 
+        fields.add(new Field(null, null) {
+            /**
+             * Pulses counted in the last 25 ms, only of interest when recording.
+             */
+            @Override
+            protected boolean input(String message, Measurement measurement) {
+                return S4Probe.isPulses(message);
+            }
+        });
+
         fields.add(new Field(null, "SS") {
             @Override
             protected void onInput(String message, Measurement measurement) {
-                lastStroke = System.currentTimeMillis();
+                lastStroke = now();
 
                 ratioCalculator.strokeStart(measurement, lastStroke);
                 powerCalculator.strokeStart(measurement, lastStroke);
@@ -142,7 +173,7 @@ public class Protocol4 implements IProtocol {
         fields.add(new Field(null, "SE") {
             @Override
             protected void onInput(String message, Measurement measurement) {
-                ratioCalculator.strokeEnd(measurement, System.currentTimeMillis());
+                ratioCalculator.strokeEnd(measurement, now());
             }
         });
 
@@ -246,7 +277,7 @@ public class Protocol4 implements IProtocol {
             @Override
             protected void onUpdate(int value, Measurement measurement) {
                 if (value != measurement.getDuration()) {
-                    lastDuration = System.currentTimeMillis();
+                    lastDuration = now();
                 }
 
                 if (resetting == false) {
@@ -254,6 +285,13 @@ public class Protocol4 implements IProtocol {
                 }
             }
         });
+
+        if (probe != null) {
+            // three slots, so the usual values are still read often
+            for (int p = 0; p < 3; p++) {
+                fields.add(new ProbeField());
+            }
+        }
     }
 
     /**
@@ -261,7 +299,7 @@ public class Protocol4 implements IProtocol {
      * values as the S4 does it too.
      */
     private boolean isIdleNotPaused(int value) {
-        long now = System.currentTimeMillis();
+        long now = now();
 
         boolean idle = (now - lastPing) < 2000;
         boolean paused = (now - lastDuration) > 2000;
@@ -308,17 +346,21 @@ public class Protocol4 implements IProtocol {
 
         input(measurement);
 
-        if (lastStroke > 0 && System.currentTimeMillis() - lastStroke > STOPPED) {
+        if (probe != null) {
+            probe.onMeasurement(measurement);
+        }
+
+        if (lastStroke > 0 && now() - lastStroke > STOPPED) {
             // power is only updated on stroke start, so drop it when strokes stop
             lastStroke = 0;
             powerCalculator.clear(measurement);
             trace.comment("stopped");
         }
 
-        if (System.currentTimeMillis() - lastTransfer < throttle) {
+        if (now() - lastTransfer < throttle) {
             return;
         }
-        lastTransfer = System.currentTimeMillis();
+        lastTransfer = now();
 
         output();
     }
@@ -353,6 +395,10 @@ public class Protocol4 implements IProtocol {
                 if (message.isEmpty() == false) {
                     trace.onInput(message);
 
+                    if (probe != null) {
+                        probe.onMessage(message, now());
+                    }
+
                     if (inputField(measurement, message) == false) {
                         trace.comment("unrecognized");
                     }
@@ -379,7 +425,71 @@ public class Protocol4 implements IProtocol {
         // prevent duration, distance and strokes from being read until reset was send
         resetting = true;
 
-        ratioCalculator.clear(System.currentTimeMillis());
+        ratioCalculator.clear(now());
+
+        if (probe != null) {
+            probe.onReset();
+        }
+    }
+
+    /**
+     * Read extra registers and keep everything the S4 sends, for comparing the app with the display.
+     * Call before the handshake.
+     */
+    public void setProbe(S4Probe probe) {
+        this.probe = probe;
+
+        trace.comment("recording");
+    }
+
+    /**
+     * Current time, replays of recordings use the recorded times.
+     */
+    protected long now() {
+        return System.currentTimeMillis();
+    }
+
+    private String nextProbe() {
+        int count = probeCount++;
+
+        if (count % 4 == 3) {
+            return PROBE_SLOW[(count / 4) % PROBE_SLOW.length];
+        } else {
+            return PROBE_FAST[(count - count / 4) % PROBE_FAST.length];
+        }
+    }
+
+    /**
+     * Requests one extra register after another, the probe keeps the values.
+     */
+    private class ProbeField extends Field {
+
+        ProbeField() {
+            this.request = nextProbe();
+        }
+
+        @Override
+        protected boolean input(String message, Measurement measurement) {
+            if (message.length() > 6 && message.startsWith("ID")) {
+                String address = message.substring(3, 6);
+                for (String fast : PROBE_FAST) {
+                    if (fast.endsWith(address)) {
+                        return true;
+                    }
+                }
+                for (String slow : PROBE_SLOW) {
+                    if (slow.endsWith(address)) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        @Override
+        protected void onAfterOutput() {
+            this.request = nextProbe();
+        }
     }
 
     private void addField(Field field) {

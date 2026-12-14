@@ -16,6 +16,8 @@
 package svenmeier.coxswain.rower;
 
 import android.content.Context;
+
+import java.io.File;
 import android.os.Handler;
 import android.util.Log;
 import android.widget.Toast;
@@ -24,6 +26,7 @@ import propoid.util.content.Preference;
 import svenmeier.coxswain.BuildConfig;
 import svenmeier.coxswain.Coxswain;
 import svenmeier.coxswain.R;
+import svenmeier.coxswain.rower.wired.S4Recordings;
 import svenmeier.coxswain.gym.Measurement;
 
 /**
@@ -47,13 +50,26 @@ public abstract class Rower {
 
     protected ITrace trace = new NullTrace();
 
+    /**
+     * File of the recording of the S4, null if not recording.
+     */
+    protected File recording;
+
     protected Rower(Context context, Callback callback) {
         this.context = context;
         this.callback = callback;
 
         this.measurement = createMeasurement();
 
-        if (Preference.getBoolean(context, R.string.preference_hardware_trace).get()) {
+        if (S4Recordings.isEnabled(context)) {
+            try {
+                recording = S4Recordings.newFile(context);
+                trace = new FileTrace(recording);
+            } catch (Exception e) {
+                Log.e(Coxswain.TAG, "cannot open recording", e);
+                recording = null;
+            }
+        } else if (Preference.getBoolean(context, R.string.preference_hardware_trace).get()) {
             try {
                 trace = new FileTrace(context);
             } catch (Exception e) {
@@ -61,6 +77,12 @@ public abstract class Rower {
             }
         }
         trace.comment(String.format("coxswain %s (%s)", BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE));
+        if (recording != null) {
+            trace.comment(String.format(java.util.Locale.US, "settings adjustSpeed=%s adjustEnergy=%s weight=%s",
+                    Preference.getBoolean(context, R.string.preference_adjust_speed).get(),
+                    Preference.getBoolean(context, R.string.preference_adjust_energy).get(),
+                    Preference.getString(context, R.string.preference_weight).get()));
+        }
     }
 
     protected Measurement createMeasurement() {

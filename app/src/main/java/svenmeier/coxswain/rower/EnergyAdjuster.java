@@ -69,7 +69,7 @@ public class EnergyAdjuster extends Adjuster {
 
             double adjusted = ((double)energy) + perHour * hours;
 
-            super.setEnergy(Math.max(0, (int)adjusted));
+            super.setEnergy(Math.max(0, (int) Math.round(adjusted)));
         }
     }
 }

@@ -578,4 +578,28 @@
     <string name="manual_saved">Einheit gespeichert</string>
     <string name="manual_failed">Speichern fehlgeschlagen</string>
     <string name="manual_future">Dieser Zeitpunkt liegt in der Zukunft.</string>
+    <string name="s4_record">S4-Daten aufzeichnen</string>
+    <string name="s4_record_hint">Speichert alles, was der Rudercomputer sendet, um die App mit der Anzeige zu vergleichen. Ab der nächsten Verbindung.</string>
+    <string name="s4_record_share">S4-Aufzeichnungen teilen</string>
+    <string name="s4_record_none">Noch keine Aufzeichnungen</string>
+    <string name="s4_record_delete">S4-Aufzeichnungen löschen</string>
+    <string name="s4_record_delete_confirm">Löschen</string>
+    <string name="s4_panel_waiting">Aufzeichnung an · warte auf den S4…</string>
+    <string name="s4_panel_expand">tippen zum Anzeigen</string>
+    <string name="s4_note">S4-Anzeige notieren</string>
+    <string name="s4_note_title">Was zeigt der S4?</string>
+    <string name="s4_note_message">Gib ein, was die Anzeige gerade zeigt. Lass weg, was nicht angezeigt wird.</string>
+    <string name="s4_note_meters">Meter</string>
+    <string name="s4_note_time">Zeit (h:mm:ss)</string>
+    <string name="s4_note_rate">Schlagzahl</string>
+    <string name="s4_note_split">Split /500 m (m:ss)</string>
+    <string name="s4_note_watts">Watt</string>
+    <string name="s4_note_kcal">Kalorien</string>
+    <string name="s4_note_other">Sonstiges</string>
+    <string name="s4_note_save">Speichern</string>
+    <string name="s4_noted">In der Aufzeichnung notiert</string>
+    <plurals name="s4_record_count">
+        <item quantity="one">%d Aufzeichnung</item>
+        <item quantity="other">%d Aufzeichnungen</item>
+    </plurals>
 </resources>

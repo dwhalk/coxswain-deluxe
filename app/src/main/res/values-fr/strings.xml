@@ -578,4 +578,28 @@
     <string name="manual_saved">Séance enregistrée</string>
     <string name="manual_failed">L’enregistrement a échoué</string>
     <string name="manual_future">Ce moment est dans le futur.</string>
+    <string name="s4_record">Enregistrer les données du S4</string>
+    <string name="s4_record_hint">Enregistre tout ce que le rameur envoie, pour comparer l\'appli avec l\'écran. À partir de la prochaine connexion.</string>
+    <string name="s4_record_share">Partager les enregistrements S4</string>
+    <string name="s4_record_none">Aucun enregistrement</string>
+    <string name="s4_record_delete">Supprimer les enregistrements S4</string>
+    <string name="s4_record_delete_confirm">Supprimer</string>
+    <string name="s4_panel_waiting">Enregistrement actif · en attente du S4…</string>
+    <string name="s4_panel_expand">toucher pour afficher</string>
+    <string name="s4_note">Noter l\'écran du S4</string>
+    <string name="s4_note_title">Que montre le S4 ?</string>
+    <string name="s4_note_message">Saisis ce que l\'écran affiche maintenant. Laisse vide ce qui n\'est pas affiché.</string>
+    <string name="s4_note_meters">Mètres</string>
+    <string name="s4_note_time">Temps (h:mm:ss)</string>
+    <string name="s4_note_rate">Cadence</string>
+    <string name="s4_note_split">Temps /500 m (m:ss)</string>
+    <string name="s4_note_watts">Watts</string>
+    <string name="s4_note_kcal">Calories</string>
+    <string name="s4_note_other">Autre</string>
+    <string name="s4_note_save">Enregistrer</string>
+    <string name="s4_noted">Noté dans l\'enregistrement</string>
+    <plurals name="s4_record_count">
+        <item quantity="one">%d enregistrement</item>
+        <item quantity="other">%d enregistrements</item>
+    </plurals>
 </resources>

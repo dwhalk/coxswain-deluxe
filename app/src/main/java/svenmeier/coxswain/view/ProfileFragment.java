@@ -44,6 +44,7 @@ import svenmeier.coxswain.Gym;
 import svenmeier.coxswain.MainActivity;
 import svenmeier.coxswain.PersonalBestsActivity;
 import svenmeier.coxswain.R;
+import svenmeier.coxswain.rower.wired.S4Recordings;
 import svenmeier.coxswain.SettingsActivity;
 import svenmeier.coxswain.gym.Workout;
 
@@ -335,6 +336,40 @@ public class ProfileFragment extends Fragment {
 				startActivity(PersonalBestsActivity.createIntent(getActivity()));
 			}
 		});
+
+		// recordings of the S4, to compare the app with the monitor
+		toggle(advanced, getString(R.string.s4_record), getString(R.string.s4_record_hint),
+				S4Recordings.isEnabled(getActivity()), new Runnable() {
+			@Override
+			public void run() {
+				S4Recordings.setEnabled(getActivity(), !S4Recordings.isEnabled(getActivity()));
+				update();
+			}
+		});
+		final int recordings = S4Recordings.list(getActivity()).length;
+		if (recordings > 0) {
+			row(advanced, getString(R.string.s4_record_share),
+					getResources().getQuantityString(R.plurals.s4_record_count, recordings, recordings), null, new Runnable() {
+				@Override
+				public void run() {
+					S4Recordings.share(getActivity());
+				}
+			});
+			row(advanced, getString(R.string.s4_record_delete), null, null, new Runnable() {
+				@Override
+				public void run() {
+					new androidx.appcompat.app.AlertDialog.Builder(getActivity())
+							.setTitle(R.string.s4_record_delete)
+							.setMessage(getResources().getQuantityString(R.plurals.s4_record_count, recordings, recordings))
+							.setNegativeButton(android.R.string.cancel, null)
+							.setPositiveButton(R.string.s4_record_delete_confirm, (dialog, which) -> {
+								S4Recordings.deleteAll(getActivity());
+								update();
+							})
+							.show();
+				}
+			});
+		}
 
 		TextView version = new TextView(getActivity());
 		version.setText(getString(R.string.app_name) + " " + BuildConfig.VERSION_NAME);

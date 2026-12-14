@@ -673,4 +673,29 @@
     <string name="manual_saved">Row saved</string>
     <string name="manual_failed">Saving the row failed</string>
     <string name="manual_future">That time is in the future.</string>
+    <string name="preference_s4_record" translatable="false">preference_s4_record</string>
+    <string name="s4_record">Record S4 data</string>
+    <string name="s4_record_hint">Saves everything the rower sends, to check the app against the monitor. Starts with the next connection.</string>
+    <string name="s4_record_share">Share S4 recordings</string>
+    <string name="s4_record_none">No recordings yet</string>
+    <string name="s4_record_delete">Delete S4 recordings</string>
+    <string name="s4_record_delete_confirm">Delete</string>
+    <string name="s4_panel_waiting">Recording on · waiting for the S4…</string>
+    <string name="s4_panel_expand">tap to show</string>
+    <string name="s4_note">Note S4 display</string>
+    <string name="s4_note_title">What does the S4 show?</string>
+    <string name="s4_note_message">Type what the monitor shows right now. Leave out what isn\'t on the display.</string>
+    <string name="s4_note_meters">Meters</string>
+    <string name="s4_note_time">Time (h:mm:ss)</string>
+    <string name="s4_note_rate">Stroke rate</string>
+    <string name="s4_note_split">Split /500 m (m:ss)</string>
+    <string name="s4_note_watts">Watts</string>
+    <string name="s4_note_kcal">Calories</string>
+    <string name="s4_note_other">Anything else</string>
+    <string name="s4_note_save">Save</string>
+    <string name="s4_noted">Noted in the recording</string>
+    <plurals name="s4_record_count">
+        <item quantity="one">%d recording</item>
+        <item quantity="other">%d recordings</item>
+    </plurals>
 </resources>
