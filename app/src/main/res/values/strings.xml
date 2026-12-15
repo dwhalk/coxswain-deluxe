@@ -764,4 +764,45 @@
     <string name="force_curve_label">Force curve</string>
     <string name="preference_workout_force_curve_title">Show the force curve</string>
     <string name="preference_workout_force_curve_summary">The force over each drive, while rowing with an S4</string>
+    <string name="preference_stroke_coach_block" translatable="false">preference_stroke_coach_block</string>
+    <string name="preset_stroke_coach">Stroke Coach</string>
+    <string name="home_stroke_coach">Stroke coach</string>
+    <string name="home_stroke_coach_hint">Find your ideal stroke, then hit it again and again.</string>
+    <string name="stroke_coach_block_title">Stroke coach</string>
+    <string name="stroke_coach_block_subtitle">The first %1$d strokes find your ideal stroke. Then every block is scored on how close you get. Strokes per block?</string>
+    <string name="stroke_coach_block_last">last time</string>
+    <string name="stroke_coach_label">Stroke coach</string>
+    <string name="stroke_coach_calibrating">Calibrating</string>
+    <string name="stroke_coach_calibrating_hint">Row strong, natural strokes</string>
+    <string name="stroke_coach_stroke">this stroke</string>
+    <string name="stroke_coach_watts">W</string>
+    <string name="stroke_coach_meters">m</string>
+    <string name="stroke_coach_rate">spm</string>
+    <string name="stroke_coach_ideal">ideal</string>
+    <string name="stroke_coach_block">Block %1$d · %2$d/%3$d</string>
+    <string name="stroke_coach_average">This block %1$d%%</string>
+    <string name="stroke_coach_last">last %1$d%%</string>
+    <string name="stroke_coach_best">best %1$d%%</string>
+    <string name="stroke_coach_said_ideal">Ideal stroke: %1$d watts, %2$d strokes a minute.</string>
+    <string name="stroke_coach_said_block">Block %1$d. %2$d percent.</string>
+    <string name="stroke_coach_said_raised">New ideal: %1$d watts.</string>
+    <string name="stroke_coach_said_recalibrate">Way off for a while. Let\'s find your stroke again. Give me %1$d natural strokes.</string>
+    <string name="coach_situation_stroke_start">Stroke coach: start</string>
+    <string name="coach_situation_stroke_ideal">Stroke coach: ideal found</string>
+    <string name="coach_situation_stroke_great">Stroke coach: block on target</string>
+    <string name="coach_situation_stroke_good">Stroke coach: block close</string>
+    <string name="coach_situation_stroke_off">Stroke coach: block off</string>
+    <string name="coach_situation_stroke_raised">Stroke coach: ideal raised</string>
+    <plurals name="stroke_coach_block_strokes">
+        <item quantity="one">%d stroke</item>
+        <item quantity="other">%d strokes</item>
+    </plurals>
+    <string-array name="stroke_coach_block_hints">
+        <item>Quick and frisky</item>
+        <item>Nice and steady</item>
+        <item>Find your rhythm</item>
+        <item>Long and slow</item>
+        <item>Go all night</item>
+    </string-array>
+    <string name="speed_split_spoken">target split %1$d:%2$02d</string>
 </resources>

@@ -186,6 +186,13 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 			}
 		});
 
+		root.findViewById(R.id.home_stroke_coach).setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View v) {
+				strokeCoach();
+			}
+		});
+
 		root.findViewById(R.id.home_today_details).setOnClickListener(new View.OnClickListener() {
 			@Override
 			public void onClick(View v) {
@@ -797,6 +804,37 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 		}
 
 		startActivity(CountdownActivity.createIntent(getActivity(), gym.getFreeRow(), null));
+	}
+
+	/**
+	 * Choose the strokes per block, then row with the stroke coach.
+	 */
+	private void strokeCoach() {
+		if (gym.connection == null && gym.connecting == false) {
+			showConnect(true);
+			return;
+		}
+
+		final int last = gym.getStrokeCoachBlock();
+		String[] hints = getResources().getStringArray(R.array.stroke_coach_block_hints);
+		Ui.Sheet sheet = new Ui.Sheet(getActivity(), getString(R.string.stroke_coach_block_title),
+				getString(R.string.stroke_coach_block_subtitle, svenmeier.coxswain.gym.StrokeCoach.WARMUP + svenmeier.coxswain.gym.StrokeCoach.CALIBRATION));
+		for (int b = 0; b < svenmeier.coxswain.gym.StrokeCoach.BLOCKS.length; b++) {
+			final int block = svenmeier.coxswain.gym.StrokeCoach.BLOCKS[b];
+			String label = getResources().getQuantityString(R.plurals.stroke_coach_block_strokes, block, block);
+			String hint = hints[b];
+			if (block == last) {
+				hint = hint + " · " + getString(R.string.stroke_coach_block_last);
+			}
+			sheet.add(label, hint, new Runnable() {
+				@Override
+				public void run() {
+					propoid.util.content.Preference.getInt(getActivity(), R.string.preference_stroke_coach_block).set(block);
+					startActivity(CountdownActivity.createIntent(getActivity(), gym.getStrokeCoach(), null));
+				}
+			}, false);
+		}
+		sheet.show();
 	}
 
 	private void open(Program program) {

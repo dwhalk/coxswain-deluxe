@@ -30,6 +30,8 @@ public class ForceCurveView extends View {
 
 	private final Paint label = new Paint(Paint.ANTI_ALIAS_FLAG);
 
+	private final Paint target = new Paint(Paint.ANTI_ALIAS_FLAG);
+
 	private final Path path = new Path();
 
 	private final String title;
@@ -78,6 +80,11 @@ public class ForceCurveView extends View {
 		base.setStrokeWidth(Ui.dp(context, 1));
 		base.setColor(muted);
 		base.setAlpha(110);
+
+		target.setStyle(Paint.Style.STROKE);
+		target.setStrokeWidth(Ui.dp(context, 2));
+		target.setColor(Ui.color(context, R.attr.cx_good));
+		target.setPathEffect(new android.graphics.DashPathEffect(new float[]{Ui.dp(context, 6), Ui.dp(context, 4)}, 0));
 
 		label.setColor(muted);
 		label.setTextSize(Ui.dp(context, 11));
@@ -171,6 +178,13 @@ public class ForceCurveView extends View {
 			return;
 		}
 
+		float[] ideal = ideal(curves[0]);
+		if (ideal != null) {
+			for (float value : ideal) {
+				max = Math.max(max, value);
+			}
+		}
+
 		// older first, fading
 		for (int c = curves.length - 1; c >= 1; c--) {
 			older.setAlpha(c == 1 ? 70 : 35);
@@ -184,6 +198,41 @@ public class ForceCurveView extends View {
 		path.lineTo(left, bottom);
 		path.close();
 		canvas.drawPath(path, fill);
+
+		if (ideal != null) {
+			trace(ideal, max, left, top, right, bottom);
+			canvas.drawPath(path, target);
+		}
+	}
+
+	/**
+	 * The ideal stroke of the stroke coach to aim for, scaled to the latest curve by the power, or {@code null}.
+	 */
+	private float[] ideal(float[] latest) {
+		svenmeier.coxswain.gym.StrokeCoach coach = svenmeier.coxswain.gym.StrokeCoach.get();
+		if (coach == null) {
+			return null;
+		}
+		svenmeier.coxswain.gym.StrokeCoach.Stroke ideal = coach.getIdeal();
+		svenmeier.coxswain.gym.StrokeCoach.Stroke last = coach.getLastStroke();
+		if (ideal == null || ideal.curve == null || ideal.curve.length != latest.length) {
+			return null;
+		}
+
+		float peak = 0;
+		for (float value : latest) {
+			peak = Math.max(peak, value);
+		}
+		float scale = 1;
+		if (last != null && last.power > 0) {
+			scale = Math.max(0.5f, Math.min(2f, ideal.power / last.power));
+		}
+
+		float[] scaled = new float[ideal.curve.length];
+		for (int i = 0; i < scaled.length; i++) {
+			scaled[i] = ideal.curve[i] * peak * scale;
+		}
+		return scaled;
 	}
 
 	/**

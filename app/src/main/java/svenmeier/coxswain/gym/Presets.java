@@ -33,6 +33,11 @@ public class Presets {
 	 */
 	public static final String FREE_ROW = "free_row";
 
+	/**
+	 * A free row coached towards the rower's ideal stroke.
+	 */
+	public static final String STROKE_COACH = "stroke_coach";
+
 	public enum Category {
 		INTERVALS(R.string.preset_category_intervals),
 		STEADY(R.string.preset_category_steady),
@@ -88,6 +93,16 @@ public class Presets {
 
 			protected void segments(List<Segment> segments) {
 				// no target at all
+				segments.add(new Segment(Difficulty.EASY).setDuration(0));
+			}
+		});
+		ALL.add(new Preset(STROKE_COACH, Category.FREE, 3) {
+			protected String name(Context context) {
+				return context.getString(R.string.preset_stroke_coach);
+			}
+
+			protected void segments(List<Segment> segments) {
+				// no target but the ideal stroke
 				segments.add(new Segment(Difficulty.EASY).setDuration(0));
 			}
 		});

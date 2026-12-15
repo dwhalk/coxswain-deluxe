@@ -659,4 +659,44 @@
     <string name="force_curve_label">Courbe de force</string>
     <string name="preference_workout_force_curve_title">Afficher la courbe de force</string>
     <string name="preference_workout_force_curve_summary">La force tout au long de chaque tirage, en ramant avec un S4</string>
+    <string name="preset_stroke_coach">Coach de coup</string>
+    <string name="home_stroke_coach">Coach de coup</string>
+    <string name="home_stroke_coach_hint">Trouve ton coup idéal, puis reproduis-le encore et encore.</string>
+    <string name="stroke_coach_block_title">Coach de coup</string>
+    <string name="stroke_coach_block_subtitle">Les %1$d premiers coups trouvent ton coup idéal. Ensuite, chaque bloc est noté selon ta précision. Coups par bloc ?</string>
+    <string name="stroke_coach_block_last">la dernière fois</string>
+    <string name="stroke_coach_label">Coach de coup</string>
+    <string name="stroke_coach_calibrating">Calibrage</string>
+    <string name="stroke_coach_calibrating_hint">Rame avec des coups puissants et naturels</string>
+    <string name="stroke_coach_stroke">ce coup</string>
+    <string name="stroke_coach_watts">W</string>
+    <string name="stroke_coach_meters">m</string>
+    <string name="stroke_coach_rate">cps/min</string>
+    <string name="stroke_coach_ideal">idéal</string>
+    <string name="stroke_coach_block">Bloc %1$d · %2$d/%3$d</string>
+    <string name="stroke_coach_average">Ce bloc %1$d %%</string>
+    <string name="stroke_coach_last">dernier %1$d %%</string>
+    <string name="stroke_coach_best">meilleur %1$d %%</string>
+    <string name="stroke_coach_said_ideal">Coup idéal : %1$d watts, %2$d coups par minute.</string>
+    <string name="stroke_coach_said_block">Bloc %1$d. %2$d pour cent.</string>
+    <string name="stroke_coach_said_raised">Nouvel idéal : %1$d watts.</string>
+    <string name="stroke_coach_said_recalibrate">Trop loin depuis un moment. On recherche ton coup. Donne-moi %1$d coups naturels.</string>
+    <string name="coach_situation_stroke_start">Coach de coup : départ</string>
+    <string name="coach_situation_stroke_ideal">Coach de coup : idéal trouvé</string>
+    <string name="coach_situation_stroke_great">Coach de coup : bloc dans la cible</string>
+    <string name="coach_situation_stroke_good">Coach de coup : bloc proche</string>
+    <string name="coach_situation_stroke_off">Coach de coup : bloc à côté</string>
+    <string name="coach_situation_stroke_raised">Coach de coup : idéal relevé</string>
+    <plurals name="stroke_coach_block_strokes">
+        <item quantity="one">%d coup</item>
+        <item quantity="other">%d coups</item>
+    </plurals>
+    <string-array name="stroke_coach_block_hints">
+        <item>Court et coquin</item>
+        <item>Tout en douceur</item>
+        <item>Trouve ton rythme</item>
+        <item>Long et lent</item>
+        <item>Toute la nuit</item>
+    </string-array>
+    <string name="speed_split_spoken">allure cible %1$d:%2$02d</string>
 </resources>

@@ -130,6 +130,13 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
         CoachCues.voiceOf(speech, false);
     }
 
+    /**
+     * Drop what is being said and still queued.
+     */
+    private void flush() {
+        speech.stop();
+    }
+
     private void pause() {
         speech.playSilence(50, TextToSpeech.QUEUE_ADD, null);
     }
@@ -222,12 +229,17 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
         public void analyse(Event event, Measurement measurement, Gym.Progress progress) {
             if (event == Event.PROGRAM_START || event == Event.SEGMENT_CHANGED) {
                 if (progress != null) {
+                    // the segment takes precedence over anything still to be said
+                    flush();
+
                     ringtone(key(progress.segment.difficulty.get()));
 
                     if (speakSegmentPreference.get()) {
-                        String describe = progress.describe();
-                        pause();
-                        speak(describe);
+                        String describe = progress.describeSpoken();
+                        if (describe.isEmpty() == false) {
+                            pause();
+                            speak(describe);
+                        }
                     }
 
                     for (Analyser analyser : analysers) {
@@ -305,7 +317,7 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
                 if (underLimitSince == -1) {
                     underLimitSince = now;
                 } else if ((now - underLimitSince) > LIMIT_LATENCY) {
-                    String limit = progress.describeLimit();
+                    String limit = progress.describeLimitSpoken();
                     if (limit.isEmpty() == false) {
                         speak(limit);
                     }
@@ -376,6 +388,11 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
 
             if (gym.pace != racing) {
                 loadRace(gym.pace);
+            }
+
+            if (Gym.isStrokeCoach(gym.program)) {
+                strokeCoach(event);
+                return;
             }
 
             if (freeRow()) {
@@ -486,6 +503,42 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
                 int mark = distance / CoachCues.FREE_EVERY * CoachCues.FREE_EVERY;
                 speakCoach(CoachCues.meters(context, mark) + ". " + cues.next(CoachCues.Situation.FREE_500));
                 freeMark = CoachCues.nextMark(distance);
+            }
+        }
+
+        /**
+         * The stroke coach: calibration, then a score after each block.
+         */
+        private void strokeCoach(Event event) {
+            if (event == Event.PROGRAM_START) {
+                speakCoach(cues.next(CoachCues.Situation.STROKE_START));
+                return;
+            }
+
+            svenmeier.coxswain.gym.StrokeCoach coach = svenmeier.coxswain.gym.StrokeCoach.get();
+            if (coach == null) {
+                return;
+            }
+
+            svenmeier.coxswain.gym.StrokeCoach.Event happened = coach.take();
+            svenmeier.coxswain.gym.StrokeCoach.Stroke ideal = coach.getIdeal();
+            String block = context.getString(R.string.stroke_coach_said_block, coach.getBlocks(), Math.max(0, coach.getLastBlock()));
+            switch (happened) {
+                case CALIBRATED:
+                    speakCoach(context.getString(R.string.stroke_coach_said_ideal, Math.round(ideal.power), Math.round(ideal.rate))
+                            + " " + cues.next(CoachCues.Situation.STROKE_IDEAL));
+                    break;
+                case BLOCK:
+                    speakCoach(block + " " + cues.next(CoachCues.block(coach.getLastBlock())));
+                    break;
+                case RAISED:
+                    speakCoach(block + " " + cues.next(CoachCues.Situation.STROKE_RAISED)
+                            + " " + context.getString(R.string.stroke_coach_said_raised, Math.round(ideal.power)));
+                    break;
+                case RECALIBRATING:
+                    speakCoach(block + " " + context.getString(R.string.stroke_coach_said_recalibrate, svenmeier.coxswain.gym.StrokeCoach.CALIBRATION));
+                    break;
+                default:
             }
         }
 
