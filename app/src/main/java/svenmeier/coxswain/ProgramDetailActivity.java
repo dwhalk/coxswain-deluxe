@@ -32,8 +32,6 @@ import svenmeier.coxswain.gym.Presets;
 import svenmeier.coxswain.gym.Program;
 import svenmeier.coxswain.gym.Segment;
 import svenmeier.coxswain.gym.Workout;
-import svenmeier.coxswain.view.SegmentsData;
-import svenmeier.coxswain.view.SegmentsView;
 import svenmeier.coxswain.view.Ui;
 
 /**
@@ -77,8 +75,7 @@ public class ProgramDetailActivity extends AbstractActivity {
 		Ui.effortBars((LinearLayout) findViewById(R.id.detail_effort_bars), effort);
 		((TextView) findViewById(R.id.detail_effort)).setText(Ui.effortLabel(this, effort));
 
-		((SegmentsView) findViewById(R.id.detail_segments)).setData(new SegmentsData(program));
-		((TextView) findViewById(R.id.detail_segments_text)).setText(describeSegments());
+		svenmeier.coxswain.view.SegmentRows.show(this, (LinearLayout) findViewById(R.id.detail_segments), program);
 
 		findViewById(R.id.detail_start).setOnClickListener(new View.OnClickListener() {
 			@Override
@@ -133,30 +130,6 @@ public class ProgramDetailActivity extends AbstractActivity {
 		return Math.max(1, Math.min(5, max));
 	}
 
-	private String describeSegments() {
-		List<String> parts = new ArrayList<>();
-		for (Segment segment : program.getSegments()) {
-			String target;
-			if (segment.distance.get() > 0) {
-				target = Ui.meters(this, segment.distance.get());
-			} else if (segment.duration.get() > 0) {
-				target = Ui.duration(segment.duration.get());
-			} else if (segment.strokes.get() > 0) {
-				target = String.format(getString(R.string.strokes_count), segment.strokes.get());
-			} else if (segment.energy.get() > 0) {
-				target = String.format(getString(R.string.energy_kilocalories), segment.energy.get());
-			} else {
-				target = getString(R.string.ui_no_target);
-			}
-			parts.add(getString(Ui.difficultyLabel(segment.difficulty.get())) + " " + target);
-		}
-		if (parts.size() > 12) {
-			int more = parts.size() - 12;
-			parts = new ArrayList<>(parts.subList(0, 12));
-			parts.add("+" + more);
-		}
-		return Ui.join(parts);
-	}
 
 	private void load() {
 		final long since = Bests.since(this);

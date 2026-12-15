@@ -67,18 +67,13 @@
                         android:layout_marginLeft="8dp"
                         />
                 </LinearLayout>
-                <svenmeier.coxswain.view.SegmentsView
+                <!-- the plan as a column, one row per segment -->
+                <LinearLayout
                     android:id="@+id/detail_segments"
                     android:layout_width="match_parent"
-                    android:layout_height="28dp"
-                    android:layout_marginTop="10dp"
-                    />
-                <TextView
-                    android:id="@+id/detail_segments_text"
-                    style="@style/Cx.Small"
-                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="10dp"
+                    android:orientation="vertical"
                     />
             </LinearLayout>
 
