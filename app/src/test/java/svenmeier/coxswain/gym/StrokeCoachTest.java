@@ -129,4 +129,80 @@ public class StrokeCoachTest {
 		// 4 m/s at 25 per minute
 		assertEquals(9.6f, coach.getIdeal().length, 0.01f);
 	}
+
+	private static java.util.List<StrokeCoach.Stroke> block(StrokeCoach.Stroke stroke) {
+		java.util.List<StrokeCoach.Stroke> strokes = new java.util.ArrayList<>();
+		for (int s = 0; s < 10; s++) {
+			strokes.add(stroke);
+		}
+		return strokes;
+	}
+
+	@Test
+	public void noTipForTheIdeal() {
+		StrokeCoach.Stroke ideal = stroke(200);
+		assertNull(StrokeCoach.tip(block(stroke(200)), ideal));
+
+		float[] stages = StrokeCoach.stages(stroke(200), ideal);
+		for (float stage : stages) {
+			assertEquals(1f, stage, 0.001f);
+		}
+	}
+
+	@Test
+	public void weakFinish() {
+		StrokeCoach.Stroke ideal = stroke(200);
+
+		float[] curve = curve(0.4);
+		for (int p = 24; p < curve.length; p++) {
+			curve[p] *= 0.6f;
+		}
+		StrokeCoach.Stroke stroke = new StrokeCoach.Stroke(185, 26, 9.8f, curve);
+
+		float[] stages = StrokeCoach.stages(stroke, ideal);
+		assertTrue(stages[StrokeCoach.Stage.FINISH.ordinal()] < 0.8f);
+		assertEquals(1f, stages[StrokeCoach.Stage.CATCH.ordinal()], 0.01f);
+		assertEquals(StrokeCoach.Tip.FINISH, StrokeCoach.tip(block(stroke), ideal));
+	}
+
+	@Test
+	public void weakLegs() {
+		StrokeCoach.Stroke ideal = stroke(200);
+
+		float[] curve = curve(0.4);
+		for (int p = 5; p < 16; p++) {
+			curve[p] *= 0.75f;
+		}
+		assertEquals(StrokeCoach.Tip.LEGS, StrokeCoach.tip(block(new StrokeCoach.Stroke(180, 26, 9.8f, curve)), ideal));
+	}
+
+	@Test
+	public void rushing() {
+		StrokeCoach.Stroke ideal = stroke(200);
+
+		assertEquals(StrokeCoach.Tip.RUSHING, StrokeCoach.tip(block(new StrokeCoach.Stroke(200, 31, 8.8f, curve(0.4))), ideal));
+	}
+
+	@Test
+	public void weakerWithoutCurves() {
+		StrokeCoach.Stroke ideal = new StrokeCoach.Stroke(200, 26, 10f, null);
+
+		assertEquals(StrokeCoach.Tip.SHORT, StrokeCoach.tip(block(new StrokeCoach.Stroke(200, 26, 9f, null)), ideal));
+		assertEquals(StrokeCoach.Tip.POWER, StrokeCoach.tip(block(new StrokeCoach.Stroke(160, 26, 10f, null)), ideal));
+	}
+
+	@Test
+	public void tipAfterABlock() {
+		StrokeCoach coach = calibrated(10);
+
+		float[] curve = curve(0.4);
+		for (int p = 24; p < curve.length; p++) {
+			curve[p] *= 0.5f;
+		}
+		for (int s = 0; s < 10; s++) {
+			coach.onStroke(new StrokeCoach.Stroke(170, 26, 9.5f, curve));
+		}
+		assertTrue(coach.getLastBlock() < StrokeCoach.NO_TIP);
+		assertEquals(StrokeCoach.Tip.FINISH, coach.getLastTip());
+	}
 }

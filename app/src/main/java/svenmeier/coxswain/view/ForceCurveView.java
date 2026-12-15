@@ -206,7 +206,7 @@ public class ForceCurveView extends View {
 	}
 
 	/**
-	 * The ideal stroke of the stroke coach to aim for, scaled to the latest curve by the power, or {@code null}.
+	 * The ideal stroke of the stroke coach to aim for, or {@code null}.
 	 */
 	private float[] ideal(float[] latest) {
 		svenmeier.coxswain.gym.StrokeCoach coach = svenmeier.coxswain.gym.StrokeCoach.get();
@@ -214,25 +214,10 @@ public class ForceCurveView extends View {
 			return null;
 		}
 		svenmeier.coxswain.gym.StrokeCoach.Stroke ideal = coach.getIdeal();
-		svenmeier.coxswain.gym.StrokeCoach.Stroke last = coach.getLastStroke();
 		if (ideal == null || ideal.curve == null || ideal.curve.length != latest.length) {
 			return null;
 		}
-
-		float peak = 0;
-		for (float value : latest) {
-			peak = Math.max(peak, value);
-		}
-		float scale = 1;
-		if (last != null && last.power > 0) {
-			scale = Math.max(0.5f, Math.min(2f, ideal.power / last.power));
-		}
-
-		float[] scaled = new float[ideal.curve.length];
-		for (int i = 0; i < scaled.length; i++) {
-			scaled[i] = ideal.curve[i] * peak * scale;
-		}
-		return scaled;
+		return ideal.curve;
 	}
 
 	/**

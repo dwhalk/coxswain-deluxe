@@ -46,7 +46,7 @@
     <svenmeier.coxswain.view.StrokeCoachView
         android:id="@+id/workout_stroke_coach"
         android:layout_width="match_parent"
-        android:layout_height="118dp"
+        android:layout_height="150dp"
         android:layout_marginTop="8dp"
         android:layout_marginLeft="4dp"
         android:layout_marginRight="4dp"

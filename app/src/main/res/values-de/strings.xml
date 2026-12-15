@@ -699,4 +699,30 @@
         <item>Die ganze Nacht</item>
     </string-array>
     <string name="speed_split_spoken">Ziel-Split %1$d:%2$02d</string>
+    <string-array name="stroke_coach_stages">
+        <item>Einsatz</item>
+        <item>Beine</item>
+        <item>Körper</item>
+        <item>Endzug</item>
+    </string-array>
+    <string-array name="stroke_coach_tips_screen">
+        <item>Einsatz: sofort fest packen, kein Leerlauf vorne</item>
+        <item>Beine: das Stemmbrett kräftiger wegdrücken</item>
+        <item>Oberkörper: aus der Hüfte zurückschwingen</item>
+        <item>Endzug: ganz bis an die Rippen ziehen</item>
+        <item>Spitze kommt spät: Beine früher anschließen</item>
+        <item>Hektik: langsamer nach vorn rollen</item>
+        <item>Kurze Schläge: weiter auslegen, ganz durchziehen</item>
+        <item>Mehr Druck im ganzen Durchzug</item>
+    </string-array>
+    <string-array name="stroke_coach_tips_said">
+        <item>Arbeite am Einsatz. Fest zupacken und sofort mit den Beinen drücken. Kein Leerlauf vorne.</item>
+        <item>Deine Beine halten sich zurück. Drück das Stemmbrett kräftig weg, bevor der Rücken aufgeht.</item>
+        <item>Mehr Oberkörper. Aus der Hüfte zurücklehnen, wenn die Beine fertig sind, und den Druck halten.</item>
+        <item>Du hörst zu früh auf. Zieh ganz bis an die Rippen, die Ellbogen am Körper vorbei.</item>
+        <item>Deine Kraftspitze kommt zu spät. Schließ die Beine früher an und pack gleich beim Einsatz fest zu.</item>
+        <item>Du hetzt. Lass dir Zeit auf dem Weg nach vorn. Arme, Körper, dann Rollsitz, schön langsam.</item>
+        <item>Deine Schläge werden kurz. Leg vorne weiter aus und zieh hinten ganz durch.</item>
+        <item>Gleiche Form, weniger Kraft. Drück im ganzen Durchzug kräftiger.</item>
+    </string-array>
 </resources>

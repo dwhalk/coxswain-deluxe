@@ -805,4 +805,30 @@
         <item>Go all night</item>
     </string-array>
     <string name="speed_split_spoken">target split %1$d:%2$02d</string>
+    <string-array name="stroke_coach_stages">
+        <item>Catch</item>
+        <item>Legs</item>
+        <item>Body</item>
+        <item>Finish</item>
+    </string-array>
+    <string-array name="stroke_coach_tips_screen">
+        <item>Catch: grab the water hard, no slack at the front</item>
+        <item>Legs: push the footboard away harder</item>
+        <item>Body: swing back from the hips as the legs finish</item>
+        <item>Finish: pull all the way to the ribs</item>
+        <item>Peak comes late: connect the legs sooner</item>
+        <item>Rushing: slow down the slide forward</item>
+        <item>Short strokes: reach further, finish fully</item>
+        <item>Push harder through the whole drive</item>
+    </string-array>
+    <string-array name="stroke_coach_tips_said">
+        <item>Work on your catch. Grab it firmly and push the legs straight away. No slack at the front.</item>
+        <item>Your legs are holding back. Push the footboard away hard before the back opens.</item>
+        <item>More body swing. Lean back from the hips as the legs finish, and keep the pressure on.</item>
+        <item>You\'re finishing early. Pull it all the way to the ribs, elbows past the body.</item>
+        <item>Your peak comes too late. Connect the legs sooner and hit it hard right from the catch.</item>
+        <item>You\'re rushing. Take your time on the way forward. Arms, body, then slide, nice and slow.</item>
+        <item>Your strokes are getting short. Reach further at the catch and go all the way at the finish.</item>
+        <item>Same shape, less power. Push harder through the whole drive.</item>
+    </string-array>
 </resources>

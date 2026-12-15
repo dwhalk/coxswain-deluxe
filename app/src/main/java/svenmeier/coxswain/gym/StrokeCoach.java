@@ -82,6 +82,55 @@ public class StrokeCoach {
 	}
 
 	/**
+	 * Stages of the drive, as parts of the force curve.
+	 */
+	public enum Stage {
+		CATCH(0f, 0.15f),
+		LEGS(0.15f, 0.5f),
+		BODY(0.5f, 0.75f),
+		FINISH(0.75f, 1f);
+
+		public final float from;
+
+		public final float to;
+
+		Stage(float from, float to) {
+			this.from = from;
+			this.to = to;
+		}
+
+		/**
+		 * The average force of this stage.
+		 */
+		public float force(float[] curve) {
+			int first = Math.round(from * (curve.length - 1));
+			int last = Math.round(to * (curve.length - 1));
+			float sum = 0;
+			for (int p = first; p <= last; p++) {
+				sum += curve[p];
+			}
+			return sum / (last - first + 1);
+		}
+	}
+
+	/**
+	 * What to work on.
+	 */
+	public enum Tip {
+		CATCH, LEGS, BODY, FINISH, LATE_PEAK, RUSHING, SHORT, POWER
+	}
+
+	/**
+	 * A stage below this part of the ideal is worth a tip.
+	 */
+	public static final float WEAK_STAGE = 0.9f;
+
+	/**
+	 * A block scoring at least this needs no tip.
+	 */
+	public static final int NO_TIP = 90;
+
+	/**
 	 * One stroke.
 	 */
 	public static class Stroke {
@@ -131,6 +180,10 @@ public class StrokeCoach {
 	private int misses;
 
 	private int lastScore = -1;
+
+	private float[] lastStages;
+
+	private Tip lastTip;
 
 	private Stroke lastStroke;
 
@@ -183,6 +236,20 @@ public class StrokeCoach {
 	 */
 	public int getLastScore() {
 		return lastScore;
+	}
+
+	/**
+	 * Force of each {@link Stage} of the last stroke against the ideal, 1 for equal, or {@code null}.
+	 */
+	public float[] getLastStages() {
+		return lastStages;
+	}
+
+	/**
+	 * What to work on after the last block, or {@code null}.
+	 */
+	public Tip getLastTip() {
+		return lastTip;
 	}
 
 	/**
@@ -295,6 +362,7 @@ public class StrokeCoach {
 
 		int score = score(stroke, ideal);
 		lastScore = score;
+		lastStages = stages(stroke, ideal);
 		blockStrokes.add(stroke);
 		blockSum += score;
 
@@ -305,6 +373,7 @@ public class StrokeCoach {
 		blocks++;
 		lastBlock = getBlockAverage();
 		bestBlock = Math.max(bestBlock, lastBlock);
+		lastTip = lastBlock >= NO_TIP ? null : tip(blockStrokes, ideal);
 
 		Event event = Event.BLOCK;
 		if (average(blockStrokes, false) > ideal.power * RAISE && average(blockStrokes, true) >= ideal.length * 0.98f) {
@@ -369,9 +438,8 @@ public class StrokeCoach {
 					curve = new float[stroke.curve.length];
 				}
 				if (stroke.curve.length == curve.length) {
-					float max = max(stroke.curve);
 					for (int p = 0; p < curve.length; p++) {
-						curve[p] += max > 0 ? stroke.curve[p] / max : 0;
+						curve[p] += stroke.curve[p];
 					}
 					curves++;
 				}
@@ -385,12 +453,91 @@ public class StrokeCoach {
 		return new Stroke(power / n, rate / n, length / n, curve);
 	}
 
-	private static float max(float[] values) {
-		float max = 0;
-		for (float value : values) {
-			max = Math.max(max, value);
+	/**
+	 * Force of each stage against the ideal, or {@code null} without curves.
+	 */
+	public static float[] stages(Stroke stroke, Stroke ideal) {
+		if (stroke.curve == null || ideal.curve == null || stroke.curve.length != ideal.curve.length) {
+			return null;
 		}
-		return max;
+
+		Stage[] stages = Stage.values();
+		float[] ratios = new float[stages.length];
+		for (int s = 0; s < stages.length; s++) {
+			float wanted = stages[s].force(ideal.curve);
+			ratios[s] = wanted > 0 ? stages[s].force(stroke.curve) / wanted : 1;
+		}
+		return ratios;
+	}
+
+	private static int peak(float[] curve) {
+		int peak = 0;
+		for (int p = 1; p < curve.length; p++) {
+			if (curve[p] > curve[peak]) {
+				peak = p;
+			}
+		}
+		return peak;
+	}
+
+	/**
+	 * What a block of strokes should work on most, or {@code null}.
+	 */
+	public static Tip tip(List<Stroke> strokes, Stroke ideal) {
+		if (strokes.isEmpty()) {
+			return null;
+		}
+
+		float rate = 0, length = 0, power = 0;
+		Stage[] stages = Stage.values();
+		float[] ratios = new float[stages.length];
+		int curves = 0;
+		float late = 0;
+		for (Stroke stroke : strokes) {
+			rate += stroke.rate;
+			length += stroke.length;
+			power += stroke.power;
+
+			float[] stage = stages(stroke, ideal);
+			if (stage != null) {
+				for (int s = 0; s < ratios.length; s++) {
+					ratios[s] += stage[s];
+				}
+				late += (peak(stroke.curve) - peak(ideal.curve)) / (float) (ideal.curve.length - 1);
+				curves++;
+			}
+		}
+		rate /= strokes.size();
+		length /= strokes.size();
+		power /= strokes.size();
+
+		if (rate > ideal.rate + 2 && length < ideal.length * 0.95f) {
+			return Tip.RUSHING;
+		}
+
+		if (curves > 0) {
+			int weakest = 0;
+			for (int s = 0; s < ratios.length; s++) {
+				ratios[s] /= curves;
+				if (ratios[s] < ratios[weakest]) {
+					weakest = s;
+				}
+			}
+			if (ratios[weakest] < WEAK_STAGE) {
+				return Tip.values()[weakest];
+			}
+			if (late / curves > 0.1f) {
+				return Tip.LATE_PEAK;
+			}
+		}
+
+		if (length < ideal.length * 0.93f) {
+			return Tip.SHORT;
+		}
+		if (power < ideal.power * 0.9f) {
+			return Tip.POWER;
+		}
+		return null;
 	}
 
 	/**

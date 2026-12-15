@@ -699,4 +699,30 @@
         <item>Toute la nuit</item>
     </string-array>
     <string name="speed_split_spoken">allure cible %1$d:%2$02d</string>
+    <string-array name="stroke_coach_stages">
+        <item>Attaque</item>
+        <item>Jambes</item>
+        <item>Buste</item>
+        <item>Finale</item>
+    </string-array>
+    <string-array name="stroke_coach_tips_screen">
+        <item>Attaque : saisis l\'eau fort, pas de mou à l\'avant</item>
+        <item>Jambes : pousse la planche plus fort</item>
+        <item>Buste : bascule depuis les hanches</item>
+        <item>Finale : tire jusqu\'aux côtes</item>
+        <item>Pic tardif : engage les jambes plus tôt</item>
+        <item>Précipitation : reviens plus lentement</item>
+        <item>Coups courts : va plus loin, finis complètement</item>
+        <item>Pousse plus fort sur toute la propulsion</item>
+    </string-array>
+    <string-array name="stroke_coach_tips_said">
+        <item>Travaille ton attaque. Saisis fermement et pousse tout de suite avec les jambes. Pas de mou à l\'avant.</item>
+        <item>Tes jambes se retiennent. Pousse fort sur la planche avant d\'ouvrir le dos.</item>
+        <item>Plus de buste. Bascule en arrière depuis les hanches quand les jambes finissent, et garde la pression.</item>
+        <item>Tu finis trop tôt. Tire jusqu\'aux côtes, les coudes derrière le corps.</item>
+        <item>Ton pic de force arrive trop tard. Engage les jambes plus tôt et attaque fort dès la prise.</item>
+        <item>Tu te précipites. Prends ton temps au retour. Bras, buste, puis coulisse, tout doucement.</item>
+        <item>Tes coups raccourcissent. Va plus loin à l\'attaque et jusqu\'au bout à la finale.</item>
+        <item>Même forme, moins de puissance. Pousse plus fort sur toute la propulsion.</item>
+    </string-array>
 </resources>

@@ -41,6 +41,10 @@ public class StrokeCoachView extends View {
 
 	private final String title, calibrating, calibratingHint, stroke, watts, meters, rate, ideal;
 
+	private final String[] stages;
+
+	private final String[] tips;
+
 	private StrokeCoach coach;
 
 	private int count = -1;
@@ -102,6 +106,11 @@ public class StrokeCoachView extends View {
 		meters = context.getString(R.string.stroke_coach_meters);
 		rate = context.getString(R.string.stroke_coach_rate);
 		ideal = context.getString(R.string.stroke_coach_ideal);
+		stages = context.getResources().getStringArray(R.array.stroke_coach_stages);
+		for (int s = 0; s < stages.length; s++) {
+			stages[s] = stages[s].toUpperCase(Locale.getDefault());
+		}
+		tips = context.getResources().getStringArray(R.array.stroke_coach_tips_screen);
 
 		if (!isInEditMode()) {
 			setVisibility(GONE);
@@ -177,18 +186,19 @@ public class StrokeCoachView extends View {
 
 		Context context = getContext();
 		float pad = Ui.dp(context, 12);
+		float gap = Ui.dp(context, 6);
 		float left = getPaddingLeft() + pad;
 		float right = getWidth() - getPaddingRight() - pad;
 		float top = getPaddingTop() + pad;
 		float bottom = getHeight() - getPaddingBottom() - pad;
 
-		// overline
-		float line = top + overline.getTextSize() * 0.8f;
-		canvas.drawText(title, left, line, overline);
+		StrokeCoach.Stroke target = coach.getIdeal();
 
+		// overline
+		float y = top + overline.getTextSize() * 0.8f;
+		canvas.drawText(title, left, y, overline);
 		String where;
 		float progress;
-		StrokeCoach.Stroke target = coach.getIdeal();
 		if (target == null) {
 			where = calibrating;
 			progress = coach.getCalibrated() / (float) coach.getCalibrationTotal();
@@ -197,44 +207,11 @@ public class StrokeCoachView extends View {
 			progress = coach.getInBlock() / (float) coach.getBlock();
 		}
 		overline.setTextAlign(Paint.Align.RIGHT);
-		canvas.drawText(where, right, line, overline);
+		canvas.drawText(where, right, y, overline);
 		overline.setTextAlign(Paint.Align.LEFT);
 
-		// progress bar
-		float barHeight = Ui.dp(context, 6);
-		float barTop = bottom - barHeight;
-		rect.set(left, barTop, right, bottom);
-		canvas.drawRoundRect(rect, barHeight / 2, barHeight / 2, track);
-		if (progress > 0) {
-			rect.set(left, barTop, left + (right - left) * Math.min(1, progress), bottom);
-			canvas.drawRoundRect(rect, barHeight / 2, barHeight / 2, bar);
-		}
-
-		// summary above the bar
-		float summary = barTop - Ui.dp(context, 6);
-		String status;
-		if (target == null) {
-			status = calibratingHint;
-		} else {
-			StringBuilder builder = new StringBuilder();
-			if (coach.getBlockAverage() >= 0) {
-				builder.append(context.getString(R.string.stroke_coach_average, coach.getBlockAverage()));
-			}
-			if (coach.getLastBlock() >= 0) {
-				if (builder.length() > 0) {
-					builder.append("  ·  ");
-				}
-				builder.append(context.getString(R.string.stroke_coach_last, coach.getLastBlock()));
-				builder.append("  ·  ");
-				builder.append(context.getString(R.string.stroke_coach_best, coach.getBestBlock()));
-			}
-			status = builder.toString();
-		}
-		small.setColor(muted);
-		canvas.drawText(status, left, summary, small);
-
-		// big number
-		float middle = (line + summary) / 2 + big.getTextSize() * 0.35f - Ui.dp(context, 6);
+		// big number and the values against the ideal
+		y += gap + big.getTextSize() * 0.75f;
 		String number;
 		int color;
 		if (target == null) {
@@ -248,10 +225,8 @@ public class StrokeCoachView extends View {
 			color = muted;
 		}
 		big.setColor(color);
-		canvas.drawText(number, left, middle, big);
-		canvas.drawText(target == null ? "" : stroke, left, middle + small.getTextSize() + Ui.dp(context, 2), small);
+		canvas.drawText(number, left, y, big);
 
-		// the values against the ideal
 		StrokeCoach.Stroke last = coach.getLastStroke();
 		float columns = Math.max(left + big.measureText("100%") + Ui.dp(context, 12), left + (right - left) * 0.42f);
 		float width = (right - columns) / 3;
@@ -274,7 +249,7 @@ public class StrokeCoachView extends View {
 			}
 
 			value.setColor(last == null ? muted : (target == null ? text : closeColor(actual, wanted, tolerance)));
-			float valueLine = middle - Ui.dp(context, 10);
+			float valueLine = y - Ui.dp(context, 12);
 			canvas.drawText(last == null ? "–" : String.format(Locale.getDefault(), format, actual), x, valueLine, value);
 
 			small.setTextAlign(Paint.Align.CENTER);
@@ -283,5 +258,75 @@ public class StrokeCoachView extends View {
 			canvas.drawText(under, x, valueLine + small.getTextSize() + Ui.dp(context, 3), small);
 			small.setTextAlign(Paint.Align.LEFT);
 		}
+
+		// each stage of the drive against the ideal
+		y += gap + small.getTextSize() + Ui.dp(context, 4);
+		float[] ratios = coach.getLastStages();
+		float stageWidth = (right - left) / stages.length;
+		for (int s = 0; s < stages.length; s++) {
+			float x = left + stageWidth * s;
+			small.setColor(muted);
+			canvas.drawText(stages[s], x, y, small);
+			String percent = ratios == null ? "–" : Math.round(ratios[s] * 100) + "%";
+			small.setColor(ratios == null ? muted : stageColor(ratios[s]));
+			small.setFakeBoldText(true);
+			canvas.drawText(" " + percent, x + small.measureText(stages[s]), y, small);
+			small.setFakeBoldText(false);
+		}
+
+		// progress bar at the bottom
+		float barHeight = Ui.dp(context, 6);
+		float barTop = bottom - barHeight;
+		rect.set(left, barTop, right, bottom);
+		canvas.drawRoundRect(rect, barHeight / 2, barHeight / 2, track);
+		if (progress > 0) {
+			rect.set(left, barTop, left + (right - left) * Math.min(1, progress), bottom);
+			canvas.drawRoundRect(rect, barHeight / 2, barHeight / 2, bar);
+		}
+
+		// summary above the bar, the tip above that
+		float summary = barTop - gap;
+		String status;
+		if (target == null) {
+			status = calibratingHint;
+		} else {
+			StringBuilder builder = new StringBuilder();
+			if (coach.getBlockAverage() >= 0) {
+				builder.append(context.getString(R.string.stroke_coach_average, coach.getBlockAverage()));
+			}
+			if (coach.getLastBlock() >= 0) {
+				if (builder.length() > 0) {
+					builder.append("  ·  ");
+				}
+				builder.append(context.getString(R.string.stroke_coach_last, coach.getLastBlock()));
+				builder.append("  ·  ");
+				builder.append(context.getString(R.string.stroke_coach_best, coach.getBestBlock()));
+			}
+			status = builder.toString();
+		}
+		small.setColor(muted);
+		canvas.drawText(status, left, summary, small);
+
+		StrokeCoach.Tip tip = coach.getLastTip();
+		if (target != null && tip != null) {
+			small.setColor(accent);
+			small.setFakeBoldText(true);
+			String line = tips[tip.ordinal()];
+			float room = right - left;
+			while (line.length() > 4 && small.measureText(line) > room) {
+				line = line.substring(0, line.length() - 2) + "…";
+			}
+			canvas.drawText(line, left, summary - small.getTextSize() - Ui.dp(context, 4), small);
+			small.setFakeBoldText(false);
+		}
+	}
+
+	private int stageColor(float ratio) {
+		if (ratio >= 0.95f) {
+			return good;
+		} else if (ratio >= StrokeCoach.WEAK_STAGE) {
+			return accent;
+		}
+		return danger;
 	}
 }

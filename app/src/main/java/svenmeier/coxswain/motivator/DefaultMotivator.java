@@ -529,7 +529,11 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
                             + " " + cues.next(CoachCues.Situation.STROKE_IDEAL));
                     break;
                 case BLOCK:
-                    speakCoach(block + " " + cues.next(CoachCues.block(coach.getLastBlock())));
+                    String tip = "";
+                    if (coach.getLastTip() != null) {
+                        tip = " " + context.getResources().getStringArray(R.array.stroke_coach_tips_said)[coach.getLastTip().ordinal()];
+                    }
+                    speakCoach(block + " " + cues.next(CoachCues.block(coach.getLastBlock())) + tip);
                     break;
                 case RAISED:
                     speakCoach(block + " " + cues.next(CoachCues.Situation.STROKE_RAISED)
