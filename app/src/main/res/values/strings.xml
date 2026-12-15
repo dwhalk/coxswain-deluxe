@@ -751,13 +751,13 @@
     <string name="preference_bluetooth_heart_name" translatable="false">preference_bluetooth_heart_name</string>
     <string name="home_heart_description">Heart rate: %s</string>
     <string name="home_heart_off">not set up</string>
-    <string name="home_heart_ready">%s, connects when you row</string>
+    <string name="home_heart_ready">%s, waiting for a pulse</string>
     <string name="heart_setup_title">Heart rate</string>
     <string name="heart_setup_message">See your heart rate live while you row, from a Bluetooth heart rate monitor.\n\nA Galaxy Watch has to send it: first open an app on the watch that broadcasts heart rate over Bluetooth, then search.</string>
     <string name="heart_setup_search">Search</string>
-    <string name="heart_ready_message">Heart rate comes from %s. It connects when you start rowing.</string>
+    <string name="heart_ready_message">Heart rate comes from %s. It shows on Home whenever the monitor is in range, and while you row.</string>
     <string name="heart_ready_change">Change</string>
     <string name="heart_ready_off">Turn off</string>
     <string name="heart_ready_close">Close</string>
-    <string name="heart_ready_toast">Heart rate from %s. It connects when you start rowing.</string>
+    <string name="heart_ready_toast">Heart rate from %s. It shows on Home whenever the monitor is in range.</string>
 </resources>

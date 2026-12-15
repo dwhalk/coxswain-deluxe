@@ -45,6 +45,16 @@ public class HeartSetup {
 	}
 
 	/**
+	 * The address of the chosen heart rate monitor, or {@code null} if none is set up.
+	 */
+	public static String address(Context context) {
+		if (!isBluetooth(context)) {
+			return null;
+		}
+		return Preference.getString(context, R.string.preference_bluetooth_heart_device).get();
+	}
+
+	/**
 	 * The chosen heart rate monitor, or {@code null} if none is set up.
 	 */
 	public static String device(Context context) {

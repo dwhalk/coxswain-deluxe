@@ -75,6 +75,15 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 
 	private int heartShown = -1;
 
+	/**
+	 * Showing the pulse without the rower, so the monitor can be checked.
+	 */
+	private svenmeier.coxswain.bluetooth.HeartMonitor heartMonitor;
+
+	private int monitorPulse;
+
+	private boolean started;
+
 	private LinearLayout presetsView;
 
 	private LinearLayout programsView;
@@ -123,6 +132,9 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 		heartSetup = new HeartSetup(getActivity(), new Runnable() {
 			@Override
 			public void run() {
+				// another monitor or none
+				stopHeartMonitor();
+				startHeartMonitor();
 				updateHeart();
 			}
 		});
@@ -246,6 +258,8 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 		super.onStart();
 
 		gym.addListener(this);
+		started = true;
+		startHeartMonitor();
 		updateConnection();
 	}
 
@@ -425,6 +439,8 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 	@Override
 	public void onStop() {
 		gym.removeListener(this);
+		started = false;
+		stopHeartMonitor();
 
 		super.onStop();
 	}
@@ -432,6 +448,12 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 	@Override
 	public void changed(Object scope) {
 		if (scope == Gym.CONNECTION) {
+			// with the rower the monitor is connected for rowing
+			if (gym.connection != null || gym.connecting) {
+				stopHeartMonitor();
+			} else {
+				startHeartMonitor();
+			}
 			updateConnection();
 		} else if (scope instanceof svenmeier.coxswain.gym.Measurement) {
 			updateHeart();
@@ -497,8 +519,39 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 		updateHeart();
 	}
 
+	private void startHeartMonitor() {
+		if (!started || heartMonitor != null || getActivity() == null || gym.connection != null || gym.connecting) {
+			return;
+		}
+
+		String address = HeartSetup.address(getActivity());
+		if (address == null) {
+			return;
+		}
+
+		heartMonitor = new svenmeier.coxswain.bluetooth.HeartMonitor(getActivity(), address, new svenmeier.coxswain.bluetooth.HeartMonitor.Listener() {
+			@Override
+			public void onPulse(int pulse) {
+				monitorPulse = pulse;
+				updateHeart();
+			}
+		});
+	}
+
+	private void stopHeartMonitor() {
+		if (heartMonitor != null) {
+			heartMonitor.close();
+			heartMonitor = null;
+		}
+		if (monitorPulse != 0) {
+			monitorPulse = 0;
+			updateHeart();
+		}
+	}
+
 	/**
-	 * The heart beside the connection: the pulse from whatever is connected, else red if a Bluetooth monitor is set up, grey if not.
+	 * The heart beside the connection: the pulse from whatever is connected, or from the Bluetooth monitor without the rower,
+	 * else red if a Bluetooth monitor is set up, grey if not.
 	 */
 	private void updateHeart() {
 		if (heartView == null || getActivity() == null) {
@@ -507,7 +560,7 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 
 		String device = HeartSetup.device(getActivity());
 		// the pulse from whatever is connected: the rower's own input, Bluetooth, Ant+ or a sensor
-		int pulse = gym.connection != null ? gym.getMeasurement().getPulse() : 0;
+		int pulse = gym.connection != null ? gym.getMeasurement().getPulse() : monitorPulse;
 		int state = pulse > 0 ? pulse : (device == null ? -2 : -1);
 		if (state == heartShown) {
 			return;
