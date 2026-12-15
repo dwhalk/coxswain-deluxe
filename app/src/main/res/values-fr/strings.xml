@@ -656,4 +656,7 @@
     <string name="heart_ready_off">Désactiver</string>
     <string name="heart_ready_close">Fermer</string>
     <string name="heart_ready_toast">Fréquence cardiaque de %s. Elle s\'affiche sur l\'accueil dès que le capteur est à portée.</string>
+    <string name="force_curve_label">Courbe de force</string>
+    <string name="preference_workout_force_curve_title">Afficher la courbe de force</string>
+    <string name="preference_workout_force_curve_summary">La force tout au long de chaque tirage, en ramant avec un S4</string>
 </resources>

@@ -656,4 +656,7 @@
     <string name="heart_ready_off">Ausschalten</string>
     <string name="heart_ready_close">Schließen</string>
     <string name="heart_ready_toast">Puls von %s. Er erscheint auf der Startseite, sobald der Pulsmesser in Reichweite ist.</string>
+    <string name="force_curve_label">Kraftkurve</string>
+    <string name="preference_workout_force_curve_title">Kraftkurve anzeigen</string>
+    <string name="preference_workout_force_curve_summary">Die Kraft über jeden Durchzug, beim Rudern mit einem S4</string>
 </resources>

@@ -114,6 +114,7 @@ public class UsbRower extends Rower implements Runnable {
                 protocol4.setProbe(probe);
                 S4Probe.set(probe);
             }
+            svenmeier.coxswain.rower.ForceCurve.set(protocol4.getForceCurve());
             protocol = protocol4;
         }
 
@@ -130,6 +131,7 @@ public class UsbRower extends Rower implements Runnable {
     @Override
     public void close() {
         S4Probe.set(null);
+        svenmeier.coxswain.rower.ForceCurve.set(null);
 
         super.close();
 

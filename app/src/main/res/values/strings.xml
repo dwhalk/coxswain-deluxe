@@ -760,4 +760,8 @@
     <string name="heart_ready_off">Turn off</string>
     <string name="heart_ready_close">Close</string>
     <string name="heart_ready_toast">Heart rate from %s. It shows on Home whenever the monitor is in range.</string>
+    <string name="preference_workout_force_curve" translatable="false">preference_workout_force_curve</string>
+    <string name="force_curve_label">Force curve</string>
+    <string name="preference_workout_force_curve_title">Show the force curve</string>
+    <string name="preference_workout_force_curve_summary">The force over each drive, while rowing with an S4</string>
 </resources>
