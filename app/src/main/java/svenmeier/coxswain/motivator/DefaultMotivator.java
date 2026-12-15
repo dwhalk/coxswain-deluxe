@@ -507,11 +507,12 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
         }
 
         /**
-         * The stroke coach: calibration, then a score after each block.
+         * The stroke coach: plain information on calibration, a cue only after each block, by how well it went.
          */
         private void strokeCoach(Event event) {
             if (event == Event.PROGRAM_START) {
-                speakCoach(cues.next(CoachCues.Situation.STROKE_START));
+                speakCoach(context.getString(R.string.stroke_coach_said_start,
+                        svenmeier.coxswain.gym.StrokeCoach.WARMUP + svenmeier.coxswain.gym.StrokeCoach.CALIBRATION));
                 return;
             }
 
@@ -522,28 +523,27 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
 
             svenmeier.coxswain.gym.StrokeCoach.Event happened = coach.take();
             svenmeier.coxswain.gym.StrokeCoach.Stroke ideal = coach.getIdeal();
-            String block = context.getString(R.string.stroke_coach_said_block, coach.getBlocks(), Math.max(0, coach.getLastBlock()));
-            switch (happened) {
-                case CALIBRATED:
-                    speakCoach(context.getString(R.string.stroke_coach_said_ideal, Math.round(ideal.power), Math.round(ideal.rate))
-                            + " " + cues.next(CoachCues.Situation.STROKE_IDEAL));
-                    break;
-                case BLOCK:
-                    String tip = "";
-                    if (coach.getLastTip() != null) {
-                        tip = " " + context.getResources().getStringArray(R.array.stroke_coach_tips_said)[coach.getLastTip().ordinal()];
-                    }
-                    speakCoach(block + " " + cues.next(CoachCues.block(coach.getLastBlock())) + tip);
-                    break;
-                case RAISED:
-                    speakCoach(block + " " + cues.next(CoachCues.Situation.STROKE_RAISED)
-                            + " " + context.getString(R.string.stroke_coach_said_raised, Math.round(ideal.power)));
-                    break;
-                case RECALIBRATING:
-                    speakCoach(block + " " + context.getString(R.string.stroke_coach_said_recalibrate, svenmeier.coxswain.gym.StrokeCoach.CALIBRATION));
-                    break;
-                default:
+            if (happened == svenmeier.coxswain.gym.StrokeCoach.Event.CALIBRATED) {
+                speakCoach(context.getString(R.string.stroke_coach_said_ideal, Math.round(ideal.power), Math.round(ideal.rate)));
+                return;
             }
+            if (happened == svenmeier.coxswain.gym.StrokeCoach.Event.NONE) {
+                return;
+            }
+
+            // a block is done: its score, a cue by how well it went, then what to work on
+            StringBuilder text = new StringBuilder();
+            text.append(context.getString(R.string.stroke_coach_said_block, coach.getBlocks(), Math.max(0, coach.getLastBlock())));
+            text.append(' ').append(cues.next(CoachCues.block(coach.getLastBlock())));
+            if (coach.getLastTip() != null) {
+                text.append(' ').append(context.getResources().getStringArray(R.array.stroke_coach_tips_said)[coach.getLastTip().ordinal()]);
+            }
+            if (happened == svenmeier.coxswain.gym.StrokeCoach.Event.RAISED) {
+                text.append(' ').append(context.getString(R.string.stroke_coach_said_raised, Math.round(ideal.power)));
+            } else if (happened == svenmeier.coxswain.gym.StrokeCoach.Event.RECALIBRATING) {
+                text.append(' ').append(context.getString(R.string.stroke_coach_said_recalibrate, svenmeier.coxswain.gym.StrokeCoach.CALIBRATION));
+            }
+            speakCoach(text.toString());
         }
 
         /**

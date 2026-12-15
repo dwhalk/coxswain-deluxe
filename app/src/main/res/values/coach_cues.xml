@@ -194,34 +194,6 @@
         <item>That is how hot people row, stud. Next 500.</item>
         <item>Smoking split, big boy. Keep it hot.</item>
     </string-array>
-    <string-array name="coach_male_stroke_start">
-        <item>Stroke coach engaged. Show me how you stroke it, big man.</item>
-        <item>Let\'s see your stroke, champ. Long, strong, and natural.</item>
-        <item>Grab it firmly, big guy. I need twenty strokes to learn what you like.</item>
-        <item>Calibrating. Just stroke it the way you normally would, king.</item>
-        <item>Nice and natural, chief. I\'m studying your technique very closely.</item>
-        <item>Show me your best stroke, big boy. Don\'t be shy.</item>
-        <item>Hands on the handle, stud. Let\'s find your rhythm together.</item>
-        <item>Stroke it like you mean it, big boy. I\'m taking notes.</item>
-        <item>First we get to know each other, big man. Give me your strokes.</item>
-        <item>Easy now, champ. Firm grip, long strokes, let me feel the rhythm.</item>
-        <item>Stroke analysis initiated. Please stroke normally, big guy. I\'m watching.</item>
-        <item>Warm it up slowly, king. Then show me what you\'ve got.</item>
-    </string-array>
-    <string-array name="coach_male_stroke_ideal">
-        <item>Oh, that\'s the one, big guy. Now give it to me like that every time.</item>
-        <item>Found it, king. That stroke is perfect. Repeat as needed.</item>
-        <item>Ideal stroke acquired. Now do it again, and again, and again, chief.</item>
-        <item>That\'s exactly how I like it, big boy. Keep stroking like that.</item>
-        <item>Locked in, stud. Every stroke should feel just like that.</item>
-        <item>Your perfect stroke is on the screen, big boy. Match it. Over and over.</item>
-        <item>Mmm, that\'s the sweet spot, big man. Stay right there.</item>
-        <item>Calibration complete. Stroke goals set. Do not disappoint me, champ.</item>
-        <item>I know what you like now, big guy. Let\'s do it right.</item>
-        <item>Now we\'re in rhythm, king. Long, strong, and consistent.</item>
-        <item>That\'s the stroke, chief. Hit that spot every single time.</item>
-        <item>Target acquired, big boy. Firm, long, and steady from here on.</item>
-    </string-array>
     <string-array name="coach_male_stroke_great">
         <item>Oh yes, chief. That\'s exactly how you do it.</item>
         <item>Perfect strokes, big boy. You really know how to handle that.</item>
@@ -272,18 +244,6 @@
         <item>Not your best work, chief. I know you can satisfy this flywheel.</item>
         <item>Steady, big boy. Quality strokes, not quick ones.</item>
         <item>Back to basics, stud. Legs, body, arms, and enjoy the ride.</item>
-    </string-array>
-    <string-array name="coach_male_stroke_raised">
-        <item>You\'ve outgrown your old stroke, big guy. Raising the bar.</item>
-        <item>Bigger and better, king. New ideal set.</item>
-        <item>Oh, you\'ve been holding out on me, chief. Raising the target.</item>
-        <item>Stronger than ever, big boy. I\'m updating my expectations.</item>
-        <item>That was more than I expected, stud. New ideal stroke.</item>
-        <item>You want it harder, big boy? You got it. New target.</item>
-        <item>Upgrade complete, big man. Show me that stroke again.</item>
-        <item>Somebody is getting stronger, champ. Target raised.</item>
-        <item>I like where this is going, big guy. New ideal, higher.</item>
-        <item>Bigger strokes from you, king. Bigger target from me.</item>
     </string-array>
     <string-array name="coach_female_slow">
         <item>Come on, girl. The split is waiting for you.</item>
@@ -478,34 +438,6 @@
         <item>That is how hot people row, gorgeous. Next 500.</item>
         <item>Smoking split, queen. Keep it hot.</item>
     </string-array>
-    <string-array name="coach_female_stroke_start">
-        <item>Stroke coach engaged. Show me how you stroke it, girl.</item>
-        <item>Let\'s see your stroke, hot stuff. Long, strong, and natural.</item>
-        <item>Grab it firmly, superstar. I need twenty strokes to learn what you like.</item>
-        <item>Calibrating. Just stroke it the way you normally would, boss lady.</item>
-        <item>Nice and natural, queen. I\'m studying your technique very closely.</item>
-        <item>Show me your best stroke, girl. Don\'t be shy.</item>
-        <item>Hands on the handle, gorgeous. Let\'s find your rhythm together.</item>
-        <item>Stroke it like you mean it, queen. I\'m taking notes.</item>
-        <item>First we get to know each other, girl. Give me your strokes.</item>
-        <item>Easy now, hot stuff. Firm grip, long strokes, let me feel the rhythm.</item>
-        <item>Stroke analysis initiated. Please stroke normally, superstar. I\'m watching.</item>
-        <item>Warm it up slowly, boss lady. Then show me what you\'ve got.</item>
-    </string-array>
-    <string-array name="coach_female_stroke_ideal">
-        <item>Oh, that\'s the one, superstar. Now give it to me like that every time.</item>
-        <item>Found it, boss lady. That stroke is perfect. Repeat as needed.</item>
-        <item>Ideal stroke acquired. Now do it again, and again, and again, queen.</item>
-        <item>That\'s exactly how I like it, girl. Keep stroking like that.</item>
-        <item>Locked in, gorgeous. Every stroke should feel just like that.</item>
-        <item>Your perfect stroke is on the screen, queen. Match it. Over and over.</item>
-        <item>Mmm, that\'s the sweet spot, girl. Stay right there.</item>
-        <item>Calibration complete. Stroke goals set. Do not disappoint me, hot stuff.</item>
-        <item>I know what you like now, superstar. Let\'s do it right.</item>
-        <item>Now we\'re in rhythm, boss lady. Long, strong, and consistent.</item>
-        <item>That\'s the stroke, queen. Hit that spot every single time.</item>
-        <item>Target acquired, girl. Firm, long, and steady from here on.</item>
-    </string-array>
     <string-array name="coach_female_stroke_great">
         <item>Oh yes, queen. That\'s exactly how you do it.</item>
         <item>Perfect strokes, girl. You really know how to handle that.</item>
@@ -556,18 +488,6 @@
         <item>Not your best work, queen. I know you can satisfy this flywheel.</item>
         <item>Steady, girl. Quality strokes, not quick ones.</item>
         <item>Back to basics, gorgeous. Legs, body, arms, and enjoy the ride.</item>
-    </string-array>
-    <string-array name="coach_female_stroke_raised">
-        <item>You\'ve outgrown your old stroke, superstar. Raising the bar.</item>
-        <item>Bigger and better, boss lady. New ideal set.</item>
-        <item>Oh, you\'ve been holding out on me, queen. Raising the target.</item>
-        <item>Stronger than ever, girl. I\'m updating my expectations.</item>
-        <item>That was more than I expected, gorgeous. New ideal stroke.</item>
-        <item>You want it harder, queen? You got it. New target.</item>
-        <item>Upgrade complete, girl. Show me that stroke again.</item>
-        <item>Somebody is getting stronger, hot stuff. Target raised.</item>
-        <item>I like where this is going, superstar. New ideal, higher.</item>
-        <item>Bigger strokes from you, boss lady. Bigger target from me.</item>
     </string-array>
     <string-array name="coach_neutral_slow">
         <item>Come on, champ. The split is waiting for you.</item>
@@ -762,34 +682,6 @@
         <item>That is how hot people row, legend. Next 500.</item>
         <item>Smoking split, champ. Keep it hot.</item>
     </string-array>
-    <string-array name="coach_neutral_stroke_start">
-        <item>Stroke coach engaged. Show me how you stroke it, legend.</item>
-        <item>Let\'s see your stroke, superstar. Long, strong, and natural.</item>
-        <item>Grab it firmly, hot stuff. I need twenty strokes to learn what you like.</item>
-        <item>Calibrating. Just stroke it the way you normally would, boss.</item>
-        <item>Nice and natural, ace. I\'m studying your technique very closely.</item>
-        <item>Show me your best stroke, rock star. Don\'t be shy.</item>
-        <item>Hands on the handle, legend. Let\'s find your rhythm together.</item>
-        <item>Stroke it like you mean it, champ. I\'m taking notes.</item>
-        <item>First we get to know each other, legend. Give me your strokes.</item>
-        <item>Easy now, superstar. Firm grip, long strokes, let me feel the rhythm.</item>
-        <item>Stroke analysis initiated. Please stroke normally, hot stuff. I\'m watching.</item>
-        <item>Warm it up slowly, boss. Then show me what you\'ve got.</item>
-    </string-array>
-    <string-array name="coach_neutral_stroke_ideal">
-        <item>Oh, that\'s the one, hot stuff. Now give it to me like that every time.</item>
-        <item>Found it, boss. That stroke is perfect. Repeat as needed.</item>
-        <item>Ideal stroke acquired. Now do it again, and again, and again, ace.</item>
-        <item>That\'s exactly how I like it, rock star. Keep stroking like that.</item>
-        <item>Locked in, legend. Every stroke should feel just like that.</item>
-        <item>Your perfect stroke is on the screen, champ. Match it. Over and over.</item>
-        <item>Mmm, that\'s the sweet spot, legend. Stay right there.</item>
-        <item>Calibration complete. Stroke goals set. Do not disappoint me, superstar.</item>
-        <item>I know what you like now, hot stuff. Let\'s do it right.</item>
-        <item>Now we\'re in rhythm, boss. Long, strong, and consistent.</item>
-        <item>That\'s the stroke, ace. Hit that spot every single time.</item>
-        <item>Target acquired, rock star. Firm, long, and steady from here on.</item>
-    </string-array>
     <string-array name="coach_neutral_stroke_great">
         <item>Oh yes, ace. That\'s exactly how you do it.</item>
         <item>Perfect strokes, rock star. You really know how to handle that.</item>
@@ -840,17 +732,5 @@
         <item>Not your best work, ace. I know you can satisfy this flywheel.</item>
         <item>Steady, rock star. Quality strokes, not quick ones.</item>
         <item>Back to basics, legend. Legs, body, arms, and enjoy the ride.</item>
-    </string-array>
-    <string-array name="coach_neutral_stroke_raised">
-        <item>You\'ve outgrown your old stroke, hot stuff. Raising the bar.</item>
-        <item>Bigger and better, boss. New ideal set.</item>
-        <item>Oh, you\'ve been holding out on me, ace. Raising the target.</item>
-        <item>Stronger than ever, rock star. I\'m updating my expectations.</item>
-        <item>That was more than I expected, legend. New ideal stroke.</item>
-        <item>You want it harder, champ? You got it. New target.</item>
-        <item>Upgrade complete, legend. Show me that stroke again.</item>
-        <item>Somebody is getting stronger, superstar. Target raised.</item>
-        <item>I like where this is going, hot stuff. New ideal, higher.</item>
-        <item>Bigger strokes from you, boss. Bigger target from me.</item>
     </string-array>
 </resources>

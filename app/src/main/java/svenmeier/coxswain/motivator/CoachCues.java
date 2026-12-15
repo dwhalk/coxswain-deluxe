@@ -42,12 +42,9 @@ public class CoachCues {
 		RACE_AHEAD(R.string.coach_situation_race_ahead),
 		FREE_START(R.string.coach_situation_free_start),
 		FREE_500(R.string.coach_situation_free_500),
-		STROKE_START(R.string.coach_situation_stroke_start),
-		STROKE_IDEAL(R.string.coach_situation_stroke_ideal),
 		STROKE_GREAT(R.string.coach_situation_stroke_great),
 		STROKE_GOOD(R.string.coach_situation_stroke_good),
-		STROKE_OFF(R.string.coach_situation_stroke_off),
-		STROKE_RAISED(R.string.coach_situation_stroke_raised);
+		STROKE_OFF(R.string.coach_situation_stroke_off);
 
 		public final int title;
 
@@ -60,15 +57,15 @@ public class CoachCues {
 		MALE(R.string.profile_sex_male, new int[]{R.array.coach_male_slow, R.array.coach_male_on, R.array.coach_male_fast,
 				R.array.coach_male_race_behind, R.array.coach_male_race_level, R.array.coach_male_race_ahead,
 				R.array.coach_male_free_start, R.array.coach_male_free_500,
-				R.array.coach_male_stroke_start, R.array.coach_male_stroke_ideal, R.array.coach_male_stroke_great, R.array.coach_male_stroke_good, R.array.coach_male_stroke_off, R.array.coach_male_stroke_raised}),
+				R.array.coach_male_stroke_great, R.array.coach_male_stroke_good, R.array.coach_male_stroke_off}),
 		FEMALE(R.string.profile_sex_female, new int[]{R.array.coach_female_slow, R.array.coach_female_on, R.array.coach_female_fast,
 				R.array.coach_female_race_behind, R.array.coach_female_race_level, R.array.coach_female_race_ahead,
 				R.array.coach_female_free_start, R.array.coach_female_free_500,
-				R.array.coach_female_stroke_start, R.array.coach_female_stroke_ideal, R.array.coach_female_stroke_great, R.array.coach_female_stroke_good, R.array.coach_female_stroke_off, R.array.coach_female_stroke_raised}),
+				R.array.coach_female_stroke_great, R.array.coach_female_stroke_good, R.array.coach_female_stroke_off}),
 		NEUTRAL(R.string.coach_voice_neutral, new int[]{R.array.coach_neutral_slow, R.array.coach_neutral_on, R.array.coach_neutral_fast,
 				R.array.coach_neutral_race_behind, R.array.coach_neutral_race_level, R.array.coach_neutral_race_ahead,
 				R.array.coach_neutral_free_start, R.array.coach_neutral_free_500,
-				R.array.coach_neutral_stroke_start, R.array.coach_neutral_stroke_ideal, R.array.coach_neutral_stroke_great, R.array.coach_neutral_stroke_good, R.array.coach_neutral_stroke_off, R.array.coach_neutral_stroke_raised});
+				R.array.coach_neutral_stroke_great, R.array.coach_neutral_stroke_good, R.array.coach_neutral_stroke_off});
 
 		public final int title;
 
