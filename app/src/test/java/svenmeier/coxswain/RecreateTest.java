@@ -51,4 +51,31 @@ public class RecreateTest {
 		}
 		assertNull(String.valueOf(crash.get()), crash.get());
 	}
+
+	@Test
+	public void everyTabRecreated() throws Exception {
+		Throwable crash = null;
+		try {
+			ActivityController<MainActivity> controller = Robolectric.buildActivity(MainActivity.class).setup();
+			settle();
+
+			// every tab loads its lists, then all of them are recreated
+			for (int tab : new int[]{R.id.nav_history, R.id.nav_stats, R.id.nav_profile, R.id.nav_home}) {
+				com.google.android.material.bottomnavigation.BottomNavigationView navigation = controller.get().findViewById(R.id.main_nav);
+				navigation.setSelectedItemId(tab);
+				settle();
+			}
+			controller.recreate();
+			settle();
+
+			com.google.android.material.bottomnavigation.BottomNavigationView navigation = controller.get().findViewById(R.id.main_nav);
+			navigation.setSelectedItemId(R.id.nav_stats);
+			settle();
+			controller.recreate();
+			settle();
+		} catch (Throwable t) {
+			crash = t;
+		}
+		assertNull(String.valueOf(crash), crash);
+	}
 }

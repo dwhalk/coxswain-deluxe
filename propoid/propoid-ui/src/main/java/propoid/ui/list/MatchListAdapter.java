@@ -87,12 +87,7 @@ public abstract class MatchListAdapter<T extends Propoid> extends GenericListAda
 
 	@Override
 	public void setItems(List<T> items) {
-		List<T> oldItems = super.getItems();
-		if (oldItems != null) {
-			// clear cursor for old items
-			oldItems.clear();
-		}
-
+		// lookups are read completely, nothing to close: the same list may be handed again
 		super.setItems(items);
 	}
 
