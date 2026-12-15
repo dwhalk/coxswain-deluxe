@@ -498,7 +498,7 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 	}
 
 	/**
-	 * The heart beside the connection: grey if no monitor is set up, red if it is, with the pulse while rowing.
+	 * The heart beside the connection: the pulse from whatever is connected, else red if a Bluetooth monitor is set up, grey if not.
 	 */
 	private void updateHeart() {
 		if (heartView == null || getActivity() == null) {
@@ -506,15 +506,16 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 		}
 
 		String device = HeartSetup.device(getActivity());
+		// the pulse from whatever is connected: the rower's own input, Bluetooth, Ant+ or a sensor
 		int pulse = gym.connection != null ? gym.getMeasurement().getPulse() : 0;
-		int state = device == null ? -2 : pulse;
+		int state = pulse > 0 ? pulse : (device == null ? -2 : -1);
 		if (state == heartShown) {
 			return;
 		}
 		heartShown = state;
 
 		android.graphics.drawable.Drawable heart = androidx.core.content.ContextCompat.getDrawable(getActivity(), R.drawable.ic_cx_heart).mutate();
-		heart.setTint(Ui.color(getActivity(), device == null ? R.attr.cx_muted : R.attr.cx_danger));
+		heart.setTint(Ui.color(getActivity(), pulse > 0 || device != null ? R.attr.cx_danger : R.attr.cx_muted));
 		int size = Ui.dp(getActivity(), 18);
 		heart.setBounds(0, 0, size, size);
 		heartView.setCompoundDrawables(heart, null, null, null);
