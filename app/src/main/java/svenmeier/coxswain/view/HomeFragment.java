@@ -69,6 +69,21 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 
 	private TextView connectionView;
 
+	private TextView heartView;
+
+	private HeartSetup heartSetup;
+
+	private int heartShown = -1;
+
+	/**
+	 * Showing the pulse without the rower, so the monitor can be checked.
+	 */
+	private svenmeier.coxswain.bluetooth.HeartMonitor heartMonitor;
+
+	private int monitorPulse;
+
+	private boolean started;
+
 	private LinearLayout presetsView;
 
 	private LinearLayout programsView;
@@ -114,6 +129,23 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 			}
 		});
 
+		heartSetup = new HeartSetup(getActivity(), new Runnable() {
+			@Override
+			public void run() {
+				// another monitor or none
+				stopHeartMonitor();
+				startHeartMonitor();
+				updateHeart();
+			}
+		});
+		heartView = root.findViewById(R.id.home_heart);
+		heartView.setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View v) {
+				heartSetup.show();
+			}
+		});
+
 		root.findViewById(R.id.home_more).setOnClickListener(new View.OnClickListener() {
 			@Override
 			public void onClick(View v) {
@@ -151,6 +183,13 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 						loadCoach();
 					}
 				}).show();
+			}
+		});
+
+		root.findViewById(R.id.home_stroke_coach).setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View v) {
+				strokeCoach();
 			}
 		});
 
@@ -226,7 +265,18 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 		super.onStart();
 
 		gym.addListener(this);
+		started = true;
+		startHeartMonitor();
 		updateConnection();
+	}
+
+	@Override
+	public void onDestroyView() {
+		if (heartSetup != null) {
+			heartSetup.destroy();
+		}
+
+		super.onDestroyView();
 	}
 
 	@Override
@@ -396,6 +446,8 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 	@Override
 	public void onStop() {
 		gym.removeListener(this);
+		started = false;
+		stopHeartMonitor();
 
 		super.onStop();
 	}
@@ -403,7 +455,15 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 	@Override
 	public void changed(Object scope) {
 		if (scope == Gym.CONNECTION) {
+			// with the rower the monitor is connected for rowing
+			if (gym.connection != null || gym.connecting) {
+				stopHeartMonitor();
+			} else {
+				startHeartMonitor();
+			}
 			updateConnection();
+		} else if (scope instanceof svenmeier.coxswain.gym.Measurement) {
+			updateHeart();
 		}
 	}
 
@@ -462,6 +522,75 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 		circle.setBounds(0, 0, size, size);
 		connectionView.setCompoundDrawables(circle, null, null, null);
 		connectionView.setContentDescription(getString(R.string.home_connection_description, text));
+
+		updateHeart();
+	}
+
+	private void startHeartMonitor() {
+		if (!started || heartMonitor != null || getActivity() == null || gym.connection != null || gym.connecting) {
+			return;
+		}
+
+		String address = HeartSetup.address(getActivity());
+		if (address == null) {
+			return;
+		}
+
+		heartMonitor = new svenmeier.coxswain.bluetooth.HeartMonitor(getActivity(), address, new svenmeier.coxswain.bluetooth.HeartMonitor.Listener() {
+			@Override
+			public void onPulse(int pulse) {
+				monitorPulse = pulse;
+				updateHeart();
+			}
+		});
+	}
+
+	private void stopHeartMonitor() {
+		if (heartMonitor != null) {
+			heartMonitor.close();
+			heartMonitor = null;
+		}
+		if (monitorPulse != 0) {
+			monitorPulse = 0;
+			updateHeart();
+		}
+	}
+
+	/**
+	 * The heart beside the connection: the pulse from whatever is connected, or from the Bluetooth monitor without the rower,
+	 * else red if a Bluetooth monitor is set up, grey if not.
+	 */
+	private void updateHeart() {
+		if (heartView == null || getActivity() == null) {
+			return;
+		}
+
+		String device = HeartSetup.device(getActivity());
+		// the pulse from whatever is connected: the rower's own input, Bluetooth, Ant+ or a sensor
+		int pulse = gym.connection != null ? gym.getMeasurement().getPulse() : monitorPulse;
+		int state = pulse > 0 ? pulse : (device == null ? -2 : -1);
+		if (state == heartShown) {
+			return;
+		}
+		heartShown = state;
+
+		android.graphics.drawable.Drawable heart = androidx.core.content.ContextCompat.getDrawable(getActivity(), R.drawable.ic_cx_heart).mutate();
+		heart.setTint(Ui.color(getActivity(), pulse > 0 || device != null ? R.attr.cx_danger : R.attr.cx_muted));
+		int size = Ui.dp(getActivity(), 18);
+		heart.setBounds(0, 0, size, size);
+		heartView.setCompoundDrawables(heart, null, null, null);
+
+		String description;
+		if (pulse > 0) {
+			heartView.setText(String.valueOf(pulse));
+			heartView.setCompoundDrawablePadding(Ui.dp(getActivity(), 5));
+			description = pulse + " bpm";
+		} else {
+			heartView.setText(null);
+			heartView.setCompoundDrawablePadding(0);
+			description = device == null ? getString(R.string.home_heart_off) : getString(R.string.home_heart_ready, device);
+		}
+		heartView.setContentDescription(getString(R.string.home_heart_description, description));
 	}
 
 	private void updatePrograms() {
@@ -675,6 +804,37 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 		}
 
 		startActivity(CountdownActivity.createIntent(getActivity(), gym.getFreeRow(), null));
+	}
+
+	/**
+	 * Choose the strokes per block, then row with the stroke coach.
+	 */
+	private void strokeCoach() {
+		if (gym.connection == null && gym.connecting == false) {
+			showConnect(true);
+			return;
+		}
+
+		final int last = gym.getStrokeCoachBlock();
+		String[] hints = getResources().getStringArray(R.array.stroke_coach_block_hints);
+		Ui.Sheet sheet = new Ui.Sheet(getActivity(), getString(R.string.stroke_coach_block_title),
+				getString(R.string.stroke_coach_block_subtitle, svenmeier.coxswain.gym.StrokeCoach.WARMUP + svenmeier.coxswain.gym.StrokeCoach.CALIBRATION));
+		for (int b = 0; b < svenmeier.coxswain.gym.StrokeCoach.BLOCKS.length; b++) {
+			final int block = svenmeier.coxswain.gym.StrokeCoach.BLOCKS[b];
+			String label = getResources().getQuantityString(R.plurals.stroke_coach_block_strokes, block, block);
+			String hint = hints[b];
+			if (block == last) {
+				hint = hint + " · " + getString(R.string.stroke_coach_block_last);
+			}
+			sheet.add(label, hint, new Runnable() {
+				@Override
+				public void run() {
+					propoid.util.content.Preference.getInt(getActivity(), R.string.preference_stroke_coach_block).set(block);
+					startActivity(CountdownActivity.createIntent(getActivity(), gym.getStrokeCoach(), null));
+				}
+			}, false);
+		}
+		sheet.show();
 	}
 
 	private void open(Program program) {

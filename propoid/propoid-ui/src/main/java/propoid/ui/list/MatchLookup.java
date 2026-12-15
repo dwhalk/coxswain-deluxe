@@ -26,6 +26,7 @@ import androidx.loader.app.LoaderManager;
 import androidx.loader.content.AsyncTaskLoader;
 import androidx.loader.content.Loader;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -195,12 +196,10 @@ public abstract class MatchLookup<T extends Propoid> {
 
 		@Override
 		public List<T> loadInBackground() {
-			List<T> list = match.list(range, ordering);
-
-			// Ensure the cursor window is filled.
-			list.size();
-
-			return list;
+			// Read everything now: a lazy list closes its cursor once read, but the
+			// loader hands the same result again whenever a recreated fragment or
+			// activity starts, e.g. after a rotation or a theme change.
+			return Collections.unmodifiableList(new ArrayList<>(match.list(range, ordering)));
 		}
 
 		@Override

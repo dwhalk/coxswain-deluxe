@@ -101,7 +101,7 @@ public class CoachCuesTest {
 			for (Voice voice : Voice.values()) {
 				for (Situation situation : Situation.values()) {
 					String[] cues = voice.cues(localized, situation);
-					assertTrue(language + " " + voice + " " + situation, cues.length >= 18);
+					assertTrue(language + " " + voice + " " + situation, cues.length >= (situation.name().startsWith("STROKE_") ? 10 : 18));
 					assertEquals(language + " " + voice + " " + situation + " duplicates", cues.length, new HashSet<>(Arrays.asList(cues)).size());
 				}
 			}

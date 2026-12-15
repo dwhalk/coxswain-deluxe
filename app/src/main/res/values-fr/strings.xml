@@ -645,4 +645,84 @@
         <item quantity="one">%d mètre</item>
         <item quantity="other">%d mètres</item>
     </plurals>
+    <string name="home_heart_description">Fréquence cardiaque : %s</string>
+    <string name="home_heart_off">non configuré</string>
+    <string name="home_heart_ready">%s, en attente du pouls</string>
+    <string name="heart_setup_title">Fréquence cardiaque</string>
+    <string name="heart_setup_message">Vois ta fréquence cardiaque en direct pendant que tu rames, depuis un cardiofréquencemètre Bluetooth.\n\nUne Galaxy Watch doit l\'envoyer : ouvre d\'abord sur la montre une appli qui diffuse la fréquence cardiaque en Bluetooth, puis lance la recherche.</string>
+    <string name="heart_setup_search">Rechercher</string>
+    <string name="heart_ready_message">La fréquence cardiaque vient de %s. Elle s\'affiche sur l\'accueil dès que le capteur est à portée, et pendant que tu rames.</string>
+    <string name="heart_ready_change">Changer</string>
+    <string name="heart_ready_off">Désactiver</string>
+    <string name="heart_ready_close">Fermer</string>
+    <string name="heart_ready_toast">Fréquence cardiaque de %s. Elle s\'affiche sur l\'accueil dès que le capteur est à portée.</string>
+    <string name="force_curve_label">Courbe de force</string>
+    <string name="preference_workout_force_curve_title">Afficher la courbe de force</string>
+    <string name="preference_workout_force_curve_summary">La force tout au long de chaque tirage, en ramant avec un S4</string>
+    <string name="preset_stroke_coach">Coach de coup</string>
+    <string name="home_stroke_coach">Coach de coup</string>
+    <string name="home_stroke_coach_hint">Trouve ton coup idéal, puis reproduis-le encore et encore.</string>
+    <string name="stroke_coach_block_title">Coach de coup</string>
+    <string name="stroke_coach_block_subtitle">Les %1$d premiers coups trouvent ton coup idéal. Ensuite, chaque bloc est noté selon ta précision. Coups par bloc ?</string>
+    <string name="stroke_coach_block_last">la dernière fois</string>
+    <string name="stroke_coach_label">Coach de coup</string>
+    <string name="stroke_coach_calibrating">Calibrage</string>
+    <string name="stroke_coach_calibrating_hint">Rame avec des coups puissants et naturels</string>
+    <string name="stroke_coach_stroke">ce coup</string>
+    <string name="stroke_coach_watts">W</string>
+    <string name="stroke_coach_meters">m</string>
+    <string name="stroke_coach_rate">cps/min</string>
+    <string name="stroke_coach_ideal">idéal</string>
+    <string name="stroke_coach_block">Bloc %1$d · %2$d/%3$d</string>
+    <string name="stroke_coach_average">Ce bloc %1$d %%</string>
+    <string name="stroke_coach_last">dernier %1$d %%</string>
+    <string name="stroke_coach_best">meilleur %1$d %%</string>
+    <string name="stroke_coach_said_ideal">Coup idéal : %1$d watts, %2$d coups par minute.</string>
+    <string name="stroke_coach_said_block">Bloc %1$d. %2$d pour cent.</string>
+    <string name="stroke_coach_said_raised">Nouvel idéal : %1$d watts.</string>
+    <string name="stroke_coach_said_recalibrate">Trop loin depuis un moment. On recherche ton coup. Donne-moi %1$d coups naturels.</string>
+    <string name="coach_situation_stroke_start">Coach de coup : départ</string>
+    <string name="coach_situation_stroke_ideal">Coach de coup : idéal trouvé</string>
+    <string name="coach_situation_stroke_great">Coach de coup : bloc dans la cible</string>
+    <string name="coach_situation_stroke_good">Coach de coup : bloc proche</string>
+    <string name="coach_situation_stroke_off">Coach de coup : bloc à côté</string>
+    <string name="coach_situation_stroke_raised">Coach de coup : idéal relevé</string>
+    <plurals name="stroke_coach_block_strokes">
+        <item quantity="one">%d coup</item>
+        <item quantity="other">%d coups</item>
+    </plurals>
+    <string-array name="stroke_coach_block_hints">
+        <item>Court et coquin</item>
+        <item>Tout en douceur</item>
+        <item>Trouve ton rythme</item>
+        <item>Long et lent</item>
+        <item>Toute la nuit</item>
+    </string-array>
+    <string name="speed_split_spoken">allure cible %1$d:%2$02d</string>
+    <string-array name="stroke_coach_stages">
+        <item>Attaque</item>
+        <item>Jambes</item>
+        <item>Buste</item>
+        <item>Finale</item>
+    </string-array>
+    <string-array name="stroke_coach_tips_screen">
+        <item>Attaque : saisis l\'eau fort, pas de mou à l\'avant</item>
+        <item>Jambes : pousse la planche plus fort</item>
+        <item>Buste : bascule depuis les hanches</item>
+        <item>Finale : tire jusqu\'aux côtes</item>
+        <item>Pic tardif : engage les jambes plus tôt</item>
+        <item>Précipitation : reviens plus lentement</item>
+        <item>Coups courts : va plus loin, finis complètement</item>
+        <item>Pousse plus fort sur toute la propulsion</item>
+    </string-array>
+    <string-array name="stroke_coach_tips_said">
+        <item>Travaille ton attaque. Saisis fermement et pousse tout de suite avec les jambes. Pas de mou à l\'avant.</item>
+        <item>Tes jambes se retiennent. Pousse fort sur la planche avant d\'ouvrir le dos.</item>
+        <item>Plus de buste. Bascule en arrière depuis les hanches quand les jambes finissent, et garde la pression.</item>
+        <item>Tu finis trop tôt. Tire jusqu\'aux côtes, les coudes derrière le corps.</item>
+        <item>Ton pic de force arrive trop tard. Engage les jambes plus tôt et attaque fort dès la prise.</item>
+        <item>Tu te précipites. Prends ton temps au retour. Bras, buste, puis coulisse, tout doucement.</item>
+        <item>Tes coups raccourcissent. Va plus loin à l\'attaque et jusqu\'au bout à la finale.</item>
+        <item>Même forme, moins de puissance. Pousse plus fort sur toute la propulsion.</item>
+    </string-array>
 </resources>

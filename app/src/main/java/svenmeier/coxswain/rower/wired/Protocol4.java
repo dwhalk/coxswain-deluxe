@@ -75,6 +75,8 @@ public class Protocol4 implements IProtocol {
 
     private S4Probe probe;
 
+    private final svenmeier.coxswain.rower.ForceCurve forceCurve = new svenmeier.coxswain.rower.ForceCurve();
+
     private int probeCount;
 
     public Protocol4(ITransfer transfer, ITrace aTrace) {
@@ -152,11 +154,15 @@ public class Protocol4 implements IProtocol {
 
         fields.add(new Field(null, null) {
             /**
-             * Pulses counted in the last 25 ms, only of interest when recording.
+             * Pulses counted in the last 25 ms: the flywheel's speed, for the force curve.
              */
             @Override
             protected boolean input(String message, Measurement measurement) {
-                return S4Probe.isPulses(message);
+                if (S4Probe.isPulses(message)) {
+                    forceCurve.onPulses(Integer.parseInt(message.substring(1), 16), now());
+                    return true;
+                }
+                return false;
             }
         });
 
@@ -165,6 +171,7 @@ public class Protocol4 implements IProtocol {
             protected void onInput(String message, Measurement measurement) {
                 lastStroke = now();
 
+                forceCurve.onStrokeStart(lastStroke);
                 ratioCalculator.strokeStart(measurement, lastStroke);
                 powerCalculator.strokeStart(measurement, lastStroke);
             }
@@ -173,6 +180,7 @@ public class Protocol4 implements IProtocol {
         fields.add(new Field(null, "SE") {
             @Override
             protected void onInput(String message, Measurement measurement) {
+                forceCurve.onStrokeEnd(now());
                 ratioCalculator.strokeEnd(measurement, now());
             }
         });
@@ -426,6 +434,7 @@ public class Protocol4 implements IProtocol {
         resetting = true;
 
         ratioCalculator.clear(now());
+        forceCurve.reset();
 
         if (probe != null) {
             probe.onReset();
@@ -436,6 +445,13 @@ public class Protocol4 implements IProtocol {
      * Read extra registers and keep everything the S4 sends, for comparing the app with the display.
      * Call before the handshake.
      */
+    /**
+     * The force curves of the strokes.
+     */
+    public svenmeier.coxswain.rower.ForceCurve getForceCurve() {
+        return forceCurve;
+    }
+
     public void setProbe(S4Probe probe) {
         this.probe = probe;
 

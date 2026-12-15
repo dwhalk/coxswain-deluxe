@@ -103,6 +103,13 @@
             android:defaultValue="false"
         />
 
+        <CheckBoxPreference
+            android:key="@string/preference_workout_force_curve"
+            android:title="@string/preference_workout_force_curve_title"
+            android:summary="@string/preference_workout_force_curve_summary"
+            android:defaultValue="true"
+        />
+
         <Preference
             android:key="@string/preference_workout_bindings_reset"
             android:title="@string/preference_workout_bindings_reset_title"

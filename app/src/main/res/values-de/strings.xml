@@ -645,4 +645,84 @@
         <item quantity="one">%d Meter</item>
         <item quantity="other">%d Meter</item>
     </plurals>
+    <string name="home_heart_description">Puls: %s</string>
+    <string name="home_heart_off">nicht eingerichtet</string>
+    <string name="home_heart_ready">%s, wartet auf Puls</string>
+    <string name="heart_setup_title">Puls</string>
+    <string name="heart_setup_message">Sieh deinen Puls live beim Rudern, von einem Bluetooth-Pulsmesser.\n\nEine Galaxy Watch muss ihn senden: Öffne zuerst eine App auf der Uhr, die den Puls über Bluetooth überträgt, und suche dann.</string>
+    <string name="heart_setup_search">Suchen</string>
+    <string name="heart_ready_message">Der Puls kommt von %s. Er erscheint auf der Startseite, sobald der Pulsmesser in Reichweite ist, und beim Rudern.</string>
+    <string name="heart_ready_change">Ändern</string>
+    <string name="heart_ready_off">Ausschalten</string>
+    <string name="heart_ready_close">Schließen</string>
+    <string name="heart_ready_toast">Puls von %s. Er erscheint auf der Startseite, sobald der Pulsmesser in Reichweite ist.</string>
+    <string name="force_curve_label">Kraftkurve</string>
+    <string name="preference_workout_force_curve_title">Kraftkurve anzeigen</string>
+    <string name="preference_workout_force_curve_summary">Die Kraft über jeden Durchzug, beim Rudern mit einem S4</string>
+    <string name="preset_stroke_coach">Schlag-Coach</string>
+    <string name="home_stroke_coach">Schlag-Coach</string>
+    <string name="home_stroke_coach_hint">Finde deinen idealen Schlag und triff ihn immer wieder.</string>
+    <string name="stroke_coach_block_title">Schlag-Coach</string>
+    <string name="stroke_coach_block_subtitle">Die ersten %1$d Schläge finden deinen idealen Schlag. Danach wird jeder Block bewertet, wie nah du herankommst. Schläge pro Block?</string>
+    <string name="stroke_coach_block_last">letztes Mal</string>
+    <string name="stroke_coach_label">Schlag-Coach</string>
+    <string name="stroke_coach_calibrating">Kalibrierung</string>
+    <string name="stroke_coach_calibrating_hint">Kräftig und natürlich rudern</string>
+    <string name="stroke_coach_stroke">dieser Schlag</string>
+    <string name="stroke_coach_watts">W</string>
+    <string name="stroke_coach_meters">m</string>
+    <string name="stroke_coach_rate">S/min</string>
+    <string name="stroke_coach_ideal">Ideal</string>
+    <string name="stroke_coach_block">Block %1$d · %2$d/%3$d</string>
+    <string name="stroke_coach_average">Dieser Block %1$d%%</string>
+    <string name="stroke_coach_last">letzter %1$d%%</string>
+    <string name="stroke_coach_best">bester %1$d%%</string>
+    <string name="stroke_coach_said_ideal">Idealer Schlag: %1$d Watt, %2$d Schläge pro Minute.</string>
+    <string name="stroke_coach_said_block">Block %1$d. %2$d Prozent.</string>
+    <string name="stroke_coach_said_raised">Neues Ideal: %1$d Watt.</string>
+    <string name="stroke_coach_said_recalibrate">Eine Weile weit daneben. Wir suchen deinen Schlag neu. Gib mir %1$d natürliche Schläge.</string>
+    <string name="coach_situation_stroke_start">Schlag-Coach: Start</string>
+    <string name="coach_situation_stroke_ideal">Schlag-Coach: Ideal gefunden</string>
+    <string name="coach_situation_stroke_great">Schlag-Coach: Block im Ziel</string>
+    <string name="coach_situation_stroke_good">Schlag-Coach: Block knapp</string>
+    <string name="coach_situation_stroke_off">Schlag-Coach: Block daneben</string>
+    <string name="coach_situation_stroke_raised">Schlag-Coach: Ideal erhöht</string>
+    <plurals name="stroke_coach_block_strokes">
+        <item quantity="one">%d Schlag</item>
+        <item quantity="other">%d Schläge</item>
+    </plurals>
+    <string-array name="stroke_coach_block_hints">
+        <item>Kurz und flott</item>
+        <item>Schön gleichmäßig</item>
+        <item>Finde deinen Rhythmus</item>
+        <item>Lang und langsam</item>
+        <item>Die ganze Nacht</item>
+    </string-array>
+    <string name="speed_split_spoken">Ziel-Split %1$d:%2$02d</string>
+    <string-array name="stroke_coach_stages">
+        <item>Einsatz</item>
+        <item>Beine</item>
+        <item>Körper</item>
+        <item>Endzug</item>
+    </string-array>
+    <string-array name="stroke_coach_tips_screen">
+        <item>Einsatz: sofort fest packen, kein Leerlauf vorne</item>
+        <item>Beine: das Stemmbrett kräftiger wegdrücken</item>
+        <item>Oberkörper: aus der Hüfte zurückschwingen</item>
+        <item>Endzug: ganz bis an die Rippen ziehen</item>
+        <item>Spitze kommt spät: Beine früher anschließen</item>
+        <item>Hektik: langsamer nach vorn rollen</item>
+        <item>Kurze Schläge: weiter auslegen, ganz durchziehen</item>
+        <item>Mehr Druck im ganzen Durchzug</item>
+    </string-array>
+    <string-array name="stroke_coach_tips_said">
+        <item>Arbeite am Einsatz. Fest zupacken und sofort mit den Beinen drücken. Kein Leerlauf vorne.</item>
+        <item>Deine Beine halten sich zurück. Drück das Stemmbrett kräftig weg, bevor der Rücken aufgeht.</item>
+        <item>Mehr Oberkörper. Aus der Hüfte zurücklehnen, wenn die Beine fertig sind, und den Druck halten.</item>
+        <item>Du hörst zu früh auf. Zieh ganz bis an die Rippen, die Ellbogen am Körper vorbei.</item>
+        <item>Deine Kraftspitze kommt zu spät. Schließ die Beine früher an und pack gleich beim Einsatz fest zu.</item>
+        <item>Du hetzt. Lass dir Zeit auf dem Weg nach vorn. Arme, Körper, dann Rollsitz, schön langsam.</item>
+        <item>Deine Schläge werden kurz. Leg vorne weiter aus und zieh hinten ganz durch.</item>
+        <item>Gleiche Form, weniger Kraft. Drück im ganzen Durchzug kräftiger.</item>
+    </string-array>
 </resources>

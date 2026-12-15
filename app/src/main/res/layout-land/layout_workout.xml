@@ -41,6 +41,26 @@
             android:paddingRight="4dp"
             >
             <include layout="@layout/layout_workout_top" />
+
+            <svenmeier.coxswain.view.StrokeCoachView
+                android:id="@+id/workout_stroke_coach"
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginLeft="4dp"
+                android:layout_marginRight="4dp"
+                android:background="@drawable/bg_card"
+                />
+
+            <svenmeier.coxswain.view.ForceCurveView
+                android:id="@+id/workout_force_curve"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginLeft="4dp"
+                android:layout_marginRight="4dp"
+                android:background="@drawable/bg_card"
+                />
         </LinearLayout>
     </ScrollView>
 

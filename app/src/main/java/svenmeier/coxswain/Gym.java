@@ -434,6 +434,17 @@ public class Gym {
 
         sumPower(measurement);
 
+        svenmeier.coxswain.gym.StrokeCoach coach = svenmeier.coxswain.gym.StrokeCoach.get();
+        if (coach != null) {
+            if (isStrokeCoach(program)) {
+                svenmeier.coxswain.rower.ForceCurve forces = svenmeier.coxswain.rower.ForceCurve.get();
+                float[][] curves = forces == null ? null : forces.getCurves();
+                coach.onMeasured(measurement, curves == null || curves.length == 0 ? null : curves[0], forces == null ? -1 : forces.getCount());
+            } else {
+                svenmeier.coxswain.gym.StrokeCoach.set(null);
+            }
+        }
+
         if (program != null) {
             // program is selected
 
@@ -458,6 +469,8 @@ public class Gym {
             mergeWorkout(current);
 
             progress = new Progress(program.getSegment(0), new Measurement());
+
+            svenmeier.coxswain.gym.StrokeCoach.set(isStrokeCoach(program) ? new svenmeier.coxswain.gym.StrokeCoach(getStrokeCoachBlock()) : null);
 
             fireChanged(current);
 
@@ -574,6 +587,33 @@ public class Gym {
             repository.insert(program);
         }
         return program;
+    }
+
+    /**
+     * Get the program to row with the stroke coach.
+     */
+    public Program getStrokeCoach() {
+        Program prototype = new Program();
+        Program program = repository.query(prototype, Where.equal(prototype.preset, Presets.STROKE_COACH)).first();
+        if (program == null) {
+            program = Presets.get(Presets.STROKE_COACH).create(context);
+            repository.insert(program);
+        }
+        return program;
+    }
+
+    /**
+     * Is the program the stroke coach.
+     */
+    public static boolean isStrokeCoach(Program program) {
+        return program != null && Presets.STROKE_COACH.equals(program.preset.get());
+    }
+
+    /**
+     * Strokes per block of the stroke coach, as chosen before the row.
+     */
+    public int getStrokeCoachBlock() {
+        return propoid.util.content.Preference.getInt(context, R.string.preference_stroke_coach_block).fallback(svenmeier.coxswain.gym.StrokeCoach.DEFAULT_BLOCK).get();
     }
 
     /**
@@ -736,6 +776,36 @@ public class Gym {
             }
 
             return limit;
+        }
+
+        /**
+         * The limit as spoken, a speed as split per 500 m.
+         */
+        public String describeLimitSpoken() {
+            if (segment.strokeRate.get() <= 0 && segment.speed.get() > 0) {
+                int split = Math.round(50000f / segment.speed.get());
+                return context.getString(R.string.speed_split_spoken, split / 60, split % 60);
+            }
+            return describeLimit();
+        }
+
+        /**
+         * The segment as spoken when it starts.
+         */
+        public String describeSpoken() {
+            StringBuilder description = new StringBuilder();
+
+            description.append(describeTarget());
+
+            String limit = describeLimitSpoken();
+            if (limit.isEmpty() == false) {
+                if (description.length() > 0) {
+                    description.append(", ");
+                }
+                description.append(limit);
+            }
+
+            return description.toString();
         }
 
         public String describe() {

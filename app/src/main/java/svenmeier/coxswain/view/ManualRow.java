@@ -184,7 +184,7 @@ public class ManualRow {
 
 		List<Program> others = new ArrayList<>();
 		for (Program program : programs) {
-			if (Presets.FREE_ROW.equals(program.preset.get())) {
+			if (Presets.FREE_ROW.equals(program.preset.get()) || Presets.STROKE_COACH.equals(program.preset.get())) {
 				continue;
 			}
 			boolean chosen = false;

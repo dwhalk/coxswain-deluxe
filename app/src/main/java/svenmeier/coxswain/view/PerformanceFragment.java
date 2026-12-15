@@ -198,7 +198,6 @@ public class PerformanceFragment extends Fragment implements Gym.Listener {
 						}
 					}
 				}
-				workouts.clear();
 
 				performances = result;
 				show();

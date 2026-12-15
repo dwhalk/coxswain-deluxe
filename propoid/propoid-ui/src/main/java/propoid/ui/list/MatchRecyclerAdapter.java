@@ -46,11 +46,7 @@ public abstract class MatchRecyclerAdapter<T extends Propoid> extends GenericRec
 		this.lookup = new MatchLookup<T>(match) {
 			@Override
 			protected void onLookup(List<T> propoids) {
-				List<T> oldItems = items;
-				if (oldItems != null) {
-					// clear cursor for old items
-					oldItems.clear();
-				}
+				// lookups are read completely, nothing to close: the same list may be handed again
 
 				items = propoids;
 
