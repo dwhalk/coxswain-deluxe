@@ -726,4 +726,26 @@
     <string name="import_confirm_title">Datei importieren?</string>
     <string name="import_confirm_message">%1$s wurde mit Coxswain Deluxe geteilt. Zu deinen Einheiten oder Programmen hinzufügen?</string>
     <string name="import_confirm_ok">Importieren</string>
+    <string name="preference_backup_title">Daten sichern</string>
+    <string name="preference_backup_summary">Alle Einheiten, Programme und Einstellungen in einer Datei deiner Wahl sichern, z.B. in Downloads oder Google Drive</string>
+    <string name="preference_restore_title">Daten wiederherstellen</string>
+    <string name="preference_restore_summary">Alle Einheiten, Programme und Einstellungen durch eine Sicherung ersetzen</string>
+    <string name="preference_restore_undo_title">Letzte Wiederherstellung rückgängig machen</string>
+    <string name="preference_restore_undo_summary">Die Daten von vor der letzten Wiederherstellung zurückholen</string>
+    <string name="backup_title">Sicherung</string>
+    <string name="backup_running">Sichere…</string>
+    <string name="backup_finished">Sicherung mit %1$d Einheiten und %2$d Programmen gespeichert.</string>
+    <string name="backup_failed">Sicherung fehlgeschlagen: %1$s</string>
+    <string name="backup_busy">Beende zuerst deine Einheit</string>
+    <string name="restore_title">Wiederherstellen</string>
+    <string name="restore_reading">Prüfe Sicherung…</string>
+    <string name="restore_running">Stelle wieder her…</string>
+    <string name="restore_confirm_message">Diese Sicherung vom %1$s enthält %2$d Einheiten und %3$d Programme.\n\nSie ersetzt deine aktuellen %4$d Einheiten und %5$d Programme und deine Einstellungen. Eine Kopie deiner aktuellen Daten wird aufbewahrt, du kannst dies in den Einstellungen rückgängig machen.</string>
+    <string name="restore_undo_message">Die Daten von vor der letzten Wiederherstellung (%1$s) mit %2$d Einheiten und %3$d Programmen zurückholen?\n\nSie ersetzen deine aktuellen %4$d Einheiten und %5$d Programme.</string>
+    <string name="restore_confirm_ok">Wiederherstellen</string>
+    <string name="restore_finished">%1$d Einheiten und %2$d Programme wiederhergestellt. Die App startet jetzt neu.</string>
+    <string name="restore_failed">Wiederherstellung fehlgeschlagen: %1$s. Deine Daten wurden nicht verändert.</string>
+    <string name="restore_invalid">dies ist keine Coxswain-Deluxe-Sicherung</string>
+    <string name="restore_newer">die Sicherung stammt von einer neueren Version der App, bitte zuerst aktualisieren</string>
+    <string name="restore_undo_none">Es gibt keine Wiederherstellung zum Rückgängigmachen</string>
 </resources>

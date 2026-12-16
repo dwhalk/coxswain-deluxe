@@ -831,6 +831,80 @@ public class Gym {
     }
 
     /**
+     * Is a workout running, so the data must not be replaced.
+     */
+    public boolean isBusy() {
+        return current != null;
+    }
+
+    /**
+     * Write a backup of all data - may be called on a background thread.
+     */
+    public Backup.Info backup(java.io.OutputStream out) throws java.io.IOException {
+        synchronized (backupLock) {
+            return Backup.write(context, repository, out);
+        }
+    }
+
+    /**
+     * Read and check a backup - may be called on a background thread.
+     */
+    public Backup.Restore readBackup(java.io.InputStream in) throws java.io.IOException {
+        return Backup.read(context, in, GymVersioning.VERSION);
+    }
+
+    /**
+     * Keep the current data for an undo and stage the backup - may be called on a background
+     * thread.
+     */
+    public java.io.File prepareRestore(Backup.Restore restore) throws java.io.IOException {
+        synchronized (backupLock) {
+            java.io.File safety = Backup.safety(context);
+            safety.getParentFile().mkdirs();
+            java.io.File temp = new java.io.File(safety.getPath() + ".tmp");
+            java.io.FileOutputStream out = new java.io.FileOutputStream(temp);
+            try {
+                Backup.write(context, repository, out);
+            } finally {
+                out.close();
+            }
+            // the old safety copy is only replaced once the new one is complete
+            if (!temp.renameTo(safety)) {
+                temp.delete();
+                throw new java.io.IOException("safety copy failed");
+            }
+
+            return Backup.stage(repository, restore);
+        }
+    }
+
+    /**
+     * Replace all data with the prepared backup - has to be called on the main thread.
+     */
+    @UiThread
+    public void restore(Backup.Restore restore, java.io.File staged) throws java.io.IOException {
+        Diagnostics.log("restore " + restore.info.workouts + " workouts, " + restore.info.programs + " programs");
+        synchronized (backupLock) {
+            this.pace = null;
+            this.program = null;
+            this.measurement = new Measurement();
+            this.current = null;
+            this.progress = null;
+
+            Backup.swap(repository, staged);
+
+            Backup.restorePreferences(context, restore);
+
+            initializeLogged();
+        }
+        Backup.discard(context);
+
+        fireChanged(null);
+    }
+
+    private final Object backupLock = new Object();
+
+    /**
      * Get the singelton Gym - has to be called on the main thread.
      */
     @UiThread

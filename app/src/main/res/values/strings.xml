@@ -832,4 +832,29 @@
     <string name="import_confirm_title">Import file?</string>
     <string name="import_confirm_message">%1$s was shared with Coxswain Deluxe. Add it to your workouts or programs?</string>
     <string name="import_confirm_ok">Import</string>
+    <string name="preference_backup" translatable="false">preference_backup</string>
+    <string name="preference_restore" translatable="false">preference_restore</string>
+    <string name="preference_restore_undo" translatable="false">preference_restore_undo</string>
+    <string name="preference_backup_title">Back up data</string>
+    <string name="preference_backup_summary">Save all workouts, programs and settings to a file of your choice, e.g. in Downloads or Google Drive</string>
+    <string name="preference_restore_title">Restore data</string>
+    <string name="preference_restore_summary">Replace all workouts, programs and settings with a backup file</string>
+    <string name="preference_restore_undo_title">Undo last restore</string>
+    <string name="preference_restore_undo_summary">Bring back the data you had before the last restore</string>
+    <string name="backup_title">Backup</string>
+    <string name="backup_running">Backing up…</string>
+    <string name="backup_finished">Backup saved with %1$d workouts and %2$d programs.</string>
+    <string name="backup_failed">Backup failed: %1$s</string>
+    <string name="backup_busy">Finish your workout first</string>
+    <string name="restore_title">Restore</string>
+    <string name="restore_reading">Checking backup…</string>
+    <string name="restore_running">Restoring…</string>
+    <string name="restore_confirm_message">This backup from %1$s holds %2$d workouts and %3$d programs.\n\nIt replaces your current %4$d workouts and %5$d programs and your settings. A copy of your current data is kept, so you can undo this in the settings.</string>
+    <string name="restore_undo_message">Bring back the data from before the last restore (%1$s), with %2$d workouts and %3$d programs?\n\nIt replaces your current %4$d workouts and %5$d programs.</string>
+    <string name="restore_confirm_ok">Restore</string>
+    <string name="restore_finished">Restored %1$d workouts and %2$d programs. The app starts over now.</string>
+    <string name="restore_failed">Restore failed: %1$s. Your data was not changed.</string>
+    <string name="restore_invalid">this is not a Coxswain Deluxe backup</string>
+    <string name="restore_newer">the backup comes from a newer version of the app, please update first</string>
+    <string name="restore_undo_none">There is no restore to undo</string>
 </resources>

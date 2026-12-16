@@ -22,6 +22,7 @@
         <attr name="binding_normal" format="boolean"/>
         <attr name="binding_limit_low" format="boolean"/>
         <attr name="binding_limit_high" format="boolean"/>
+        <attr name="binding_limit_ok" format="boolean"/>
         <attr name="binding_target" format="boolean"/>
     </declare-styleable>
 

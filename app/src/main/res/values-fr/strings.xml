@@ -726,4 +726,26 @@
     <string name="import_confirm_title">Importer le fichier ?</string>
     <string name="import_confirm_message">%1$s a été partagé avec Coxswain Deluxe. L\'ajouter à tes séances ou programmes ?</string>
     <string name="import_confirm_ok">Importer</string>
+    <string name="preference_backup_title">Sauvegarder les données</string>
+    <string name="preference_backup_summary">Enregistrer toutes les séances, programmes et réglages dans un fichier de ton choix, p. ex. dans Téléchargements ou Google Drive</string>
+    <string name="preference_restore_title">Restaurer les données</string>
+    <string name="preference_restore_summary">Remplacer toutes les séances, programmes et réglages par une sauvegarde</string>
+    <string name="preference_restore_undo_title">Annuler la dernière restauration</string>
+    <string name="preference_restore_undo_summary">Récupérer les données d\'avant la dernière restauration</string>
+    <string name="backup_title">Sauvegarde</string>
+    <string name="backup_running">Sauvegarde…</string>
+    <string name="backup_finished">Sauvegarde enregistrée avec %1$d séances et %2$d programmes.</string>
+    <string name="backup_failed">Échec de la sauvegarde : %1$s</string>
+    <string name="backup_busy">Termine d\'abord ta séance</string>
+    <string name="restore_title">Restaurer</string>
+    <string name="restore_reading">Vérification de la sauvegarde…</string>
+    <string name="restore_running">Restauration…</string>
+    <string name="restore_confirm_message">Cette sauvegarde du %1$s contient %2$d séances et %3$d programmes.\n\nElle remplace tes %4$d séances et %5$d programmes actuels ainsi que tes réglages. Une copie de tes données actuelles est conservée, tu peux annuler ceci dans les réglages.</string>
+    <string name="restore_undo_message">Récupérer les données d\'avant la dernière restauration (%1$s), avec %2$d séances et %3$d programmes ?\n\nElles remplacent tes %4$d séances et %5$d programmes actuels.</string>
+    <string name="restore_confirm_ok">Restaurer</string>
+    <string name="restore_finished">%1$d séances et %2$d programmes restaurés. L\'application redémarre maintenant.</string>
+    <string name="restore_failed">Échec de la restauration : %1$s. Tes données n\'ont pas été modifiées.</string>
+    <string name="restore_invalid">ce n\'est pas une sauvegarde Coxswain Deluxe</string>
+    <string name="restore_newer">la sauvegarde provient d\'une version plus récente de l\'application, mets-la d\'abord à jour</string>
+    <string name="restore_undo_none">Il n\'y a aucune restauration à annuler</string>
 </resources>

@@ -96,6 +96,37 @@ public class SettingsFragment extends PreferenceFragmentCompat {
             }
         });
 
+        findPreference(getString(R.string.preference_backup)).setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+            @Override
+            public boolean onPreferenceClick(Preference preference) {
+                if (new BackupUi(getActivity()).checkIdle()) {
+                    startActivityForResult(BackupUi.backupRequest(), REQUEST_BACKUP);
+                }
+                return true;
+            }
+        });
+
+        findPreference(getString(R.string.preference_restore)).setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+            @Override
+            public boolean onPreferenceClick(Preference preference) {
+                if (new BackupUi(getActivity()).checkIdle()) {
+                    startActivityForResult(BackupUi.restoreRequest(), REQUEST_RESTORE);
+                }
+                return true;
+            }
+        });
+
+        findPreference(getString(R.string.preference_restore_undo)).setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+            @Override
+            public boolean onPreferenceClick(Preference preference) {
+                BackupUi ui = new BackupUi(getActivity());
+                if (ui.checkIdle()) {
+                    ui.undo();
+                }
+                return true;
+            }
+        });
+
         Preference log = findPreference(getString(R.string.preference_hardware_log));
         log.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
             @Override
@@ -136,6 +167,10 @@ public class SettingsFragment extends PreferenceFragmentCompat {
     }
 
     public static final String LOG_FILE = "coxswain.log";
+
+    private static final int REQUEST_BACKUP = 1000;
+
+    private static final int REQUEST_RESTORE = 1001;
 
     private void exportLog() {
         int toast;
@@ -186,6 +221,17 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent intent) {
+        if (requestCode == REQUEST_BACKUP || requestCode == REQUEST_RESTORE) {
+            if (resultCode == android.app.Activity.RESULT_OK && intent != null && intent.getData() != null) {
+                if (requestCode == REQUEST_BACKUP) {
+                    new BackupUi(getActivity()).backup(intent.getData());
+                } else {
+                    new BackupUi(getActivity()).restore(intent.getData());
+                }
+            }
+            return;
+        }
+
         if (resultCode != 0) {
             for (Map.Entry<ResultPreference, Integer> entry : requestCodes.entrySet()) {
                 if (entry.getValue() == requestCode) {
