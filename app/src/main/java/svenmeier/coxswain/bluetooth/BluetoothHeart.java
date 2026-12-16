@@ -40,6 +40,13 @@ public class BluetoothHeart extends Heart {
 
 	private static final int CONNECT_TIMEOUT_MILLIS = 10000;
 
+	private static final int RECONNECT_MILLIS = 2000;
+
+	/**
+	 * Connection attempts before asking for another monitor.
+	 */
+	private static final int ATTEMPTS = 3;
+
 	private static final int BATTERY_LEVEL_NOTIFICATION_THRESHOLD = 25;
 
 	private Handler handler = new Handler();
@@ -311,11 +318,54 @@ public class BluetoothHeart extends Heart {
 		private BluetoothGattCharacteristic heartRateMeasurement;
 		private BluetoothGattCharacteristic batteryLevel;
 
+		/**
+		 * Attempts without a heart rate, before asking for another monitor.
+		 */
+		private int attempts;
+
+		/**
+		 * Once this monitor worked, it is never given up on: it is just out of reach or off the chest.
+		 */
+		private boolean worked;
+
 		private GattConnection(String address) {
 			this.address = address;
 		}
 
+		/**
+		 * Lost or not connected yet: try the same monitor again, it is likely just out of reach for a moment.
+		 */
+		private void reconnect() {
+			release();
+
+			handler.removeCallbacks(this);
+			handler.postDelayed(new Runnable() {
+				@Override
+				public void run() {
+					synchronized (GattConnection.this) {
+						if (adapter != null) {
+							open();
+						}
+					}
+				}
+			}, RECONNECT_MILLIS);
+		}
+
+		private void release() {
+			clearRequests();
+			heartRateMeasurement = null;
+			if (connected != null) {
+				try {
+					connected.disconnect();
+					connected.close();
+				} catch (RuntimeException ignored) {
+				}
+				connected = null;
+			}
+		}
+
 		private void select() {
+			release();
 			devicePreference.set(null);
 
 			handler.removeCallbacks(this);
@@ -335,7 +385,9 @@ public class BluetoothHeart extends Heart {
 
 				BluetoothDevice device = adapter.getRemoteDevice(address);
 				Log.d(Coxswain.TAG, "bluetooth heart connecting " + device.getAddress());
-				connected = device.connectGatt(context, false, this);
+				release();
+				attempts++;
+				connected = connect(device, context, false, this);
 
 				handler.removeCallbacks(this);
 				handler.postDelayed(this, CONNECT_TIMEOUT_MILLIS);
@@ -352,33 +404,36 @@ public class BluetoothHeart extends Heart {
 
 			String address = gatt.getDevice().getAddress();
 
-			if (newState == BluetoothProfile.STATE_CONNECTED) {
+			if (gatt != connected) {
+				// an older connection
+				return;
+			}
+
+			svenmeier.coxswain.Diagnostics.log("bluetooth heart state " + newState + " status " + status);
+			if (newState == BluetoothProfile.STATE_CONNECTED && status == BluetoothGatt.GATT_SUCCESS) {
 				Log.d(Coxswain.TAG, "bluetooth heart connected " + address);
 
-				connected = gatt;
-				connected.discoverServices();
-			} else if (newState == BluetoothProfile.STATE_DISCONNECTED ) {
-				if (connected != null && connected.getDevice().getAddress().equals(address)) {
-					Log.d(Coxswain.TAG, "bluetooth heart disconnected " + address);
+				if (!connected.discoverServices()) {
+					reconnect();
+				}
+			} else {
+				Log.d(Coxswain.TAG, "bluetooth heart disconnected " + address);
 
-					if (adapter.isEnabled()) {
+				if (adapter.isEnabled()) {
+					if (heartRateMeasurement != null) {
 						toast(context.getString(R.string.bluetooth_heart_disconnected, address));
-
-						select();
-					} else {
-						close();
 					}
+					reconnect();
+				} else {
+					close();
 				}
 			}
 		}
 
 		public synchronized void close() {
-			if (connected != null) {
-				connected.close();
-				connected = null;
-			}
+			handler.removeCallbacks(this);
 
-			heartRateMeasurement = null;
+			release();
 
 			adapter = null;
 		}
@@ -404,10 +459,17 @@ public class BluetoothHeart extends Heart {
 			}
 
 			if (heartRateMeasurement == null) {
-				toast(context.getString(R.string.bluetooth_heart_not_found, gatt.getDevice().getAddress()));
+				if (status == BluetoothGatt.GATT_SUCCESS) {
+					toast(context.getString(R.string.bluetooth_heart_not_found, gatt.getDevice().getAddress()));
 
-				select();
+					select();
+				} else {
+					// discovery failed, not the monitor's fault
+					reconnect();
+				}
 			} else {
+				attempts = 0;
+				worked = true;
 				toast(context.getString(R.string.bluetooth_heart_connected, gatt.getDevice().getAddress()));
 			}
 		}
@@ -415,7 +477,7 @@ public class BluetoothHeart extends Heart {
 		@Override
 		@WorkerThread
 		public synchronized void onCharacteristicChanged(BluetoothGatt gatt, BluetoothGattCharacteristic characteristic) {
-			if (connected == null) {
+			if (connected == null || heartRateMeasurement == null) {
 				return;
 			}
 
@@ -447,11 +509,16 @@ public class BluetoothHeart extends Heart {
 		 * @see BluetoothHeart#CONNECT_TIMEOUT_MILLIS
 		 */
 		@Override
-		public void run() {
-			if (connected != null && heartRateMeasurement == null) {
-				toast(context.getString(R.string.bluetooth_heart_failed, connected.getDevice().getAddress()));
+		public synchronized void run() {
+			if (adapter != null && heartRateMeasurement == null) {
+				if (attempts < ATTEMPTS || worked) {
+					// slow to answer, try again before bothering the user
+					reconnect();
+				} else {
+					toast(context.getString(R.string.bluetooth_heart_failed, address));
 
-				select();
+					select();
+				}
 			}
 		}
 	}

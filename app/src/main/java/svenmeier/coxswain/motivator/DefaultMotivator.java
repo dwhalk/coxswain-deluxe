@@ -71,14 +71,31 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
         this.coachPreference = Preference.getBoolean(context, R.string.preference_audio_coach).fallback(true);
 
         speech = new TextToSpeech(context, this);
-        speech.setOnUtteranceCompletedListener(new TextToSpeech.OnUtteranceCompletedListener() {
+        speech.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() {
             @Override
-            public void onUtteranceCompleted(String utteranceId) {
-                spoken--;
+            public void onStart(String utteranceId) {
+            }
 
-                if (spoken == 0 && audio != null) {
-                    audio.abandonAudioFocus(DefaultMotivator.this);
-                }
+            @Override
+            public void onDone(String utteranceId) {
+                finished();
+            }
+
+            @Override
+            public void onError(String utteranceId) {
+                svenmeier.coxswain.Diagnostics.log("speech error " + utteranceId);
+                finished();
+            }
+
+            @Override
+            public void onError(String utteranceId, int errorCode) {
+                svenmeier.coxswain.Diagnostics.log("speech error " + utteranceId + " " + errorCode);
+                finished();
+            }
+
+            @Override
+            public void onStop(String utteranceId, boolean interrupted) {
+                finished();
             }
         });
 
@@ -92,6 +109,10 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
 
     @Override
     public void onEvent(Event event, Measurement measurement, Gym.Progress progress) {
+        if (event != Event.ACKNOWLEDGED) {
+            svenmeier.coxswain.Diagnostics.log("motivator " + event + (initialized ? "" : " before speech is ready"));
+        }
+
         if (initialized == false) {
             if (this.pending == null || event != Event.ACKNOWLEDGED) {
                 // keep important event
@@ -109,7 +130,18 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
         }
     }
 
-    private void speak(String text) {
+    /**
+     * An utterance is done, give up the audio focus when nothing is left.
+     */
+    private synchronized void finished() {
+        spoken = Math.max(0, spoken - 1);
+
+        if (spoken == 0 && audio != null) {
+            audio.abandonAudioFocus(DefaultMotivator.this);
+        }
+    }
+
+    private synchronized void speak(String text) {
         if (spoken == 0) {
             audio.requestAudioFocus(this, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK);
         }
@@ -118,7 +150,12 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
         HashMap<String, String> parameters = new HashMap<>();
         parameters.put(TextToSpeech.Engine.KEY_PARAM_UTTERANCE_ID, "spoken" + spoken);
 
-        speech.speak(text, TextToSpeech.QUEUE_ADD, parameters);
+        svenmeier.coxswain.Diagnostics.log("speak " + (text.length() > 40 ? text.substring(0, 40) + "…" : text));
+        int result = speech.speak(text, TextToSpeech.QUEUE_ADD, parameters);
+        if (result != TextToSpeech.SUCCESS) {
+            svenmeier.coxswain.Diagnostics.log("speech refused " + result);
+            spoken = Math.max(0, spoken - 1);
+        }
     }
 
     /**
@@ -133,8 +170,10 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
     /**
      * Drop what is being said and still queued.
      */
-    private void flush() {
-        speech.stop();
+    private synchronized void flush() {
+        // a flushing silence keeps the order with what is queued next, other than stop()
+        speech.playSilence(1, TextToSpeech.QUEUE_FLUSH, null);
+        spoken = 0;
     }
 
     private void pause() {
@@ -165,8 +204,14 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
      */
     @Override
     public void onInit(int status) {
+        svenmeier.coxswain.Diagnostics.log("speech init " + status);
         if (status == TextToSpeech.SUCCESS) {
-            speech.setLanguage(Locale.getDefault());
+            int language = speech.setLanguage(Locale.getDefault());
+            if (language == TextToSpeech.LANG_MISSING_DATA || language == TextToSpeech.LANG_NOT_SUPPORTED) {
+                // better any voice than none
+                svenmeier.coxswain.Diagnostics.log("speech language " + Locale.getDefault() + " " + language);
+                speech.setLanguage(Locale.ENGLISH);
+            }
 
             for (Analyser analyser : analysers) {
                 analyser.init();
@@ -507,11 +552,12 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
         }
 
         /**
-         * The stroke coach: calibration, then a score after each block.
+         * The stroke coach: plain information on calibration, a cue only after each block, by how well it went.
          */
         private void strokeCoach(Event event) {
             if (event == Event.PROGRAM_START) {
-                speakCoach(cues.next(CoachCues.Situation.STROKE_START));
+                speakCoach(context.getString(R.string.stroke_coach_said_start,
+                        svenmeier.coxswain.gym.StrokeCoach.WARMUP + svenmeier.coxswain.gym.StrokeCoach.CALIBRATION));
                 return;
             }
 
@@ -522,28 +568,27 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
 
             svenmeier.coxswain.gym.StrokeCoach.Event happened = coach.take();
             svenmeier.coxswain.gym.StrokeCoach.Stroke ideal = coach.getIdeal();
-            String block = context.getString(R.string.stroke_coach_said_block, coach.getBlocks(), Math.max(0, coach.getLastBlock()));
-            switch (happened) {
-                case CALIBRATED:
-                    speakCoach(context.getString(R.string.stroke_coach_said_ideal, Math.round(ideal.power), Math.round(ideal.rate))
-                            + " " + cues.next(CoachCues.Situation.STROKE_IDEAL));
-                    break;
-                case BLOCK:
-                    String tip = "";
-                    if (coach.getLastTip() != null) {
-                        tip = " " + context.getResources().getStringArray(R.array.stroke_coach_tips_said)[coach.getLastTip().ordinal()];
-                    }
-                    speakCoach(block + " " + cues.next(CoachCues.block(coach.getLastBlock())) + tip);
-                    break;
-                case RAISED:
-                    speakCoach(block + " " + cues.next(CoachCues.Situation.STROKE_RAISED)
-                            + " " + context.getString(R.string.stroke_coach_said_raised, Math.round(ideal.power)));
-                    break;
-                case RECALIBRATING:
-                    speakCoach(block + " " + context.getString(R.string.stroke_coach_said_recalibrate, svenmeier.coxswain.gym.StrokeCoach.CALIBRATION));
-                    break;
-                default:
+            if (happened == svenmeier.coxswain.gym.StrokeCoach.Event.CALIBRATED) {
+                speakCoach(context.getString(R.string.stroke_coach_said_ideal, Math.round(ideal.power), Math.round(ideal.rate)));
+                return;
             }
+            if (happened == svenmeier.coxswain.gym.StrokeCoach.Event.NONE) {
+                return;
+            }
+
+            // a block is done: its score, a cue by how well it went, then what to work on
+            StringBuilder text = new StringBuilder();
+            text.append(context.getString(R.string.stroke_coach_said_block, coach.getBlocks(), Math.max(0, coach.getLastBlock())));
+            text.append(' ').append(cues.next(CoachCues.block(coach.getLastBlock())));
+            if (coach.getLastTip() != null) {
+                text.append(' ').append(context.getResources().getStringArray(R.array.stroke_coach_tips_said)[coach.getLastTip().ordinal()]);
+            }
+            if (happened == svenmeier.coxswain.gym.StrokeCoach.Event.RAISED) {
+                text.append(' ').append(context.getString(R.string.stroke_coach_said_raised, Math.round(ideal.power)));
+            } else if (happened == svenmeier.coxswain.gym.StrokeCoach.Event.RECALIBRATING) {
+                text.append(' ').append(context.getString(R.string.stroke_coach_said_recalibrate, svenmeier.coxswain.gym.StrokeCoach.CALIBRATION));
+            }
+            speakCoach(text.toString());
         }
 
         /**

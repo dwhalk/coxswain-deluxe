@@ -179,34 +179,6 @@
         <item>C\'est comme ça que rament les gens en feu, mon gars. Les 500 suivants.</item>
         <item>Split fumant, mon grand. Garde le feu.</item>
     </string-array>
-    <string-array name="coach_male_stroke_start">
-        <item>Coach de coup activé. Montre-moi comment tu t\'y prends, champion.</item>
-        <item>Montre-moi ton coup, mon roi. Long, puissant et naturel.</item>
-        <item>Prends-la bien en main, chef. Il me faut vingt coups pour savoir ce que tu aimes.</item>
-        <item>Calibrage. Fais-le comme d\'habitude, beau gosse.</item>
-        <item>Tout en douceur, costaud. J\'étudie ta technique de très près.</item>
-        <item>Montre-moi ton meilleur coup, mon grand. Pas de timidité.</item>
-        <item>Les mains sur la poignée, mon gars. Trouvons notre rythme ensemble.</item>
-        <item>Tire comme si tu le pensais, mon grand. Je prends des notes.</item>
-        <item>D\'abord, on fait connaissance, champion. Donne-moi tes coups.</item>
-        <item>Doucement, mon roi. Prise ferme, longs coups, laisse-moi sentir le rythme.</item>
-        <item>Analyse du coup lancée. Rame normalement, chef. Je regarde.</item>
-        <item>Chauffe-toi lentement, beau gosse. Puis montre-moi ce que tu sais faire.</item>
-    </string-array>
-    <string-array name="coach_male_stroke_ideal">
-        <item>Oh, c\'est celui-là, chef. Maintenant, donne-le-moi comme ça à chaque fois.</item>
-        <item>Trouvé, beau gosse. Ce coup est parfait. À répéter sans modération.</item>
-        <item>Coup idéal enregistré. Encore, et encore, et encore, costaud.</item>
-        <item>C\'est exactement comme ça que je l\'aime, mon grand. Continue comme ça.</item>
-        <item>Verrouillé, mon gars. Chaque coup doit être exactement comme ça.</item>
-        <item>Ton coup parfait est à l\'écran, mon grand. Reproduis-le. Encore et encore.</item>
-        <item>Mmm, c\'est le bon endroit, champion. Reste juste là.</item>
-        <item>Calibrage terminé. Objectifs fixés. Ne me déçois pas, mon roi.</item>
-        <item>Je sais ce que tu aimes maintenant, chef. Faisons-le bien.</item>
-        <item>Là, on est dans le rythme, beau gosse. Long, fort et régulier.</item>
-        <item>C\'est ça, le coup, costaud. Touche ce point à chaque fois.</item>
-        <item>Cible verrouillée, mon grand. Ferme, long et régulier à partir de maintenant.</item>
-    </string-array>
     <string-array name="coach_male_stroke_great">
         <item>Oh oui, costaud. C\'est exactement comme ça qu\'on fait.</item>
         <item>Des coups parfaits, mon grand. Tu sais vraiment t\'y prendre.</item>
@@ -257,18 +229,6 @@
         <item>Pas ton meilleur travail, costaud. Je sais que tu peux combler ce volant.</item>
         <item>Régulier, mon grand. Des coups de qualité, pas des coups rapides.</item>
         <item>Retour aux bases, mon gars. Jambes, buste, bras, et profite du voyage.</item>
-    </string-array>
-    <string-array name="coach_male_stroke_raised">
-        <item>Tu as dépassé ton ancien coup, chef. On monte la barre.</item>
-        <item>Plus grand et meilleur, beau gosse. Nouvel idéal fixé.</item>
-        <item>Oh, tu me cachais quelque chose, costaud. J\'augmente la cible.</item>
-        <item>Plus puissant que jamais, mon grand. Je revois mes attentes.</item>
-        <item>C\'était plus que prévu, mon gars. Nouveau coup idéal.</item>
-        <item>Tu le veux plus fort, mon grand ? Pas de problème. Nouvelle cible.</item>
-        <item>Mise à niveau terminée, champion. Montre-moi encore ce coup.</item>
-        <item>Quelqu\'un prend de la force, mon roi. Cible relevée.</item>
-        <item>J\'aime la tournure que ça prend, chef. Nouvel idéal, plus haut.</item>
-        <item>Des coups plus grands de ta part, beau gosse. Une cible plus grande de la mienne.</item>
     </string-array>
     <string-array name="coach_female_slow">
         <item>Allez, ma grande. Le temps au 500 t\'attend.</item>
@@ -448,34 +408,6 @@
         <item>C\'est comme ça que rament les gens en feu, ma grande. Les 500 suivants.</item>
         <item>Split fumant, ma reine. Garde le feu.</item>
     </string-array>
-    <string-array name="coach_female_stroke_start">
-        <item>Coach de coup activé. Montre-moi comment tu t\'y prends, championne.</item>
-        <item>Montre-moi ton coup, ma belle. Long, puissant et naturel.</item>
-        <item>Prends-la bien en main, patronne. Il me faut vingt coups pour savoir ce que tu aimes.</item>
-        <item>Calibrage. Fais-le comme d\'habitude, superstar.</item>
-        <item>Tout en douceur, beauté. J\'étudie ta technique de très près.</item>
-        <item>Montre-moi ton meilleur coup, ma reine. Pas de timidité.</item>
-        <item>Les mains sur la poignée, ma grande. Trouvons notre rythme ensemble.</item>
-        <item>Tire comme si tu le pensais, ma reine. Je prends des notes.</item>
-        <item>D\'abord, on fait connaissance, championne. Donne-moi tes coups.</item>
-        <item>Doucement, ma belle. Prise ferme, longs coups, laisse-moi sentir le rythme.</item>
-        <item>Analyse du coup lancée. Rame normalement, patronne. Je regarde.</item>
-        <item>Chauffe-toi lentement, superstar. Puis montre-moi ce que tu sais faire.</item>
-    </string-array>
-    <string-array name="coach_female_stroke_ideal">
-        <item>Oh, c\'est celui-là, patronne. Maintenant, donne-le-moi comme ça à chaque fois.</item>
-        <item>Trouvé, superstar. Ce coup est parfait. À répéter sans modération.</item>
-        <item>Coup idéal enregistré. Encore, et encore, et encore, beauté.</item>
-        <item>C\'est exactement comme ça que je l\'aime, ma reine. Continue comme ça.</item>
-        <item>Verrouillé, ma grande. Chaque coup doit être exactement comme ça.</item>
-        <item>Ton coup parfait est à l\'écran, ma reine. Reproduis-le. Encore et encore.</item>
-        <item>Mmm, c\'est le bon endroit, championne. Reste juste là.</item>
-        <item>Calibrage terminé. Objectifs fixés. Ne me déçois pas, ma belle.</item>
-        <item>Je sais ce que tu aimes maintenant, patronne. Faisons-le bien.</item>
-        <item>Là, on est dans le rythme, superstar. Long, fort et régulier.</item>
-        <item>C\'est ça, le coup, beauté. Touche ce point à chaque fois.</item>
-        <item>Cible verrouillée, ma reine. Ferme, long et régulier à partir de maintenant.</item>
-    </string-array>
     <string-array name="coach_female_stroke_great">
         <item>Oh oui, beauté. C\'est exactement comme ça qu\'on fait.</item>
         <item>Des coups parfaits, ma reine. Tu sais vraiment t\'y prendre.</item>
@@ -526,18 +458,6 @@
         <item>Pas ton meilleur travail, beauté. Je sais que tu peux combler ce volant.</item>
         <item>Régulier, ma reine. Des coups de qualité, pas des coups rapides.</item>
         <item>Retour aux bases, ma grande. Jambes, buste, bras, et profite du voyage.</item>
-    </string-array>
-    <string-array name="coach_female_stroke_raised">
-        <item>Tu as dépassé ton ancien coup, patronne. On monte la barre.</item>
-        <item>Plus grand et meilleur, superstar. Nouvel idéal fixé.</item>
-        <item>Oh, tu me cachais quelque chose, beauté. J\'augmente la cible.</item>
-        <item>Plus puissant que jamais, ma reine. Je revois mes attentes.</item>
-        <item>C\'était plus que prévu, ma grande. Nouveau coup idéal.</item>
-        <item>Tu le veux plus fort, ma reine ? Pas de problème. Nouvelle cible.</item>
-        <item>Mise à niveau terminée, championne. Montre-moi encore ce coup.</item>
-        <item>Quelqu\'un prend de la force, ma belle. Cible relevée.</item>
-        <item>J\'aime la tournure que ça prend, patronne. Nouvel idéal, plus haut.</item>
-        <item>Des coups plus grands de ta part, superstar. Une cible plus grande de la mienne.</item>
     </string-array>
     <string-array name="coach_neutral_slow">
         <item>Allez, légende. Le temps au 500 t\'attend.</item>
@@ -717,34 +637,6 @@
         <item>C\'est comme ça que rament les gens en feu, pro. Les 500 suivants.</item>
         <item>Split fumant, superstar. Garde le feu.</item>
     </string-array>
-    <string-array name="coach_neutral_stroke_start">
-        <item>Coach de coup activé. Montre-moi comment tu t\'y prends, légende.</item>
-        <item>Montre-moi ton coup, star. Long, puissant et naturel.</item>
-        <item>Prends-la bien en main, machine. Il me faut vingt coups pour savoir ce que tu aimes.</item>
-        <item>Calibrage. Fais-le comme d\'habitude, crack.</item>
-        <item>Tout en douceur, fusée. J\'étudie ta technique de très près.</item>
-        <item>Montre-moi ton meilleur coup, légende. Pas de timidité.</item>
-        <item>Les mains sur la poignée, pro. Trouvons notre rythme ensemble.</item>
-        <item>Tire comme si tu le pensais, superstar. Je prends des notes.</item>
-        <item>D\'abord, on fait connaissance, légende. Donne-moi tes coups.</item>
-        <item>Doucement, star. Prise ferme, longs coups, laisse-moi sentir le rythme.</item>
-        <item>Analyse du coup lancée. Rame normalement, machine. Je regarde.</item>
-        <item>Chauffe-toi lentement, crack. Puis montre-moi ce que tu sais faire.</item>
-    </string-array>
-    <string-array name="coach_neutral_stroke_ideal">
-        <item>Oh, c\'est celui-là, machine. Maintenant, donne-le-moi comme ça à chaque fois.</item>
-        <item>Trouvé, crack. Ce coup est parfait. À répéter sans modération.</item>
-        <item>Coup idéal enregistré. Encore, et encore, et encore, fusée.</item>
-        <item>C\'est exactement comme ça que je l\'aime, légende. Continue comme ça.</item>
-        <item>Verrouillé, pro. Chaque coup doit être exactement comme ça.</item>
-        <item>Ton coup parfait est à l\'écran, superstar. Reproduis-le. Encore et encore.</item>
-        <item>Mmm, c\'est le bon endroit, légende. Reste juste là.</item>
-        <item>Calibrage terminé. Objectifs fixés. Ne me déçois pas, star.</item>
-        <item>Je sais ce que tu aimes maintenant, machine. Faisons-le bien.</item>
-        <item>Là, on est dans le rythme, crack. Long, fort et régulier.</item>
-        <item>C\'est ça, le coup, fusée. Touche ce point à chaque fois.</item>
-        <item>Cible verrouillée, légende. Ferme, long et régulier à partir de maintenant.</item>
-    </string-array>
     <string-array name="coach_neutral_stroke_great">
         <item>Oh oui, fusée. C\'est exactement comme ça qu\'on fait.</item>
         <item>Des coups parfaits, légende. Tu sais vraiment t\'y prendre.</item>
@@ -795,17 +687,5 @@
         <item>Pas ton meilleur travail, fusée. Je sais que tu peux combler ce volant.</item>
         <item>Régulier, légende. Des coups de qualité, pas des coups rapides.</item>
         <item>Retour aux bases, pro. Jambes, buste, bras, et profite du voyage.</item>
-    </string-array>
-    <string-array name="coach_neutral_stroke_raised">
-        <item>Tu as dépassé ton ancien coup, machine. On monte la barre.</item>
-        <item>Plus grand et meilleur, crack. Nouvel idéal fixé.</item>
-        <item>Oh, tu me cachais quelque chose, fusée. J\'augmente la cible.</item>
-        <item>Plus puissant que jamais, légende. Je revois mes attentes.</item>
-        <item>C\'était plus que prévu, pro. Nouveau coup idéal.</item>
-        <item>Tu le veux plus fort, superstar ? Pas de problème. Nouvelle cible.</item>
-        <item>Mise à niveau terminée, légende. Montre-moi encore ce coup.</item>
-        <item>Quelqu\'un prend de la force, star. Cible relevée.</item>
-        <item>J\'aime la tournure que ça prend, machine. Nouvel idéal, plus haut.</item>
-        <item>Des coups plus grands de ta part, crack. Une cible plus grande de la mienne.</item>
     </string-array>
 </resources>

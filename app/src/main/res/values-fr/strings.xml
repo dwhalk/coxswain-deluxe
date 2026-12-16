@@ -681,12 +681,9 @@
     <string name="stroke_coach_said_block">Bloc %1$d. %2$d pour cent.</string>
     <string name="stroke_coach_said_raised">Nouvel idéal : %1$d watts.</string>
     <string name="stroke_coach_said_recalibrate">Trop loin depuis un moment. On recherche ton coup. Donne-moi %1$d coups naturels.</string>
-    <string name="coach_situation_stroke_start">Coach de coup : départ</string>
-    <string name="coach_situation_stroke_ideal">Coach de coup : idéal trouvé</string>
     <string name="coach_situation_stroke_great">Coach de coup : bloc dans la cible</string>
     <string name="coach_situation_stroke_good">Coach de coup : bloc proche</string>
     <string name="coach_situation_stroke_off">Coach de coup : bloc à côté</string>
-    <string name="coach_situation_stroke_raised">Coach de coup : idéal relevé</string>
     <plurals name="stroke_coach_block_strokes">
         <item quantity="one">%d coup</item>
         <item quantity="other">%d coups</item>
@@ -716,7 +713,7 @@
         <item>Pousse plus fort sur toute la propulsion</item>
     </string-array>
     <string-array name="stroke_coach_tips_said">
-        <item>Travaille ton attaque. Saisis fermement et pousse tout de suite avec les jambes. Pas de mou à l\'avant.</item>
+        <item>Travaille ton attaque. Saisis l\'eau fermement et pousse tout de suite avec les jambes. Pas de mou à l\'avant.</item>
         <item>Tes jambes se retiennent. Pousse fort sur la planche avant d\'ouvrir le dos.</item>
         <item>Plus de buste. Bascule en arrière depuis les hanches quand les jambes finissent, et garde la pression.</item>
         <item>Tu finis trop tôt. Tire jusqu\'aux côtes, les coudes derrière le corps.</item>
@@ -725,4 +722,5 @@
         <item>Tes coups raccourcissent. Va plus loin à l\'attaque et jusqu\'au bout à la finale.</item>
         <item>Même forme, moins de puissance. Pousse plus fort sur toute la propulsion.</item>
     </string-array>
+    <string name="stroke_coach_said_start">Coach de coup. Rame %1$d coups puissants et naturels pour que je trouve ton coup idéal.</string>
 </resources>

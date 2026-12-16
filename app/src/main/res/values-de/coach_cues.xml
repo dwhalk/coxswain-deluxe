@@ -179,34 +179,6 @@
         <item>So rudern heiße Leute, Kraftprotz. Nächste 500.</item>
         <item>Rauchender Split, großer Junge. Bleib heiß.</item>
     </string-array>
-    <string-array name="coach_male_stroke_start">
-        <item>Schlag-Coach aktiv. Zeig mir, wie du es machst, Großer.</item>
-        <item>Zeig mir deinen Schlag, Champ. Lang, kräftig und natürlich.</item>
-        <item>Fest anpacken, König. Ich brauche zwanzig Schläge, um zu lernen, was du magst.</item>
-        <item>Kalibrierung. Mach es einfach so, wie du es immer machst, Chef.</item>
-        <item>Schön natürlich, Kumpel. Ich beobachte deine Technik ganz genau.</item>
-        <item>Zeig mir deinen besten Schlag, großer Junge. Nur nicht schüchtern.</item>
-        <item>Hände an den Griff, Kraftprotz. Lass uns gemeinsam den Rhythmus finden.</item>
-        <item>Zieh durch, als ob du es ernst meinst, großer Junge. Ich mache mir Notizen.</item>
-        <item>Erst lernen wir uns kennen, Großer. Gib mir deine Schläge.</item>
-        <item>Ganz ruhig, Champ. Fester Griff, lange Züge, lass mich den Rhythmus spüren.</item>
-        <item>Schlaganalyse gestartet. Bitte ganz normal rudern, König. Ich schaue zu.</item>
-        <item>Langsam aufwärmen, Chef. Dann zeig mir, was du drauf hast.</item>
-    </string-array>
-    <string-array name="coach_male_stroke_ideal">
-        <item>Oh, genau so, König. Und jetzt jedes Mal genau so.</item>
-        <item>Gefunden, Chef. Dieser Schlag ist perfekt. Beliebig oft wiederholen.</item>
-        <item>Idealer Schlag erfasst. Jetzt nochmal, und nochmal, und nochmal, Kumpel.</item>
-        <item>Genau so mag ich es, großer Junge. Mach weiter so.</item>
-        <item>Eingerastet, Kraftprotz. Jeder Schlag soll sich genau so anfühlen.</item>
-        <item>Dein perfekter Schlag steht auf dem Bildschirm, großer Junge. Triff ihn. Immer wieder.</item>
-        <item>Mmm, das ist die Stelle, Großer. Genau da bleiben.</item>
-        <item>Kalibrierung abgeschlossen. Ziele gesetzt. Enttäusch mich nicht, Champ.</item>
-        <item>Jetzt weiß ich, was du magst, König. Machen wir es richtig.</item>
-        <item>Jetzt sind wir im Rhythmus, Chef. Lang, kräftig, gleichmäßig.</item>
-        <item>Das ist der Schlag, Kumpel. Triff diese Stelle jedes einzelne Mal.</item>
-        <item>Ziel erfasst, großer Junge. Ab jetzt fest, lang und gleichmäßig.</item>
-    </string-array>
     <string-array name="coach_male_stroke_great">
         <item>Oh ja, Kumpel. Genau so geht das.</item>
         <item>Perfekte Schläge, großer Junge. Du weißt wirklich, wie man damit umgeht.</item>
@@ -257,18 +229,6 @@
         <item>Nicht deine beste Leistung, Kumpel. Du kannst dieses Schwungrad glücklich machen.</item>
         <item>Gleichmäßig, großer Junge. Gute Schläge, keine schnellen.</item>
         <item>Zurück zu den Grundlagen, Kraftprotz. Beine, Körper, Arme, und genießen.</item>
-    </string-array>
-    <string-array name="coach_male_stroke_raised">
-        <item>Du bist deinem alten Schlag entwachsen, König. Die Latte liegt höher.</item>
-        <item>Größer und besser, Chef. Neues Ideal gesetzt.</item>
-        <item>Oh, du hast mir etwas vorenthalten, Kumpel. Ziel wird erhöht.</item>
-        <item>Stärker als je zuvor, großer Junge. Ich passe meine Erwartungen an.</item>
-        <item>Das war mehr, als ich erwartet habe, Kraftprotz. Neuer idealer Schlag.</item>
-        <item>Du willst es härter, großer Junge? Bitte sehr. Neues Ziel.</item>
-        <item>Upgrade abgeschlossen, Großer. Zeig mir diesen Schlag nochmal.</item>
-        <item>Da wird jemand stärker, Champ. Ziel erhöht.</item>
-        <item>Mir gefällt, wohin das führt, König. Neues Ideal, höher.</item>
-        <item>Größere Schläge von dir, Chef. Größeres Ziel von mir.</item>
     </string-array>
     <string-array name="coach_female_slow">
         <item>Komm schon, Mädel. Der Split wartet auf dich.</item>
@@ -448,34 +408,6 @@
         <item>So rudern heiße Leute, Hübsche. Nächste 500.</item>
         <item>Rauchender Split, Königin. Bleib heiß.</item>
     </string-array>
-    <string-array name="coach_female_stroke_start">
-        <item>Schlag-Coach aktiv. Zeig mir, wie du es machst, Mädel.</item>
-        <item>Zeig mir deinen Schlag, Superstar. Lang, kräftig und natürlich.</item>
-        <item>Fest anpacken, Chefin. Ich brauche zwanzig Schläge, um zu lernen, was du magst.</item>
-        <item>Kalibrierung. Mach es einfach so, wie du es immer machst, Queen.</item>
-        <item>Schön natürlich, Lady. Ich beobachte deine Technik ganz genau.</item>
-        <item>Zeig mir deinen besten Schlag, Königin. Nur nicht schüchtern.</item>
-        <item>Hände an den Griff, Hübsche. Lass uns gemeinsam den Rhythmus finden.</item>
-        <item>Zieh durch, als ob du es ernst meinst, Königin. Ich mache mir Notizen.</item>
-        <item>Erst lernen wir uns kennen, Mädel. Gib mir deine Schläge.</item>
-        <item>Ganz ruhig, Superstar. Fester Griff, lange Züge, lass mich den Rhythmus spüren.</item>
-        <item>Schlaganalyse gestartet. Bitte ganz normal rudern, Chefin. Ich schaue zu.</item>
-        <item>Langsam aufwärmen, Queen. Dann zeig mir, was du drauf hast.</item>
-    </string-array>
-    <string-array name="coach_female_stroke_ideal">
-        <item>Oh, genau so, Chefin. Und jetzt jedes Mal genau so.</item>
-        <item>Gefunden, Queen. Dieser Schlag ist perfekt. Beliebig oft wiederholen.</item>
-        <item>Idealer Schlag erfasst. Jetzt nochmal, und nochmal, und nochmal, Lady.</item>
-        <item>Genau so mag ich es, Königin. Mach weiter so.</item>
-        <item>Eingerastet, Hübsche. Jeder Schlag soll sich genau so anfühlen.</item>
-        <item>Dein perfekter Schlag steht auf dem Bildschirm, Königin. Triff ihn. Immer wieder.</item>
-        <item>Mmm, das ist die Stelle, Mädel. Genau da bleiben.</item>
-        <item>Kalibrierung abgeschlossen. Ziele gesetzt. Enttäusch mich nicht, Superstar.</item>
-        <item>Jetzt weiß ich, was du magst, Chefin. Machen wir es richtig.</item>
-        <item>Jetzt sind wir im Rhythmus, Queen. Lang, kräftig, gleichmäßig.</item>
-        <item>Das ist der Schlag, Lady. Triff diese Stelle jedes einzelne Mal.</item>
-        <item>Ziel erfasst, Königin. Ab jetzt fest, lang und gleichmäßig.</item>
-    </string-array>
     <string-array name="coach_female_stroke_great">
         <item>Oh ja, Lady. Genau so geht das.</item>
         <item>Perfekte Schläge, Königin. Du weißt wirklich, wie man damit umgeht.</item>
@@ -526,18 +458,6 @@
         <item>Nicht deine beste Leistung, Lady. Du kannst dieses Schwungrad glücklich machen.</item>
         <item>Gleichmäßig, Königin. Gute Schläge, keine schnellen.</item>
         <item>Zurück zu den Grundlagen, Hübsche. Beine, Körper, Arme, und genießen.</item>
-    </string-array>
-    <string-array name="coach_female_stroke_raised">
-        <item>Du bist deinem alten Schlag entwachsen, Chefin. Die Latte liegt höher.</item>
-        <item>Größer und besser, Queen. Neues Ideal gesetzt.</item>
-        <item>Oh, du hast mir etwas vorenthalten, Lady. Ziel wird erhöht.</item>
-        <item>Stärker als je zuvor, Königin. Ich passe meine Erwartungen an.</item>
-        <item>Das war mehr, als ich erwartet habe, Hübsche. Neuer idealer Schlag.</item>
-        <item>Du willst es härter, Königin? Bitte sehr. Neues Ziel.</item>
-        <item>Upgrade abgeschlossen, Mädel. Zeig mir diesen Schlag nochmal.</item>
-        <item>Da wird jemand stärker, Superstar. Ziel erhöht.</item>
-        <item>Mir gefällt, wohin das führt, Chefin. Neues Ideal, höher.</item>
-        <item>Größere Schläge von dir, Queen. Größeres Ziel von mir.</item>
     </string-array>
     <string-array name="coach_neutral_slow">
         <item>Komm schon, Legende. Der Split wartet auf dich.</item>
@@ -717,34 +637,6 @@
         <item>So rudern heiße Leute, Profi. Nächste 500.</item>
         <item>Rauchender Split, Champ. Bleib heiß.</item>
     </string-array>
-    <string-array name="coach_neutral_stroke_start">
-        <item>Schlag-Coach aktiv. Zeig mir, wie du es machst, Legende.</item>
-        <item>Zeig mir deinen Schlag, Superstar. Lang, kräftig und natürlich.</item>
-        <item>Fest anpacken, Ass. Ich brauche zwanzig Schläge, um zu lernen, was du magst.</item>
-        <item>Kalibrierung. Mach es einfach so, wie du es immer machst, Kraftpaket.</item>
-        <item>Schön natürlich, Rakete. Ich beobachte deine Technik ganz genau.</item>
-        <item>Zeig mir deinen besten Schlag, Legende. Nur nicht schüchtern.</item>
-        <item>Hände an den Griff, Profi. Lass uns gemeinsam den Rhythmus finden.</item>
-        <item>Zieh durch, als ob du es ernst meinst, Champ. Ich mache mir Notizen.</item>
-        <item>Erst lernen wir uns kennen, Legende. Gib mir deine Schläge.</item>
-        <item>Ganz ruhig, Superstar. Fester Griff, lange Züge, lass mich den Rhythmus spüren.</item>
-        <item>Schlaganalyse gestartet. Bitte ganz normal rudern, Ass. Ich schaue zu.</item>
-        <item>Langsam aufwärmen, Kraftpaket. Dann zeig mir, was du drauf hast.</item>
-    </string-array>
-    <string-array name="coach_neutral_stroke_ideal">
-        <item>Oh, genau so, Ass. Und jetzt jedes Mal genau so.</item>
-        <item>Gefunden, Kraftpaket. Dieser Schlag ist perfekt. Beliebig oft wiederholen.</item>
-        <item>Idealer Schlag erfasst. Jetzt nochmal, und nochmal, und nochmal, Rakete.</item>
-        <item>Genau so mag ich es, Legende. Mach weiter so.</item>
-        <item>Eingerastet, Profi. Jeder Schlag soll sich genau so anfühlen.</item>
-        <item>Dein perfekter Schlag steht auf dem Bildschirm, Champ. Triff ihn. Immer wieder.</item>
-        <item>Mmm, das ist die Stelle, Legende. Genau da bleiben.</item>
-        <item>Kalibrierung abgeschlossen. Ziele gesetzt. Enttäusch mich nicht, Superstar.</item>
-        <item>Jetzt weiß ich, was du magst, Ass. Machen wir es richtig.</item>
-        <item>Jetzt sind wir im Rhythmus, Kraftpaket. Lang, kräftig, gleichmäßig.</item>
-        <item>Das ist der Schlag, Rakete. Triff diese Stelle jedes einzelne Mal.</item>
-        <item>Ziel erfasst, Legende. Ab jetzt fest, lang und gleichmäßig.</item>
-    </string-array>
     <string-array name="coach_neutral_stroke_great">
         <item>Oh ja, Rakete. Genau so geht das.</item>
         <item>Perfekte Schläge, Legende. Du weißt wirklich, wie man damit umgeht.</item>
@@ -795,17 +687,5 @@
         <item>Nicht deine beste Leistung, Rakete. Du kannst dieses Schwungrad glücklich machen.</item>
         <item>Gleichmäßig, Legende. Gute Schläge, keine schnellen.</item>
         <item>Zurück zu den Grundlagen, Profi. Beine, Körper, Arme, und genießen.</item>
-    </string-array>
-    <string-array name="coach_neutral_stroke_raised">
-        <item>Du bist deinem alten Schlag entwachsen, Ass. Die Latte liegt höher.</item>
-        <item>Größer und besser, Kraftpaket. Neues Ideal gesetzt.</item>
-        <item>Oh, du hast mir etwas vorenthalten, Rakete. Ziel wird erhöht.</item>
-        <item>Stärker als je zuvor, Legende. Ich passe meine Erwartungen an.</item>
-        <item>Das war mehr, als ich erwartet habe, Profi. Neuer idealer Schlag.</item>
-        <item>Du willst es härter, Champ? Bitte sehr. Neues Ziel.</item>
-        <item>Upgrade abgeschlossen, Legende. Zeig mir diesen Schlag nochmal.</item>
-        <item>Da wird jemand stärker, Superstar. Ziel erhöht.</item>
-        <item>Mir gefällt, wohin das führt, Ass. Neues Ideal, höher.</item>
-        <item>Größere Schläge von dir, Kraftpaket. Größeres Ziel von mir.</item>
     </string-array>
 </resources>

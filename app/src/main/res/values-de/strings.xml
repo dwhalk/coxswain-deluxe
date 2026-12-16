@@ -681,12 +681,9 @@
     <string name="stroke_coach_said_block">Block %1$d. %2$d Prozent.</string>
     <string name="stroke_coach_said_raised">Neues Ideal: %1$d Watt.</string>
     <string name="stroke_coach_said_recalibrate">Eine Weile weit daneben. Wir suchen deinen Schlag neu. Gib mir %1$d natürliche Schläge.</string>
-    <string name="coach_situation_stroke_start">Schlag-Coach: Start</string>
-    <string name="coach_situation_stroke_ideal">Schlag-Coach: Ideal gefunden</string>
     <string name="coach_situation_stroke_great">Schlag-Coach: Block im Ziel</string>
     <string name="coach_situation_stroke_good">Schlag-Coach: Block knapp</string>
     <string name="coach_situation_stroke_off">Schlag-Coach: Block daneben</string>
-    <string name="coach_situation_stroke_raised">Schlag-Coach: Ideal erhöht</string>
     <plurals name="stroke_coach_block_strokes">
         <item quantity="one">%d Schlag</item>
         <item quantity="other">%d Schläge</item>
@@ -716,7 +713,7 @@
         <item>Mehr Druck im ganzen Durchzug</item>
     </string-array>
     <string-array name="stroke_coach_tips_said">
-        <item>Arbeite am Einsatz. Fest zupacken und sofort mit den Beinen drücken. Kein Leerlauf vorne.</item>
+        <item>Arbeite am Einsatz. Das Wasser sofort fest fassen und mit den Beinen drücken. Kein Leerlauf vorne.</item>
         <item>Deine Beine halten sich zurück. Drück das Stemmbrett kräftig weg, bevor der Rücken aufgeht.</item>
         <item>Mehr Oberkörper. Aus der Hüfte zurücklehnen, wenn die Beine fertig sind, und den Druck halten.</item>
         <item>Du hörst zu früh auf. Zieh ganz bis an die Rippen, die Ellbogen am Körper vorbei.</item>
@@ -725,4 +722,5 @@
         <item>Deine Schläge werden kurz. Leg vorne weiter aus und zieh hinten ganz durch.</item>
         <item>Gleiche Form, weniger Kraft. Drück im ganzen Durchzug kräftiger.</item>
     </string-array>
+    <string name="stroke_coach_said_start">Schlag-Coach. Rudere %1$d kräftige, natürliche Schläge, damit ich deinen idealen Schlag finde.</string>
 </resources>

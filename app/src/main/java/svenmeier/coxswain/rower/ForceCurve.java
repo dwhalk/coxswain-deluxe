@@ -38,7 +38,47 @@ public class ForceCurve {
 	 */
 	private static final float DEFAULT_DRAG = 0.0007f;
 
+	/**
+	 * Centimeters per pulse: the S4 counts 35 cm per 32 pulses.
+	 */
+	public static final float CM_PER_PULSE = 35f / 32f;
+
+	/**
+	 * Milliseconds without pulses after which the stream counts as interrupted.
+	 */
+	private static final long GAP = 400;
+
+	/**
+	 * Milliseconds of pulses for the speed when strokes stop.
+	 */
+	private static final long WINDOW = 2000;
+
+	/**
+	 * Pulses within {@link #WINDOW} to trust them for the speed.
+	 */
+	private static final int STREAMING = 20;
+
 	private static volatile ForceCurve current;
+
+	/**
+	 * Time of the pulses as sent by the S4: every {@link #SAMPLE} ms, while messages may arrive in bursts.
+	 */
+	private long clock;
+
+	private long lastArrival;
+
+	/**
+	 * The pulses of the last seconds, for the speed.
+	 */
+	private final java.util.ArrayDeque<long[]> recent = new java.util.ArrayDeque<>();
+
+	private long cyclePulses;
+
+	private long cycleStart;
+
+	private int strokeSpeed = -1;
+
+	private long strokeCycle;
 
 	private final List<long[]> samples = new ArrayList<>();
 
@@ -70,7 +110,25 @@ public class ForceCurve {
 	/**
 	 * Flywheel pulses counted in the last {@link #SAMPLE} milliseconds.
 	 */
-	public synchronized void onPulses(int pulses, long time) {
+	public synchronized void onPulses(int pulses, long arrival) {
+		long time;
+		if (lastArrival == 0 || arrival - lastArrival > GAP) {
+			time = arrival;
+		} else {
+			// the S4 sends every 25 ms, follow the arrival only slowly, it may be delayed in bursts
+			time = clock + SAMPLE;
+			time += (arrival - time) / 50;
+			time = Math.max(time, clock + 1);
+		}
+		clock = time;
+		lastArrival = arrival;
+
+		recent.addLast(new long[]{time, pulses});
+		while (recent.size() > 1 && time - recent.peekFirst()[0] > WINDOW) {
+			recent.removeFirst();
+		}
+		cyclePulses += pulses;
+
 		samples.add(new long[]{time, pulses});
 
 		if (driving && time - driveStart > MAX_DRIVE) {
@@ -87,7 +145,19 @@ public class ForceCurve {
 	/**
 	 * The drive starts.
 	 */
-	public synchronized void onStrokeStart(long time) {
+	public synchronized void onStrokeStart(long arrival) {
+		long time = streamTime(arrival);
+
+		if (cycleStart > 0) {
+			long cycle = time - cycleStart;
+			if (cycle >= 1000 && cycle <= 10000) {
+				strokeSpeed = Math.round(cyclePulses * CM_PER_PULSE * 1000 / cycle);
+				strokeCycle = cycle;
+			}
+		}
+		cycleStart = time;
+		cyclePulses = 0;
+
 		if (driveEnd > 0) {
 			measureDrag(driveEnd, time);
 		}
@@ -104,7 +174,8 @@ public class ForceCurve {
 	/**
 	 * The drive ends, the recovery starts.
 	 */
-	public synchronized void onStrokeEnd(long time) {
+	public synchronized void onStrokeEnd(long arrival) {
+		long time = streamTime(arrival);
 		driveEnd = time;
 		if (!driving) {
 			return;
@@ -122,7 +193,49 @@ public class ForceCurve {
 		}
 	}
 
+	/**
+	 * The time of an event in the stream of pulses: right after the last pulses.
+	 */
+	private long streamTime(long arrival) {
+		if (lastArrival > 0 && arrival - lastArrival <= GAP) {
+			return clock;
+		}
+		return arrival;
+	}
+
+	/**
+	 * The speed in cm per second: over the last whole stroke, from catch to catch, or over the last
+	 * seconds when strokes stopped; {@code -1} if the S4 sends no pulses.
+	 *
+	 * @param arrival now
+	 */
+	public synchronized int getSpeed(long arrival) {
+		if (lastArrival == 0 || arrival - lastArrival > GAP || recent.size() < STREAMING) {
+			// not streaming pulses (or the flywheel stopped): leave the speed to the S4
+			return -1;
+		}
+
+		if (strokeSpeed >= 0 && clock - cycleStart <= Math.max(strokeCycle * 3 / 2, 2500)) {
+			return strokeSpeed;
+		}
+
+		// no stroke for a while, how fast the flywheel still goes
+		if (recent.size() < 2) {
+			return 0;
+		}
+		long pulses = 0;
+		for (long[] sample : recent) {
+			pulses += sample[1];
+		}
+		long span = recent.peekLast()[0] - recent.peekFirst()[0] + SAMPLE;
+		return Math.round(pulses * CM_PER_PULSE * 1000 / span);
+	}
+
 	public synchronized void reset() {
+		strokeSpeed = -1;
+		cycleStart = 0;
+		cyclePulses = 0;
+		recent.clear();
 		samples.clear();
 		driving = false;
 		driveEnd = 0;
