@@ -61,6 +61,44 @@ public class HeartMonitor extends BlueWriter {
 		}
 	};
 
+	/**
+	 * Milliseconds for a connection with a pulse.
+	 */
+	private static final long CONNECT_MILLIS = 20000;
+
+	private final Runnable timeout = new Runnable() {
+		@Override
+		public void run() {
+			synchronized (HeartMonitor.this) {
+				if (!closed && pulse == 0) {
+					svenmeier.coxswain.Diagnostics.log("heart monitor no pulse, reconnecting");
+					reconnect();
+				}
+			}
+		}
+	};
+
+	/**
+	 * Drop the connection and try again shortly.
+	 */
+	private synchronized void reconnect() {
+		release();
+		handler.removeCallbacks(retry);
+		handler.postDelayed(retry, RETRY_MILLIS);
+	}
+
+	private void release() {
+		clearRequests();
+		if (gatt != null) {
+			try {
+				gatt.disconnect();
+				gatt.close();
+			} catch (RuntimeException ignored) {
+			}
+			gatt = null;
+		}
+	}
+
 	private final Runnable stale = new Runnable() {
 		@Override
 		public void run() {
@@ -98,8 +136,15 @@ public class HeartMonitor extends BlueWriter {
 			}
 
 			BluetoothDevice device = adapter.getRemoteDevice(address);
-			// autoConnect: connects whenever the monitor is in range, and again after it was lost
-			gatt = device.connectGatt(context, true, this);
+			// a direct connection is quick, autoConnect may take minutes or never happen for unbonded monitors
+			gatt = connect(device, context, false, this);
+			if (gatt == null) {
+				handler.postDelayed(retry, RETRY_MILLIS);
+				return;
+			}
+			// direct connections give up after a while: try again if nothing came
+			handler.removeCallbacks(timeout);
+			handler.postDelayed(timeout, CONNECT_MILLIS);
 		} catch (RuntimeException ex) {
 			Log.d(Coxswain.TAG, "heart monitor cannot connect " + ex);
 			handler.postDelayed(retry, RETRY_MILLIS);
@@ -111,15 +156,9 @@ public class HeartMonitor extends BlueWriter {
 
 		handler.removeCallbacks(retry);
 		handler.removeCallbacks(stale);
+		handler.removeCallbacks(timeout);
 
-		if (gatt != null) {
-			try {
-				gatt.disconnect();
-				gatt.close();
-			} catch (RuntimeException ignored) {
-			}
-			gatt = null;
-		}
+		release();
 	}
 
 	@Override
@@ -128,10 +167,15 @@ public class HeartMonitor extends BlueWriter {
 			return;
 		}
 
-		if (newState == BluetoothProfile.STATE_CONNECTED) {
-			gatt.discoverServices();
-		} else if (newState == BluetoothProfile.STATE_DISCONNECTED) {
+		svenmeier.coxswain.Diagnostics.log("heart monitor state " + newState + " status " + status);
+		if (newState == BluetoothProfile.STATE_CONNECTED && status == BluetoothGatt.GATT_SUCCESS) {
+			if (!gatt.discoverServices()) {
+				reconnect();
+			}
+		} else if (newState == BluetoothProfile.STATE_DISCONNECTED || status != BluetoothGatt.GATT_SUCCESS) {
 			report(0);
+			// e.g. out of range or the infamous status 133: start afresh
+			reconnect();
 		}
 	}
 
@@ -144,6 +188,9 @@ public class HeartMonitor extends BlueWriter {
 		BluetoothGattCharacteristic measurement = get(gatt, SERVICE_HEART_RATE, CHARACTERISTIC_HEART_RATE_MEASUREMENT);
 		if (measurement != null) {
 			enableNotification(gatt, measurement);
+		} else {
+			svenmeier.coxswain.Diagnostics.log("heart monitor without heart rate service, status " + status);
+			reconnect();
 		}
 	}
 
