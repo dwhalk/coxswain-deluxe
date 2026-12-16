@@ -71,14 +71,31 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
         this.coachPreference = Preference.getBoolean(context, R.string.preference_audio_coach).fallback(true);
 
         speech = new TextToSpeech(context, this);
-        speech.setOnUtteranceCompletedListener(new TextToSpeech.OnUtteranceCompletedListener() {
+        speech.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() {
             @Override
-            public void onUtteranceCompleted(String utteranceId) {
-                spoken--;
+            public void onStart(String utteranceId) {
+            }
 
-                if (spoken == 0 && audio != null) {
-                    audio.abandonAudioFocus(DefaultMotivator.this);
-                }
+            @Override
+            public void onDone(String utteranceId) {
+                finished();
+            }
+
+            @Override
+            public void onError(String utteranceId) {
+                svenmeier.coxswain.Diagnostics.log("speech error " + utteranceId);
+                finished();
+            }
+
+            @Override
+            public void onError(String utteranceId, int errorCode) {
+                svenmeier.coxswain.Diagnostics.log("speech error " + utteranceId + " " + errorCode);
+                finished();
+            }
+
+            @Override
+            public void onStop(String utteranceId, boolean interrupted) {
+                finished();
             }
         });
 
@@ -92,6 +109,10 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
 
     @Override
     public void onEvent(Event event, Measurement measurement, Gym.Progress progress) {
+        if (event != Event.ACKNOWLEDGED) {
+            svenmeier.coxswain.Diagnostics.log("motivator " + event + (initialized ? "" : " before speech is ready"));
+        }
+
         if (initialized == false) {
             if (this.pending == null || event != Event.ACKNOWLEDGED) {
                 // keep important event
@@ -109,7 +130,18 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
         }
     }
 
-    private void speak(String text) {
+    /**
+     * An utterance is done, give up the audio focus when nothing is left.
+     */
+    private synchronized void finished() {
+        spoken = Math.max(0, spoken - 1);
+
+        if (spoken == 0 && audio != null) {
+            audio.abandonAudioFocus(DefaultMotivator.this);
+        }
+    }
+
+    private synchronized void speak(String text) {
         if (spoken == 0) {
             audio.requestAudioFocus(this, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK);
         }
@@ -118,7 +150,12 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
         HashMap<String, String> parameters = new HashMap<>();
         parameters.put(TextToSpeech.Engine.KEY_PARAM_UTTERANCE_ID, "spoken" + spoken);
 
-        speech.speak(text, TextToSpeech.QUEUE_ADD, parameters);
+        svenmeier.coxswain.Diagnostics.log("speak " + (text.length() > 40 ? text.substring(0, 40) + "…" : text));
+        int result = speech.speak(text, TextToSpeech.QUEUE_ADD, parameters);
+        if (result != TextToSpeech.SUCCESS) {
+            svenmeier.coxswain.Diagnostics.log("speech refused " + result);
+            spoken = Math.max(0, spoken - 1);
+        }
     }
 
     /**
@@ -133,8 +170,10 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
     /**
      * Drop what is being said and still queued.
      */
-    private void flush() {
-        speech.stop();
+    private synchronized void flush() {
+        // a flushing silence keeps the order with what is queued next, other than stop()
+        speech.playSilence(1, TextToSpeech.QUEUE_FLUSH, null);
+        spoken = 0;
     }
 
     private void pause() {
@@ -165,8 +204,14 @@ public class DefaultMotivator implements Motivator, TextToSpeech.OnInitListener,
      */
     @Override
     public void onInit(int status) {
+        svenmeier.coxswain.Diagnostics.log("speech init " + status);
         if (status == TextToSpeech.SUCCESS) {
-            speech.setLanguage(Locale.getDefault());
+            int language = speech.setLanguage(Locale.getDefault());
+            if (language == TextToSpeech.LANG_MISSING_DATA || language == TextToSpeech.LANG_NOT_SUPPORTED) {
+                // better any voice than none
+                svenmeier.coxswain.Diagnostics.log("speech language " + Locale.getDefault() + " " + language);
+                speech.setLanguage(Locale.ENGLISH);
+            }
 
             for (Analyser analyser : analysers) {
                 analyser.init();

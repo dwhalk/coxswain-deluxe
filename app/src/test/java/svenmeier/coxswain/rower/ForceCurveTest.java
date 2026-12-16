@@ -30,17 +30,35 @@ public class ForceCurveTest {
 	 * Row strokes, returning the curves seen.
 	 */
 	private ForceCurve row(Profile profile, double peak, long drive, long recovery, int strokes) {
+		return row(profile, peak, drive, recovery, strokes, 1);
+	}
+
+	/**
+	 * Pulses actually rowed, and in how many ms.
+	 */
+	private long rowedPulses;
+
+	private long rowedTime;
+
+	/**
+	 * @param burst messages arrive in bursts of that many samples, all at the time of the last one
+	 */
+	private ForceCurve row(Profile profile, double peak, long drive, long recovery, int strokes, int burst) {
 		ForceCurve curve = new ForceCurve();
+		long period = burst * ForceCurve.SAMPLE;
+		rowedPulses = 0;
+		rowedTime = 0;
 
 		double speed = 18; // pulses per sample
 		double pulses = 0;
 		long time = 0;
 		for (int stroke = 0; stroke < strokes; stroke++) {
 			for (long ms = 0; ms < drive + recovery; ms++, time++) {
+				long arrival = (time / period + 1) * period;
 				if (ms == 0) {
-					curve.onStrokeStart(time);
+					curve.onStrokeStart(arrival);
 				} else if (ms == drive) {
-					curve.onStrokeEnd(time);
+					curve.onStrokeEnd(arrival);
 				}
 
 				double force = ms < drive ? peak * profile.at(ms / (double) drive) : 0;
@@ -51,7 +69,12 @@ public class ForceCurveTest {
 					int counted = (int) pulses;
 					pulses -= counted;
 					if (counted > 0) {
-						curve.onPulses(counted, time);
+						curve.onPulses(counted, (time / period + 1) * period);
+					}
+					if (stroke == strokes - 2) {
+						// the last whole stroke
+						rowedPulses += counted;
+						rowedTime += ForceCurve.SAMPLE;
 					}
 				}
 			}
@@ -147,5 +170,32 @@ public class ForceCurveTest {
 
 		curve.reset();
 		assertEquals(0, curve.getCurves().length);
+	}
+
+	@Test
+	public void burstsOfMessages() {
+		// the phone reads the USB in chunks, so several samples arrive at once
+		ForceCurve curve = row(EARLY, 0.9, 800, 1600, 12, 6);
+
+		float[] last = curve.getCurves()[0];
+		assertTrue("shape " + correlation(last, EARLY), correlation(last, EARLY) > 0.95);
+		assertTrue(peakAt(last) < ForceCurve.POINTS / 2);
+	}
+
+	@Test
+	public void speedOfTheLastStroke() {
+		ForceCurve curve = new ForceCurve();
+		assertEquals(-1, curve.getSpeed(0));
+
+		curve = row(EVEN, 0.9, 800, 1600, 12, 4);
+
+		// 12 strokes rowed, the speed of the 11th from catch to catch
+		int expected = Math.round(rowedPulses * ForceCurve.CM_PER_PULSE * 1000 / rowedTime);
+		long now = 12 * 2400;
+		int speed = curve.getSpeed(now);
+		assertEquals(expected, speed, expected * 0.03);
+
+		// stopped, the S4's own speed takes over
+		assertEquals(-1, curve.getSpeed(now + 1000));
 	}
 }

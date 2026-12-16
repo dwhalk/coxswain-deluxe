@@ -208,6 +208,12 @@ public class Protocol4 implements IProtocol {
             protected void onUpdate(int value, Measurement measurement) {
                 if (isIdleNotPaused(value)) {
                     value = 0;
+                } else {
+                    // the register is an average, the pulses give the pace of the last stroke
+                    int current = forceCurve.getSpeed(now());
+                    if (current >= 0) {
+                        value = current;
+                    }
                 }
 
                 measurement.setSpeed(value);
