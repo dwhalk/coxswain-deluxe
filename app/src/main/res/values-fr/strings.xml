@@ -723,4 +723,7 @@
         <item>Même forme, moins de puissance. Pousse plus fort sur toute la propulsion.</item>
     </string-array>
     <string name="stroke_coach_said_start">Coach de coup. Rame %1$d coups puissants et naturels pour que je trouve ton coup idéal.</string>
+    <string name="import_confirm_title">Importer le fichier ?</string>
+    <string name="import_confirm_message">%1$s a été partagé avec Coxswain Deluxe. L\'ajouter à tes séances ou programmes ?</string>
+    <string name="import_confirm_ok">Importer</string>
 </resources>

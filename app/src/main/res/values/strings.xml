@@ -829,4 +829,7 @@
         <item>Same shape, less power. Push harder through the whole drive.</item>
     </string-array>
     <string name="stroke_coach_said_start">Stroke coach. Row %1$d strong, natural strokes so I can find your ideal stroke.</string>
+    <string name="import_confirm_title">Import file?</string>
+    <string name="import_confirm_message">%1$s was shared with Coxswain Deluxe. Add it to your workouts or programs?</string>
+    <string name="import_confirm_ok">Import</string>
 </resources>

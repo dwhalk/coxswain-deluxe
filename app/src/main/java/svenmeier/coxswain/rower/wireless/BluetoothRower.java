@@ -292,7 +292,7 @@ public class BluetoothRower extends Rower {
 
 			String name = context.getString(R.string.bluetooth_rower);
 			IntentFilter filter = BluetoothActivity.start(context, name, BlueWriter.SERVICE_FITNESS_MACHINE.toString());
-			context.registerReceiver(this, filter);
+			androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(context).registerReceiver(this, filter);
 			registered = true;
 		}
 
@@ -323,7 +323,7 @@ public class BluetoothRower extends Rower {
 		@Override
 		public void close() {
 			if (registered) {
-				context.unregisterReceiver(this);
+				androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(context).unregisterReceiver(this);
 				registered = false;
 			}
 

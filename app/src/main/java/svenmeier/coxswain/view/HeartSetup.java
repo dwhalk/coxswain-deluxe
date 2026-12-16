@@ -178,7 +178,9 @@ public class HeartSetup {
 				}
 			}
 		};
-		activity.registerReceiver(waiting, filter);
+		// the selection comes from within the app only
+		waitingLocal = true;
+		androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(activity).registerReceiver(waiting, filter);
 	}
 
 	private void chosen(String address) {
@@ -207,13 +209,23 @@ public class HeartSetup {
 				then.run();
 			}
 		};
+		waitingLocal = false;
 		activity.registerReceiver(waiting, filter);
 	}
+
+	/**
+	 * Is {@link #waiting} registered within the app, or for the system's broadcasts.
+	 */
+	private boolean waitingLocal;
 
 	private void stopWaiting() {
 		if (waiting != null) {
 			try {
-				activity.unregisterReceiver(waiting);
+				if (waitingLocal) {
+					androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(activity).unregisterReceiver(waiting);
+				} else {
+					activity.unregisterReceiver(waiting);
+				}
 			} catch (IllegalArgumentException alreadyGone) {
 			}
 			waiting = null;

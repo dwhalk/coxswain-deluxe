@@ -52,12 +52,12 @@ public class PermissionBlock {
 		IntentFilter filter = PermissionActivity.start(context, permissions);
 
 		receiver = new BroadcastReceiverImpl();
-		context.registerReceiver(receiver, filter);
+		androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(context).registerReceiver(receiver, filter);
 	}
 
 	private void unregister() {
 		if (receiver != null) {
-			context.unregisterReceiver(receiver);
+			androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(context).unregisterReceiver(receiver);
 			receiver = null;
 		}
 	}
