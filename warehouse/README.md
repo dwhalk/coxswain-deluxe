@@ -1,0 +1,198 @@
+# Coxswain Deluxe data plan: BigQuery warehouse
+
+Internal demo, one rower. Goal: high level stats per workout, stroke by stroke power, and key
+product events (rower connected, heart rate connected, Just Row, programs, Claude programs,
+top rows ...), modelled later with dbt and its semantic layer.
+
+**Start here:** [Phase 1](#phase-1-warehouse-with-sample-data-you-15-minutes) loads sample data
+into BigQuery in about 15 minutes, before the app sends anything.
+
+---
+
+## 1. Event collection: the options
+
+The app is native Android (Java). That rules some tools out: Google Tag Manager is made for
+websites, and on Android it only works on top of Firebase Analytics.
+
+| Option | Free limit | BigQuery | Stroke data | Verdict |
+|---|---|---|---|---|
+| **A. Own tracker in the app + own collector** | Cloud Run and BigQuery free tiers | Direct, your schema | Easy, typed table | **Recommended** |
+| B. RudderStack Cloud Free | 250K events/month | Batch sync, every 3 h on Free | Possible as events | Best "real CDP" option |
+| C. PostHog Free | 1M events/month, 1M exported rows/month | Batch export | Possible as events | Choose it if you also want an Amplitude-like UI |
+| D. Segment Free | 1,000 visitors/month | 1 warehouse, 1 sync/day | Possible as events | A new visitor every session uses up the visitor limit fast |
+| E. Firebase Analytics (GA4) + BigQuery export | Free | Daily export, GA4's nested schema | Poor fit: 25 parameters per event | Not recommended |
+
+Why **A**:
+
+1. **Stroke data fits.** About 700 strokes per 30-minute row, each with a force curve. That's a
+   typed table, not an event stream.
+2. **You own the schema.** Raw tables are shaped for dbt from day one, with no vendor's
+   nested format to unpack.
+3. **Nothing is locked in.** The app sends the Segment event format (`event`, `properties`,
+   `anonymousId` ...), so switching to RudderStack or Segment later means changing the sink,
+   not the tracking calls.
+4. **Free.** One user stays far inside the Cloud Run and BigQuery free tiers.
+5. **No credentials in the app.** The repo and the signing key are public, so a Google Cloud
+   key must never be in the APK. The collector holds the credentials.
+
+The costs of A: about a day of app work (my part) and a small collector to deploy (yours, about
+20 minutes).
+
+Notes:
+- **Free tier without billing:** BigQuery's sandbox works for loading files, but its tables
+  expire after 60 days and it does not allow streaming. Enable billing on the project to keep
+  history. One user stays within the free tier.
+- **Network access:** the app has no internet permission today, which was a plus in the
+  security review. Phases 1 and 2 keep it that way. Phase 3 adds it, behind an opt-in setting
+  that is off by default.
+
+---
+
+## 2. Architecture
+
+```mermaid
+flowchart LR
+  subgraph Phone["Coxswain Deluxe app"]
+    T["Analytics.track()"] --> Q[("local queue<br/>analytics.db")]
+    S["StrokeRecorder"] --> Q
+  end
+  Q -- "Phase 2: export NDJSON file" --> F["Drive / Downloads"] -- "bq load" --> R
+  Q -- "Phase 3: HTTPS batch" --> C["Cloud Run collector"] --> R
+  subgraph BQ["BigQuery"]
+    R[("coxswain_raw<br/>events, workouts, strokes")] --> D["dbt staging + marts"] --> M["MetricFlow metrics"]
+  end
+  M --> L["Looker Studio / mf query"]
+```
+
+Rules for the queue:
+- **Offline first.** Events wait on the phone until they are sent (the rower may be where the
+  Wi-Fi is weak).
+- **Never on the main thread.** Tracking must not slow rowing or the S4 connection.
+- **Safe to resend.** Every row has an `event_id` (events) or `workout_id + stroke_number`
+  (strokes). dbt drops duplicates, so a resend after a timeout is harmless.
+
+---
+
+## 3. Identity: visitors and sessions
+
+| Field | Rule |
+|---|---|
+| `session_id` | New UUID when the app starts, or when it returns after 30 minutes in the background |
+| `visitor_id` | **Demo rule:** a new UUID with every session, so every session is a new visitor |
+| `install_id` | Kept for the install. Not used for counting now, but it lets you stitch visitors later without changing the history |
+| `workout_id` | New UUID per workout, on every event during the workout and on every stroke |
+
+---
+
+## 4. What is collected
+
+### 4.1 Raw tables (dataset `coxswain_raw`)
+
+DDL: [`bigquery/001_raw_tables.sql`](bigquery/001_raw_tables.sql)
+
+| Table | Grain | Partition / cluster | Size per 30-min row |
+|---|---|---|---|
+| `events` | one tracked action | day of `event_ts` / `event_name`, `session_id` | ~30 rows |
+| `workouts` | one finished workout | day of `start_ts` / `workout_type` | 1 row |
+| `strokes` | one stroke | day of `stroke_ts` / `workout_id` | ~700 rows, ~0.5 MB |
+
+### 4.2 Events
+
+Full list with properties: [`tracking-plan.yaml`](tracking-plan.yaml) (29 events). Groups:
+
+1. **Sessions and screens:** Session Started, Screen Viewed, Top Rows Viewed ...
+2. **Hardware:** Rower Connected, Rower Connection Lost, Heart Rate Connected ...
+3. **Choosing what to row:** Just Row Started, Program Selected, Claude Program Imported,
+   Stroke Coach Started, Manual Row Logged ...
+4. **Rowing:** Workout Started, Segment Completed, Stroke Coach Block Completed,
+   Workout Completed / Stopped
+5. **Data:** Workout Exported, Backup Created, Setting Changed (allow-listed settings only)
+
+### 4.3 Never collected
+
+GPS location, weight, sex, age, Bluetooth addresses and file names. These stay on the phone. The
+calorie calculation uses weight, but only the result (`energy_kcal`) is sent.
+
+---
+
+## 5. dbt and the semantic layer (later)
+
+```
+warehouse/dbt/
+  models/staging/      stg_events (deduped by event_id), stg_workouts, stg_strokes
+  models/intermediate/ int_sessions (first/last event, connected?, rowed?)
+  models/marts/        fct_workouts, fct_strokes, fct_sessions, dim_programs, fct_daily_rowing
+  models/semantic/     semantic models + metrics (MetricFlow)
+```
+
+First metrics to define:
+
+1. **Volume:** meters rowed, workouts, minutes rowed (per day, week, workout type)
+2. **Intensity:** average watts (per stroke and per workout), average split, average stroke rate
+3. **Quality:** on-target share (strokes in the green), stroke coach score
+4. **Product funnel:** sessions → rower connected → workout started → workout completed
+5. **Reliability:** connection success rate, heart rate drop-outs per workout
+
+Cost: MetricFlow is open source. `mf query` runs locally with dbt Core for free. Serving metrics to
+BI tools through the dbt Semantic Layer API needs a paid dbt plan (Starter or higher). For the
+demo, Looker Studio (free) can read the dbt marts directly.
+
+---
+
+## 6. Implementation walkthrough
+
+### Phase 1: warehouse with sample data (you, 15 minutes)
+
+Needs: a Google account and the `gcloud`/`bq` CLI (or Cloud Shell in the browser, which has
+both).
+
+1. Create a project, e.g. `coxswain-demo`, at console.cloud.google.com
+2. Point the CLI at it: `gcloud config set project coxswain-demo`
+3. Create the dataset: `bq --location=US mk --dataset coxswain_raw`
+4. Create the tables: `bq query --use_legacy_sql=false < warehouse/bigquery/001_raw_tables.sql`
+5. Load the samples (3 sessions, 3 workouts, 1,431 strokes):
+   ```
+   bq load --source_format=NEWLINE_DELIMITED_JSON coxswain_raw.events   warehouse/samples/events.ndjson
+   bq load --source_format=NEWLINE_DELIMITED_JSON coxswain_raw.workouts warehouse/samples/workouts.ndjson
+   bq load --source_format=NEWLINE_DELIMITED_JSON coxswain_raw.strokes  warehouse/samples/strokes.ndjson
+   ```
+6. Run the queries in [`bigquery/002_first_queries.sql`](bigquery/002_first_queries.sql):
+   funnel, stats per workout type, watts per stroke, average force curve.
+
+Done when: the funnel query returns 3 sessions, 3 connected, 3 started, 2 completed.
+
+### Phase 2: tracker in the app, file export (me, about a day; you, 10 minutes per test)
+
+1. `Analytics` class: `track(name, properties)` writes to a local `analytics.db` queue on a
+   background thread, and handles session, visitor and install IDs.
+2. Instrument the 29 events at their places in the app (Home, Gym, the rower and heart classes,
+   Coach, Stroke Coach ...).
+3. `StrokeRecorder`: one row per stroke from the measurement and force curve, plus one
+   workout summary at the end.
+4. Settings → Data → **Export analytics**: writes `events/workouts/strokes.ndjson` into a zip
+   you share to Drive, then load it with the same `bq load` commands as Phase 1.
+5. Tests: event schema matches `tracking-plan.yaml`, the queue survives app restarts, strokes
+   add up to the workout's totals.
+
+Done when: a real row on your S4 shows up in BigQuery with every stroke.
+
+### Phase 3: automatic upload (me, about 2 hours; you, 20 minutes)
+
+1. Collector on Cloud Run (~100 lines): checks a shared ingest token and the schema, then
+   writes to BigQuery with the Storage Write API. It runs as its own service account. Needs
+   billing enabled; usage stays in the free tier.
+2. App: internet permission, Settings → Data → **Send usage data** (off by default),
+   upload in batches after each workout and at app start, retries with backoff.
+3. You deploy with one `gcloud run deploy` command, and enter the URL and token in the app.
+
+Done when: a workout appears in BigQuery within a minute of finishing, with no file to share.
+
+### Phase 4: dbt models (me, 2 to 3 hours)
+
+`dbt-bigquery` with dbt Core, models as in section 5, and tests (`unique`, `not_null`, and
+stroke totals that match the workout totals).
+
+### Phase 5: semantic layer and dashboard (me, 1 to 2 hours)
+
+MetricFlow semantic models and the five metric groups above, `mf query` examples, and one
+Looker Studio dashboard on the marts.
