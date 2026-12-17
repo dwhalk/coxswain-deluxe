@@ -16,7 +16,7 @@ from datetime import datetime, timedelta, timezone
 random.seed(7)
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP = {"app_version": "9.26-diag", "app_build": 117, "os_version": "Android 16", "device_model": "Pixel 9"}
-INSTALL = str(uuid.UUID(int=random.getrandbits(128)))
+USER = str(uuid.UUID(int=random.getrandbits(128)))  # one device, one anonymous user
 
 
 def uid():
@@ -33,7 +33,7 @@ events, workouts, strokes = [], [], []
 def track(session, name, t, props=None, workout_id=None):
     events.append(dict(
         event_id=uid(), event_name=name, event_ts=ts(t), received_ts=ts(t + timedelta(seconds=2)),
-        visitor_id=session["visitor_id"], session_id=session["session_id"], install_id=INSTALL,
+        anonymous_id=USER, session_id=session["session_id"],
         workout_id=workout_id, properties=props or {}, schema_version=1, **APP))
 
 
@@ -66,7 +66,7 @@ def row(session, t, workout_type, name, preset, minutes, spm, watts, segments=1,
         force = curve(power / 2.2)
         rows.append(dict(
             workout_id=workout_id, stroke_number=number, stroke_ts=ts(t + timedelta(seconds=elapsed)),
-            visitor_id=session["visitor_id"], session_id=session["session_id"],
+            anonymous_id=USER, session_id=session["session_id"],
             elapsed_s=round(elapsed, 2), distance_m=round(distance, 1), power_w=power, stroke_rate_spm=rate,
             split_500m_s=round(500 / speed, 1), speed_mps=round(speed, 2), pulse_bpm=pulse,
             stroke_ratio=round(random.uniform(1.8, 2.4), 2), drive_ms=int(period * 1000 / 3),
@@ -80,7 +80,7 @@ def row(session, t, workout_type, name, preset, minutes, spm, watts, segments=1,
     strokes.extend(rows)
     end = t + timedelta(seconds=elapsed)
     summary = dict(
-        workout_id=workout_id, visitor_id=session["visitor_id"], session_id=session["session_id"], install_id=INSTALL,
+        workout_id=workout_id, anonymous_id=USER, session_id=session["session_id"],
         start_ts=ts(t), end_ts=ts(end), workout_type=workout_type, program_name=name, program_preset=preset,
         segment_count=segments, completed=completed, source="s4_usb", duration_s=int(elapsed),
         distance_m=int(distance), strokes=number, energy_kcal=int(sum(r["power_w"] for r in rows) * 60 / spm / 1000 / 4.184 * 4),
@@ -99,7 +99,7 @@ def row(session, t, workout_type, name, preset, minutes, spm, watts, segments=1,
 
 
 def session(start):
-    s = dict(visitor_id=uid(), session_id=uid())
+    s = dict(session_id=uid())
     track(s, "Session Started", start, dict(launch="cold"))
     track(s, "Screen Viewed", start + timedelta(seconds=1), dict(screen="home"))
     return s

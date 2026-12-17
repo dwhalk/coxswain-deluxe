@@ -19,7 +19,7 @@ websites, and on Android it only works on top of Firebase Analytics.
 | **A. Own tracker in the app + own collector** | Cloud Run and BigQuery free tiers | Direct, your schema | Easy, typed table | **Recommended** |
 | B. RudderStack Cloud Free | 250K events/month | Batch sync, every 3 h on Free | Possible as events | Best "real CDP" option |
 | C. PostHog Free | 1M events/month, 1M exported rows/month | Batch export | Possible as events | Choose it if you also want an Amplitude-like UI |
-| D. Segment Free | 1,000 visitors/month | 1 warehouse, 1 sync/day | Possible as events | A new visitor every session uses up the visitor limit fast |
+| D. Segment Free | 1,000 visitors/month | 1 warehouse, 1 sync/day | Possible as events | Fine for one device, but only one sync a day |
 | E. Firebase Analytics (GA4) + BigQuery export | Free | Daily export, GA4's nested schema | Poor fit: 25 parameters per event | Not recommended |
 
 Why **A**:
@@ -73,14 +73,22 @@ Rules for the queue:
 
 ---
 
-## 3. Identity: visitors and sessions
+## 3. Identity: users and sessions
 
-| Field | Rule |
-|---|---|
-| `session_id` | New UUID when the app starts, or when it returns after 30 minutes in the background |
-| `visitor_id` | **Demo rule:** a new UUID with every session, so every session is a new visitor |
-| `install_id` | Kept for the install. Not used for counting now, but it lets you stitch visitors later without changing the history |
-| `workout_id` | New UUID per workout, on every event during the workout and on every stroke |
+No login. The user is the device.
+
+| Level | Field | Rule |
+|---|---|---|
+| User | `anonymous_id` | Anonymous device ID: a random UUID made at the first app start and kept in the app's settings. Not the Android ID or any hardware ID |
+| App session | `session_id` | New UUID on every app open. Coming back within 30 minutes (e.g. after switching to music during a row) counts as the same open |
+| Rowing session | `workout_id` | New UUID per workout, on every event during it and on every stroke |
+
+So: one user → many app sessions → zero or more rowing sessions per app session.
+
+- **Reinstall:** a reinstall makes a new user, unless you restore a backup, which brings the
+  same `anonymous_id` back.
+- **Login later:** add `user_id` to events, and dbt maps `anonymous_id` to `user_id`. Nothing
+  already collected changes.
 
 ---
 
@@ -130,7 +138,7 @@ First metrics to define:
 1. **Volume:** meters rowed, workouts, minutes rowed (per day, week, workout type)
 2. **Intensity:** average watts (per stroke and per workout), average split, average stroke rate
 3. **Quality:** on-target share (strokes in the green), stroke coach score
-4. **Product funnel:** sessions → rower connected → workout started → workout completed
+4. **Product funnel:** app sessions → rower connected → rowing session started → completed
 5. **Reliability:** connection success rate, heart rate drop-outs per workout
 
 Cost: MetricFlow is open source. `mf query` runs locally with dbt Core for free. Serving metrics to
@@ -159,12 +167,12 @@ both).
 6. Run the queries in [`bigquery/002_first_queries.sql`](bigquery/002_first_queries.sql):
    funnel, stats per workout type, watts per stroke, average force curve.
 
-Done when: the funnel query returns 3 sessions, 3 connected, 3 started, 2 completed.
+Done when: the funnel query returns 1 user, 3 app sessions, 3 connected, 3 started and 2 completed.
 
 ### Phase 2: tracker in the app, file export (me, about a day; you, 10 minutes per test)
 
 1. `Analytics` class: `track(name, properties)` writes to a local `analytics.db` queue on a
-   background thread, and handles session, visitor and install IDs.
+   background thread, and handles the user, app session and rowing session IDs.
 2. Instrument the 29 events at their places in the app (Home, Gym, the rower and heart classes,
    Coach, Stroke Coach ...).
 3. `StrokeRecorder`: one row per stroke from the measurement and force curve, plus one

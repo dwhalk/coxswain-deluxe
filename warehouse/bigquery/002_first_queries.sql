@@ -6,8 +6,9 @@ FROM coxswain_raw.events
 GROUP BY day, event_name
 ORDER BY day DESC, events DESC;
 
--- Funnel per session: opened -> rower connected -> workout started -> completed
+-- Funnel per app session: opened -> rower connected -> workout started -> completed
 SELECT
+  COUNT(DISTINCT anonymous_id) AS users,
   COUNT(DISTINCT session_id) AS sessions,
   COUNT(DISTINCT IF(event_name = 'Rower Connected', session_id, NULL)) AS rower_connected,
   COUNT(DISTINCT IF(event_name = 'Workout Started', session_id, NULL)) AS workout_started,
@@ -37,3 +38,12 @@ FROM coxswain_raw.strokes, UNNEST(force_curve) AS f WITH OFFSET i
 WHERE workout_id = (SELECT workout_id FROM coxswain_raw.workouts ORDER BY start_ts DESC LIMIT 1)
 GROUP BY sample
 ORDER BY sample;
+
+-- Users, app sessions and rowing sessions per day
+SELECT DATE(event_ts) AS day,
+  COUNT(DISTINCT anonymous_id) AS users,
+  COUNT(DISTINCT session_id) AS app_sessions,
+  COUNT(DISTINCT workout_id) AS rowing_sessions
+FROM coxswain_raw.events
+GROUP BY day
+ORDER BY day DESC;

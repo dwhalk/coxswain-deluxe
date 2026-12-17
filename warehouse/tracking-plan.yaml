@@ -12,10 +12,9 @@ common:
   event_id: UUID made on the phone, used to drop duplicates
   event_name: name from this file
   event_ts: phone clock, UTC, milliseconds
-  visitor_id: demo rule - a new UUID for every session
-  session_id: UUID per session; a session ends after 30 minutes in the background
-  install_id: UUID kept for the install, so visitors can be stitched later
-  workout_id: UUID of the running workout, null otherwise
+  anonymous_id: the user - anonymous device ID, a UUID made at the first app start and kept
+  session_id: app session - new UUID on every app open (back within 30 minutes counts as the same open)
+  workout_id: rowing session - UUID of the running workout, null otherwise
   app_version / app_build / os_version / device_model: from the phone
 
 events:

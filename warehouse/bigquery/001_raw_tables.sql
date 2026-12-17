@@ -10,10 +10,9 @@ CREATE TABLE IF NOT EXISTS coxswain_raw.events (
   event_name    STRING    NOT NULL OPTIONS(description = "Object Action, Title Case, e.g. 'Rower Connected'"),
   event_ts      TIMESTAMP NOT NULL OPTIONS(description = "When it happened, phone clock, UTC"),
   received_ts   TIMESTAMP          OPTIONS(description = "When the warehouse got it (collector or load time)"),
-  visitor_id    STRING    NOT NULL OPTIONS(description = "Demo rule: a new UUID every session"),
-  session_id    STRING    NOT NULL OPTIONS(description = "UUID per app session (30 min idle ends a session)"),
-  install_id    STRING             OPTIONS(description = "Stable per install, for stitching visitors later"),
-  workout_id    STRING             OPTIONS(description = "Set on events that happen during a workout"),
+  anonymous_id  STRING    NOT NULL OPTIONS(description = "The user: anonymous device ID, a UUID made at first app start"),
+  session_id    STRING    NOT NULL OPTIONS(description = "App session: new on every app open"),
+  workout_id    STRING             OPTIONS(description = "Rowing session: set on events during a workout"),
   properties    JSON               OPTIONS(description = "Event specific properties, see tracking-plan.yaml"),
   app_version   STRING,
   app_build     INT64,
@@ -22,15 +21,14 @@ CREATE TABLE IF NOT EXISTS coxswain_raw.events (
   schema_version INT64             OPTIONS(description = "Version of tracking-plan.yaml the app used")
 )
 PARTITION BY DATE(event_ts)
-CLUSTER BY event_name, session_id
+CLUSTER BY event_name, anonymous_id
 OPTIONS(description = "Raw tracked events from the Coxswain Deluxe app");
 
 -- 2. One row per finished workout: the high level stats.
 CREATE TABLE IF NOT EXISTS coxswain_raw.workouts (
-  workout_id        STRING    NOT NULL,
-  visitor_id        STRING    NOT NULL,
-  session_id        STRING    NOT NULL,
-  install_id        STRING,
+  workout_id        STRING    NOT NULL OPTIONS(description = "Rowing session"),
+  anonymous_id      STRING    NOT NULL,
+  session_id        STRING    NOT NULL OPTIONS(description = "App session the row happened in"),
   start_ts          TIMESTAMP NOT NULL,
   end_ts            TIMESTAMP,
   workout_type      STRING    OPTIONS(description = "just_row | preset | custom | claude | stroke_coach | manual | repeat | challenge"),
@@ -64,7 +62,7 @@ CREATE TABLE IF NOT EXISTS coxswain_raw.strokes (
   workout_id        STRING    NOT NULL,
   stroke_number     INT64     NOT NULL OPTIONS(description = "1, 2, 3 ... within the workout"),
   stroke_ts         TIMESTAMP NOT NULL,
-  visitor_id        STRING    NOT NULL,
+  anonymous_id      STRING    NOT NULL,
   session_id        STRING    NOT NULL,
   elapsed_s         FLOAT64,
   distance_m        FLOAT64   OPTIONS(description = "Total distance when the stroke ended"),
