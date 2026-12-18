@@ -70,6 +70,14 @@ With the sample data, `dbt build` should end with every test passing and `fct_ap
 showing 3 app sessions, 3 with the rower connected, 3 with a workout started and 2 with a
 workout completed.
 
+## Nightly job in Google Cloud
+
+`../dbt_job.sh` deploys this folder as the Cloud Run job `coxswain-dbt` (`Dockerfile`,
+`run_job.sh`, `requirements.txt`) and schedules it once a day. The job runs
+`dbt source freshness` (warnings only) and `dbt build`, with `profiles.yml.example` as its
+profile and the job's service account as its login. MetricFlow is not in the job: metric
+definitions are checked by `dbt build`, and `mf query` is for asking questions by hand.
+
 ## Metrics (MetricFlow)
 
 ```

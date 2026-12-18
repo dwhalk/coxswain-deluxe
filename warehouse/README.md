@@ -230,6 +230,16 @@ Done when: a workout appears in BigQuery within a minute of finishing, with no f
 Done when: `dbt build` passes and `coxswain_marts.fct_app_sessions` shows the same funnel as
 Phase 1 (3 sessions, 3 connected, 3 started, 2 completed).
 
+**Every night in Google Cloud (Cloud Run job).** Once that works by hand, in Cloud Shell:
+```
+bash warehouse/dbt_job.sh <PROJECT_ID> --time 03:17 --time-zone America/New_York --run-now
+```
+It builds `warehouse/dbt` into a Cloud Run job, `coxswain-dbt`, that runs `dbt build`. Cloud
+Scheduler starts it once a day. The job runs as the service account `coxswain-dbt`, which can
+read `coxswain_raw`, write `coxswain_staging` and `coxswain_marts`, and run queries. It has no
+other access and uses no key file. Cost at this size: cents a month, mostly inside the free tier.
+Run the script again after changing the models; it rebuilds the job.
+
 ### Phase 5: semantic layer and dashboard (semantic layer built; dashboard next)
 
 MetricFlow semantic models on fct_workouts, fct_strokes and fct_app_sessions with the five
