@@ -179,18 +179,26 @@ The same by hand:
 
 Done when: the funnel query returns 1 user, 3 app sessions, 3 connected, 3 started and 2 completed.
 
-### Phase 2: tracker in the app, file export (me, about a day; you, 10 minutes per test)
+### Phase 2: tracker in the app, file export (built in 9.27; you, 10 minutes per test)
 
-1. `Analytics` class: `track(name, properties)` writes to a local `analytics.db` queue on a
-   background thread, and handles the user, app session and rowing session IDs.
-2. Instrument the 29 events at their places in the app (Home, Gym, the rower and heart classes,
-   Coach, Stroke Coach ...).
-3. `StrokeRecorder`: one row per stroke from the measurement and force curve, plus one
-   workout summary at the end.
-4. Settings → Data → **Export analytics**: writes `events/workouts/strokes.ndjson` into a zip
-   you share to Drive, then load it with the same `bq load` commands as Phase 1.
-5. Tests: event schema matches `tracking-plan.yaml`, the queue survives app restarts, strokes
-   add up to the workout's totals.
+Built: `app/src/main/java/svenmeier/coxswain/analytics/`. `Analytics` handles the user, app
+session and rowing session IDs and queues rows in a local `analytics.db`. The 29 events are
+tracked where they happen, and `RowRecorder` writes one row per stroke plus one workout summary.
+Tests (`AnalyticsTest`) check every row against `tracking-plan.yaml` and
+`001_raw_tables.sql`. A real export from the test also passes the collector's validation.
+
+To load a row from your S4:
+
+1. Row, then open Settings → Data → **Export analytics data** and save the zip to Drive.
+2. In Cloud Shell, upload the zip (⋮ menu → Upload), then:
+   ```
+   unzip -o coxswain-analytics-*.zip -d export
+   for t in events workouts strokes; do
+     bq load --source_format=NEWLINE_DELIMITED_JSON coxswain_raw.$t export/$t.ndjson
+   done
+   ```
+3. Each export holds only rows not exported before, so loading every zip once never doubles
+   anything. dbt drops duplicates anyway.
 
 Done when: a real row on your S4 shows up in BigQuery with every stroke.
 

@@ -128,7 +128,7 @@ track(s, "Session Ended", end + timedelta(minutes=1), dict(duration_s=int((end -
 # 3. Top rows, then stroke coach, stopped early
 day3 = day + timedelta(days=4)
 s = session(day3)
-track(s, "Top Rows Viewed", day3 + timedelta(seconds=10), dict(rows_shown=10))
+track(s, "Top Rows Viewed", day3 + timedelta(seconds=10), dict())
 track(s, "Rower Connected", day3 + timedelta(seconds=40), dict(connection="usb", device="WaterRower S4"))
 track(s, "Rower Connection Lost", day3 + timedelta(seconds=55), dict(connection="usb"))
 track(s, "Rower Connected", day3 + timedelta(seconds=70), dict(connection="usb", device="WaterRower S4"))
