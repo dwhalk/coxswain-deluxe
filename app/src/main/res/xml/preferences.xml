@@ -272,6 +272,12 @@
             android:summary="@string/preference_restore_undo_summary"
             />
 
+        <Preference
+            android:key="@string/preference_analytics_export"
+            android:title="@string/preference_analytics_export_title"
+            android:summary="@string/preference_analytics_export_summary"
+            />
+
     </PreferenceCategory>
 
     <PreferenceCategory

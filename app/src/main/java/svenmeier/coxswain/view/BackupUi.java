@@ -42,6 +42,8 @@ public class BackupUi {
 
 	private AlertDialog progress;
 
+	private boolean undoing;
+
 	public BackupUi(Activity activity) {
 		this.activity = activity;
 		this.gym = Gym.instance(activity);
@@ -70,6 +72,59 @@ public class BackupUi {
 		return intent;
 	}
 
+	/**
+	 * Request for the file to export analytics data to.
+	 */
+	public static Intent analyticsRequest() {
+		Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+		intent.addCategory(Intent.CATEGORY_OPENABLE);
+		intent.setType(MIME);
+		String date = new SimpleDateFormat("yyyy-MM-dd-HHmm", Locale.US).format(new Date());
+		intent.putExtra(Intent.EXTRA_TITLE, "coxswain-analytics-" + date + ".zip");
+		return intent;
+	}
+
+	public void exportAnalytics(final Uri uri) {
+		showProgress(R.string.analytics_export_running);
+
+		new Thread(new Runnable() {
+			@Override
+			public void run() {
+				try {
+					OutputStream out = activity.getContentResolver().openOutputStream(uri, "w");
+					if (out == null) {
+						throw new IOException("no stream");
+					}
+					final svenmeier.coxswain.analytics.AnalyticsExport.Result result;
+					try {
+						result = new svenmeier.coxswain.analytics.AnalyticsExport(svenmeier.coxswain.analytics.Analytics.get(activity)).write(out);
+					} finally {
+						out.close();
+					}
+					Diagnostics.log("analytics export " + result.total() + " rows");
+
+					post(new Runnable() {
+						@Override
+						public void run() {
+							message(R.string.analytics_export_title, activity.getString(R.string.analytics_export_finished,
+									result.count(svenmeier.coxswain.analytics.AnalyticsQueue.EVENTS),
+									result.count(svenmeier.coxswain.analytics.AnalyticsQueue.WORKOUTS),
+									result.count(svenmeier.coxswain.analytics.AnalyticsQueue.STROKES)), null);
+						}
+					});
+				} catch (final Exception ex) {
+					Diagnostics.log("analytics export failed", ex);
+					post(new Runnable() {
+						@Override
+						public void run() {
+							message(R.string.analytics_export_title, activity.getString(R.string.analytics_export_failed, reason(ex)), null);
+						}
+					});
+				}
+			}
+		}).start();
+	}
+
 	public boolean checkIdle() {
 		if (gym.isBusy()) {
 			Toast.makeText(activity, R.string.backup_busy, Toast.LENGTH_LONG).show();
@@ -96,6 +151,7 @@ public class BackupUi {
 						out.close();
 					}
 					Diagnostics.log("backup " + info.workouts + " workouts, " + info.programs + " programs");
+					svenmeier.coxswain.analytics.Analytics.get(activity).track("Backup Created", svenmeier.coxswain.analytics.Analytics.props("workouts", info.workouts, "programs", info.programs));
 
 					post(new Runnable() {
 						@Override
@@ -130,6 +186,7 @@ public class BackupUi {
 	}
 
 	public void undo() {
+		undoing = true;
 		final File safety = Backup.safety(activity);
 		if (!safety.exists()) {
 			Toast.makeText(activity, R.string.restore_undo_none, Toast.LENGTH_LONG).show();
@@ -233,6 +290,8 @@ public class BackupUi {
 								failed(ex);
 								return;
 							}
+							svenmeier.coxswain.analytics.Analytics.get(activity).track("Backup Restored", svenmeier.coxswain.analytics.Analytics.props(
+									"workouts", restore.info.workouts, "programs", restore.info.programs, "undo", undoing));
 
 							message(R.string.restore_title, activity.getString(R.string.restore_finished, restore.info.workouts, restore.info.programs), new Runnable() {
 								@Override

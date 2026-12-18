@@ -87,6 +87,8 @@ public class Coxswain extends Application {
 
 		registerActivityLifecycleCallbacks(new LifecycleLog());
 
+		svenmeier.coxswain.analytics.Analytics.install(this);
+
 		gym = Gym.instance(this);
 		Diagnostics.log("gym created");
 

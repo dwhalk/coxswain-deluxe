@@ -56,7 +56,11 @@ public class Backup {
 	 * Settings that belong to this device and are kept as they are.
 	 */
 	private static final Set<String> KEEP = new HashSet<>(Arrays.asList(
-			"preference_data_external"
+			"preference_data_external",
+			// the app session belongs to this phone, the anonymous user comes with the backup
+			"analytics_session_id",
+			"analytics_session_start",
+			"analytics_last_active"
 	));
 
 	/**

@@ -748,4 +748,10 @@
     <string name="restore_invalid">dies ist keine Coxswain-Deluxe-Sicherung</string>
     <string name="restore_newer">die Sicherung stammt von einer neueren Version der App, bitte zuerst aktualisieren</string>
     <string name="restore_undo_none">Es gibt keine Wiederherstellung zum Rückgängigmachen</string>
+    <string name="preference_analytics_export_title">Analysedaten exportieren</string>
+    <string name="preference_analytics_export_summary">Die noch nicht exportierten Nutzungs- und Schlagdaten als Dateien für BigQuery speichern</string>
+    <string name="analytics_export_title">Analyse</string>
+    <string name="analytics_export_running">Exportiere…</string>
+    <string name="analytics_export_finished">%1$d Ereignisse, %2$d Einheiten und %3$d Schläge exportiert.</string>
+    <string name="analytics_export_failed">Export fehlgeschlagen: %1$s</string>
 </resources>

@@ -276,16 +276,16 @@ public class BindingView extends LinearLayout {
     /**
      * Stroke rate counts as on target within this many strokes per minute.
      */
-    static final int STROKE_RATE_TOLERANCE = 1;
+    public static final int STROKE_RATE_TOLERANCE = 1;
 
     /**
      * The split counts as on target within this many seconds.
      */
-    static final int SPLIT_TOLERANCE = 2;
+    public static final int SPLIT_TOLERANCE = 2;
 
-    static final int PULSE_TOLERANCE = 3;
+    public static final int PULSE_TOLERANCE = 3;
 
-    static final int POWER_TOLERANCE_PERCENT = 5;
+    public static final int POWER_TOLERANCE_PERCENT = 5;
 
     /**
      * Judge a value against its target.

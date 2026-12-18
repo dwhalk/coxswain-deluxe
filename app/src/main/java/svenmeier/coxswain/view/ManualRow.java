@@ -359,6 +359,7 @@ public class ManualRow {
 				boolean ok = true;
 				try {
 					gym.mergeWorkout(workout);
+					svenmeier.coxswain.analytics.Analytics.get(activity).manualRow(workout, program.name.get());
 					Diagnostics.log("manual row saved: " + program.name.get() + ", " + workout.distance.get() + " m, " + workout.duration.get() + " s");
 				} catch (Exception ex) {
 					Diagnostics.log("manual row failed", ex);

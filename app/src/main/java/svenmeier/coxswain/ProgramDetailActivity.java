@@ -65,6 +65,12 @@ public class ProgramDetailActivity extends AbstractActivity {
 		setContentView(R.layout.layout_program_detail);
 		setTitle("");
 
+		if (savedInstanceState == null) {
+			svenmeier.coxswain.analytics.Analytics.get(this).track("Program Viewed", svenmeier.coxswain.analytics.Analytics.props(
+					"program_name", program.name.get(),
+					"program_type", program.preset.get() != null ? "preset" : (new svenmeier.coxswain.coach.Coach(this).getPlanProgramIds().contains(propoid.db.aspect.Row.getID(program)) ? "claude" : "custom")));
+		}
+
 		Presets.Preset preset = Presets.get(program.preset.get());
 
 		((TextView) findViewById(R.id.detail_category)).setText(Ui.category(this, program));

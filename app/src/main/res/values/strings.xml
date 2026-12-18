@@ -857,4 +857,11 @@
     <string name="restore_invalid">this is not a Coxswain Deluxe backup</string>
     <string name="restore_newer">the backup comes from a newer version of the app, please update first</string>
     <string name="restore_undo_none">There is no restore to undo</string>
+    <string name="preference_analytics_export" translatable="false">preference_analytics_export</string>
+    <string name="preference_analytics_export_title">Export analytics data</string>
+    <string name="preference_analytics_export_summary">Save the usage and stroke by stroke data not exported yet, as files for BigQuery</string>
+    <string name="analytics_export_title">Analytics</string>
+    <string name="analytics_export_running">Exporting…</string>
+    <string name="analytics_export_finished">Exported %1$d events, %2$d workouts and %3$d strokes.</string>
+    <string name="analytics_export_failed">Export failed: %1$s</string>
 </resources>

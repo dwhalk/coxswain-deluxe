@@ -540,6 +540,7 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 			@Override
 			public void onPulse(int pulse) {
 				monitorPulse = pulse;
+				svenmeier.coxswain.analytics.Analytics.get(getActivity() == null ? gym.getContext() : getActivity()).onPulse("bluetooth", pulse);
 				updateHeart();
 			}
 		});
@@ -803,6 +804,7 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 			return;
 		}
 
+		svenmeier.coxswain.analytics.Analytics.get(getActivity()).track("Just Row Started");
 		startActivity(CountdownActivity.createIntent(getActivity(), gym.getFreeRow(), null));
 	}
 
@@ -830,6 +832,7 @@ public class HomeFragment extends Fragment implements Gym.Listener {
 				@Override
 				public void run() {
 					propoid.util.content.Preference.getInt(getActivity(), R.string.preference_stroke_coach_block).set(block);
+					svenmeier.coxswain.analytics.Analytics.get(getActivity()).track("Stroke Coach Started", svenmeier.coxswain.analytics.Analytics.props("block_strokes", block));
 					startActivity(CountdownActivity.createIntent(getActivity(), gym.getStrokeCoach(), null));
 				}
 			}, false);

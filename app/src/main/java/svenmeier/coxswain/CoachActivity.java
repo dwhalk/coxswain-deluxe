@@ -344,6 +344,13 @@ public class CoachActivity extends AbstractActivity {
 				boolean ok = true;
 				try {
 					coach.apply(gym, plan);
+					int segments = 0;
+					for (Coach.Session session : plan.sessions) {
+						if (session.program != null) {
+							segments += session.program.getSegmentsCount();
+						}
+					}
+					svenmeier.coxswain.analytics.Analytics.get(CoachActivity.this).track("Claude Program Imported", svenmeier.coxswain.analytics.Analytics.props("programs", plan.sessions.size(), "segments", segments));
 				} catch (Exception ex) {
 					Diagnostics.log("coach plan import failed", ex);
 					ok = false;

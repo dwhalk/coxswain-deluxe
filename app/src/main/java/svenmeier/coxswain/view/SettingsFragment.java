@@ -116,6 +116,14 @@ public class SettingsFragment extends PreferenceFragmentCompat {
             }
         });
 
+        findPreference(getString(R.string.preference_analytics_export)).setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+            @Override
+            public boolean onPreferenceClick(Preference preference) {
+                startActivityForResult(BackupUi.analyticsRequest(), REQUEST_ANALYTICS);
+                return true;
+            }
+        });
+
         findPreference(getString(R.string.preference_restore_undo)).setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
             @Override
             public boolean onPreferenceClick(Preference preference) {
@@ -172,6 +180,8 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 
     private static final int REQUEST_RESTORE = 1001;
 
+    private static final int REQUEST_ANALYTICS = 1002;
+
     private void exportLog() {
         int toast;
 
@@ -221,9 +231,11 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent intent) {
-        if (requestCode == REQUEST_BACKUP || requestCode == REQUEST_RESTORE) {
+        if (requestCode == REQUEST_BACKUP || requestCode == REQUEST_RESTORE || requestCode == REQUEST_ANALYTICS) {
             if (resultCode == android.app.Activity.RESULT_OK && intent != null && intent.getData() != null) {
-                if (requestCode == REQUEST_BACKUP) {
+                if (requestCode == REQUEST_ANALYTICS) {
+                    new BackupUi(getActivity()).exportAnalytics(intent.getData());
+                } else if (requestCode == REQUEST_BACKUP) {
                     new BackupUi(getActivity()).backup(intent.getData());
                 } else {
                     new BackupUi(getActivity()).restore(intent.getData());

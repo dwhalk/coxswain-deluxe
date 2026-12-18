@@ -366,6 +366,7 @@ public class Gym {
         if (current != null) {
             Export.start(context, current);
         }
+        stopRecording();
 
         if (program != null) {
             this.pace = null;
@@ -381,8 +382,12 @@ public class Gym {
 
     public void select(Program program) {
         Diagnostics.log("select " + (program == null ? null : program.name.get()));
+        stopRecording();
         this.pace = null;
+        this.paceMode = null;
         this.program = program;
+
+        trackSelected();
 
         this.measurement = new Measurement();
         this.current = null;
@@ -401,8 +406,12 @@ public class Gym {
             return;
         }
 
+        stopRecording();
         this.pace = pace;
+        this.paceMode = "repeat";
         this.program = program;
+
+        trackSelected();
 
         this.measurement = new Measurement();
         this.current = null;
@@ -412,8 +421,12 @@ public class Gym {
     }
 
     public void challenge(Workout pace) {
+        stopRecording();
         this.pace = pace;
+        this.paceMode = "challenge";
         this.program = Program.meters(context.getString(R.string.action_challenge), pace.distance.get(), Difficulty.NONE);
+
+        trackSelected();
 
         this.measurement = new Measurement();
         this.current = null;
@@ -433,6 +446,10 @@ public class Gym {
         this.measurement = measurement;
 
         sumPower(measurement);
+
+        if (measurement.getPulse() > 0) {
+            svenmeier.coxswain.analytics.Analytics.get(context).onPulse(heartSource(), measurement.getPulse());
+        }
 
         svenmeier.coxswain.gym.StrokeCoach coach = svenmeier.coxswain.gym.StrokeCoach.get();
         if (coach != null) {
@@ -472,6 +489,14 @@ public class Gym {
 
             svenmeier.coxswain.gym.StrokeCoach.set(isStrokeCoach(program) ? new svenmeier.coxswain.gym.StrokeCoach(getStrokeCoachBlock()) : null);
 
+            try {
+                recorder = svenmeier.coxswain.analytics.Analytics.get(context).startWorkout(rowInfo());
+                recorder.segmentStarted(0, progress.segment, measurement);
+            } catch (RuntimeException ex) {
+                Diagnostics.log("analytics start failed", ex);
+                recorder = null;
+            }
+
             fireChanged(current);
 
             event = Event.PROGRAM_START;
@@ -485,6 +510,8 @@ public class Gym {
 
             return Event.REJECTED;
         }
+
+        record(measurement);
 
         seconds = (current.duration.get() - seconds);
         if (seconds > 0) {
@@ -505,9 +532,20 @@ public class Gym {
 
                 progress = null;
 
+                if (recorder != null) {
+                    recorder.segmentCompleted(measurement);
+                    recorder.stop(current, true, getAveragePower());
+                    recorder = null;
+                }
+
                 event = Event.PROGRAM_FINISHED;
             } else {
                 progress = new Progress(next, measurement);
+
+                if (recorder != null) {
+                    recorder.segmentCompleted(measurement);
+                    recorder.segmentStarted(program.getSegments().indexOf(next), next, measurement);
+                }
 
                 event = Event.SEGMENT_CHANGED;
             }
@@ -556,6 +594,12 @@ public class Gym {
         Diagnostics.log("connection " + name + (connecting ? " (connecting)" : ""));
         this.connection = name;
         this.connecting = connecting;
+
+        try {
+            svenmeier.coxswain.analytics.Analytics.get(context).onRowerConnection(name, connecting, connectionType);
+        } catch (RuntimeException ex) {
+            Diagnostics.log("analytics connection failed", ex);
+        }
 
         fireChanged(CONNECTION);
     }
@@ -621,8 +665,12 @@ public class Gym {
      */
     public void race(Program program, Workout best) {
         Diagnostics.log("race " + (program == null ? null : program.name.get()));
+        stopRecording();
         this.pace = best;
+        this.paceMode = best == null ? null : "repeat";
         this.program = program;
+
+        trackSelected();
 
         this.measurement = new Measurement();
         this.current = null;
@@ -654,6 +702,10 @@ public class Gym {
         return powerDuration == 0 ? 0 : (int) (powerSum / powerDuration);
     }
 
+    public Context getContext() {
+        return context;
+    }
+
     public Measurement getMeasurement() {
         return measurement;
     }
@@ -661,6 +713,7 @@ public class Gym {
     public Program newProgram() {
         Program program = new Program(context.getString(R.string.program_name_new));
         mergeProgram(program);
+        svenmeier.coxswain.analytics.Analytics.get(context).track("Program Created", svenmeier.coxswain.analytics.Analytics.props("program_type", "custom", "segment_count", program.getSegmentsCount()));
         return program;
     }
 
@@ -680,6 +733,7 @@ public class Gym {
                 repository.merge(duplicate);
             }
         });
+        svenmeier.coxswain.analytics.Analytics.get(context).track("Program Created", svenmeier.coxswain.analytics.Analytics.props("program_type", "duplicate", "segment_count", duplicate.getSegmentsCount()));
         return duplicate;
     }
 
@@ -893,7 +947,14 @@ public class Gym {
 
             Backup.swap(repository, staged);
 
-            Backup.restorePreferences(context, restore);
+            svenmeier.coxswain.analytics.Analytics analytics = svenmeier.coxswain.analytics.Analytics.get(context);
+            analytics.muteSettings(true);
+            try {
+                Backup.restorePreferences(context, restore);
+            } finally {
+                analytics.muteSettings(false);
+            }
+            analytics.reloadIdentity();
 
             initializeLogged();
         }
@@ -903,6 +964,120 @@ public class Gym {
     }
 
     private final Object backupLock = new Object();
+
+    /**
+     * How the rower is connected: usb, bluetooth or mock.
+     */
+    public String connectionType = "usb";
+
+    /**
+     * How the pace boat was chosen: repeat, challenge or {@code null}.
+     */
+    private String paceMode;
+
+    private svenmeier.coxswain.analytics.RowRecorder recorder;
+
+    private void record(Measurement measurement) {
+        if (recorder == null) {
+            return;
+        }
+        try {
+            svenmeier.coxswain.rower.ForceCurve forces = svenmeier.coxswain.rower.ForceCurve.get();
+            float[][] curves = forces == null ? null : forces.getCurves();
+            recorder.onMeasured(measurement, progress == null ? null : progress.segment,
+                    svenmeier.coxswain.gym.StrokeCoach.get(),
+                    curves == null || curves.length == 0 ? null : curves[0],
+                    forces == null ? -1 : forces.getCount());
+        } catch (RuntimeException ex) {
+            Diagnostics.log("analytics stroke failed", ex);
+        }
+    }
+
+    private void stopRecording() {
+        if (recorder != null) {
+            try {
+                recorder.stop(current, progress == null, getAveragePower());
+            } catch (RuntimeException ex) {
+                Diagnostics.log("analytics stop failed", ex);
+            }
+            recorder = null;
+        }
+    }
+
+    /**
+     * What kind of workout the selected program makes.
+     */
+    String workoutType() {
+        if (program == null) {
+            return null;
+        }
+        if (paceMode != null) {
+            return paceMode;
+        }
+        String preset = program.preset.get();
+        if (Presets.FREE_ROW.equals(preset)) {
+            return "just_row";
+        } else if (Presets.STROKE_COACH.equals(preset)) {
+            return "stroke_coach";
+        } else if (preset != null) {
+            return "preset";
+        }
+        try {
+            if (propoid.db.aspect.Row.getID(program) != propoid.db.aspect.Row.TRANSIENT
+                    && new svenmeier.coxswain.coach.Coach(context).getPlanProgramIds().contains(propoid.db.aspect.Row.getID(program))) {
+                return "claude";
+            }
+        } catch (RuntimeException ignore) {
+        }
+        return "custom";
+    }
+
+    private svenmeier.coxswain.analytics.RowRecorder.Info rowInfo() {
+        svenmeier.coxswain.analytics.RowRecorder.Info info = new svenmeier.coxswain.analytics.RowRecorder.Info();
+        info.workoutType = workoutType();
+        info.programName = program.name.get();
+        info.programPreset = program.preset.get();
+        info.segmentCount = program.getSegmentsCount();
+        info.openEnded = program.isOpen();
+        info.source = "bluetooth".equals(connectionType) ? "bluetooth" : ("mock".equals(connectionType) ? "mock" : "s4_usb");
+        return info;
+    }
+
+    private void trackSelected() {
+        if (program == null) {
+            return;
+        }
+        try {
+            String type = workoutType();
+            String programType = "preset".equals(type) || "just_row".equals(type) || "stroke_coach".equals(type) ? "preset" : ("claude".equals(type) ? "claude" : "custom");
+            svenmeier.coxswain.analytics.Analytics analytics = svenmeier.coxswain.analytics.Analytics.get(context);
+            if (paceMode != null) {
+                analytics.track("Workout Repeated", svenmeier.coxswain.analytics.Analytics.props("program_name", program.name.get(), "mode", paceMode));
+            }
+            analytics.track("Program Selected", svenmeier.coxswain.analytics.Analytics.props(
+                    "program_name", program.name.get(),
+                    "program_type", programType,
+                    "program_preset", program.preset.get(),
+                    "segment_count", program.getSegmentsCount()));
+        } catch (RuntimeException ex) {
+            Diagnostics.log("analytics select failed", ex);
+        }
+    }
+
+    /**
+     * Where the pulse comes from, as named in the tracking plan.
+     */
+    private String heartSource() {
+        String sensor = Preference.getString(context, R.string.preference_hardware_heart_sensor).get();
+        if (sensor == null || sensor.endsWith(".Heart")) {
+            return "rower";
+        } else if (sensor.contains("Bluetooth")) {
+            return "bluetooth";
+        } else if (sensor.contains("Ant")) {
+            return "ant";
+        }
+        return "sensors";
+    }
 
     /**
      * Get the singelton Gym - has to be called on the main thread.

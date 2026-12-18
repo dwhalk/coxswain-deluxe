@@ -159,6 +159,11 @@ public class MainActivity extends AbstractActivity {
         Diagnostics.log("show tab " + getResources().getResourceEntryName(id));
         this.tab = id;
 
+        svenmeier.coxswain.analytics.Analytics.get(this).screen(svenmeier.coxswain.analytics.Screens.ofTab(id));
+        if (id == R.id.nav_history) {
+            svenmeier.coxswain.analytics.Analytics.get(this).track("Workout History Viewed");
+        }
+
         FragmentManager manager = getSupportFragmentManager();
         FragmentTransaction transaction = manager.beginTransaction();
         for (int other : TABS) {
