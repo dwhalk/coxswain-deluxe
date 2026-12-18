@@ -100,7 +100,7 @@ DDL: [`bigquery/001_raw_tables.sql`](bigquery/001_raw_tables.sql)
 
 | Table | Grain | Partition / cluster | Size per 30-min row |
 |---|---|---|---|
-| `events` | one tracked action | day of `event_ts` / `event_name`, `session_id` | ~30 rows |
+| `events` | one tracked action | day of `event_ts` / `event_name`, `anonymous_id` | ~30 rows |
 | `workouts` | one finished workout | day of `start_ts` / `workout_type` | 1 row |
 | `strokes` | one stroke | day of `stroke_ts` / `workout_id` | ~700 rows, ~0.5 MB |
 
