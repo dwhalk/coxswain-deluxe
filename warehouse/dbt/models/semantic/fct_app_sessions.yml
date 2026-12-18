@@ -1,0 +1,133 @@
+version: 2
+
+models:
+  - name: fct_app_sessions
+    description: >
+      One row per app session (session_id = one app open; back within 30 minutes counts as
+      the same open): funnel flags, connection counts and the meters rowed in it.
+    semantic_model: true
+    agg_time_dimension: session_date
+    columns:
+      - name: session_id
+        description: App session. Primary key.
+        entity:
+          type: primary
+          name: app_session
+        data_tests: [unique, not_null]
+      - name: anonymous_id
+        description: The user (anonymous device ID).
+        entity:
+          type: foreign
+          name: user
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_users')
+                field: anonymous_id
+      - name: started_at
+        description: First event of the session, UTC.
+      - name: ended_at
+        description: Last event of the session, UTC.
+      - name: session_date
+        description: Day of started_at in var('reporting_timezone').
+        granularity: day
+        dimension:
+          type: time
+          label: Session date
+      - name: duration_s
+        description: Seconds from first to last event.
+      - name: event_count
+        description: Events in the session.
+      - name: rower_connected
+        description: A rower connected in the session.
+        dimension:
+          type: categorical
+          label: Rower connected
+      - name: heart_connected
+        description: A heart rate sensor connected in the session.
+        dimension:
+          type: categorical
+          label: Heart rate connected
+      - name: workout_started
+        description: A workout started in the session.
+      - name: workout_completed
+        description: A workout was completed in the session.
+      - name: rowing_sessions
+        description: Distinct workouts seen on the session's events.
+      - name: workouts_started
+        description: Workouts started.
+      - name: workouts_completed
+        description: Workouts completed.
+      - name: workouts_stopped
+        description: Workouts stopped early.
+      - name: rower_connections
+        description: Rower Connected events.
+      - name: rower_connection_failures
+        description: Rower Connection Failed events.
+      - name: rower_connection_losses
+        description: Rower Connection Lost events.
+      - name: heart_connections
+        description: Heart Rate Connected events.
+      - name: heart_connection_losses
+        description: Heart Rate Connection Lost events.
+      - name: first_screen
+        description: First screen viewed.
+        dimension:
+          type: categorical
+          label: First screen
+      - name: launch
+        description: cold | warm.
+        dimension:
+          type: categorical
+          label: Launch
+      - name: app_version
+        description: App version at the start of the session.
+        dimension:
+          type: categorical
+          name: session_app_version
+          label: App version (session)
+      - name: meters_rowed
+        description: Meters rowed in the session's finished workouts.
+      - name: minutes_rowed
+        description: Minutes rowed in the session's finished workouts.
+
+    metrics:
+      # 4. Product funnel
+      - name: app_sessions
+        label: App sessions
+        description: App opens.
+        type: simple
+        agg: count
+        expr: session_id
+      - name: sessions_with_rower_connected
+        label: Sessions with rower connected
+        description: App sessions in which the rower connected.
+        type: simple
+        agg: sum
+        expr: "case when rower_connected then 1 else 0 end"
+      - name: sessions_with_workout_started
+        label: Sessions with a workout started
+        description: App sessions in which a workout started.
+        type: simple
+        agg: sum
+        expr: "case when workout_started then 1 else 0 end"
+      - name: sessions_with_workout_completed
+        label: Sessions with a workout completed
+        description: App sessions in which a workout was completed.
+        type: simple
+        agg: sum
+        expr: "case when workout_completed then 1 else 0 end"
+      # 5. Reliability inputs
+      - name: rower_connection_successes
+        label: Rower connections
+        description: Rower Connected events.
+        type: simple
+        agg: sum
+        expr: rower_connections
+      - name: rower_connection_attempts
+        label: Rower connection attempts
+        description: Rower Connected plus Rower Connection Failed events.
+        type: simple
+        agg: sum
+        expr: rower_connections + rower_connection_failures

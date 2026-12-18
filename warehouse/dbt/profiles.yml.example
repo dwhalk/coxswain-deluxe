@@ -1,0 +1,22 @@
+# Copy to ~/.dbt/profiles.yml (or keep it next to dbt_project.yml as profiles.yml,
+# which is git-ignored). No secrets here: oauth uses your gcloud login.
+#
+#   gcloud auth application-default login
+#   export COXSWAIN_GCP_PROJECT=your-project-id
+coxswain:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('COXSWAIN_GCP_PROJECT') }}"
+      # Default dataset. Models write to coxswain_staging / coxswain_marts exactly
+      # (see macros/generate_schema_name.sql).
+      dataset: coxswain_staging
+      location: US
+      threads: 4
+      priority: interactive
+      job_execution_timeout_seconds: 300
+      job_retries: 1
+      # Safety net for the free tier: no single query may bill more than 1 GB.
+      maximum_bytes_billed: 1000000000

@@ -123,17 +123,21 @@ calorie calculation uses weight, but only the result (`energy_kcal`) is sent.
 
 ---
 
-## 5. dbt and the semantic layer (later)
+## 5. dbt and the semantic layer
+
+Built: [`dbt/`](dbt/) (dbt Core 1.12 + dbt-bigquery, setup and commands in
+[`dbt/README.md`](dbt/README.md)).
 
 ```
 warehouse/dbt/
-  models/staging/      stg_events (deduped by event_id), stg_workouts, stg_strokes
-  models/intermediate/ int_sessions (first/last event, connected?, rowed?)
-  models/marts/        fct_workouts, fct_strokes, fct_sessions, dim_programs, fct_daily_rowing
-  models/semantic/     semantic models + metrics (MetricFlow)
+  models/staging/      stg_events (deduped by event_id), stg_workouts, stg_strokes   -> coxswain_staging (views)
+  models/intermediate/ int_app_sessions (one row per app open: connected? rowed?)    -> coxswain_staging (views)
+  models/marts/        dim_users, dim_programs, fct_app_sessions, fct_workouts,
+                       fct_strokes, fct_events, fct_daily_rowing                     -> coxswain_marts (tables)
+  models/semantic/     semantic models + metrics (MetricFlow), metricflow_time_spine
 ```
 
-First metrics to define:
+Metrics (defined in `dbt/models/semantic/`):
 
 1. **Volume:** meters rowed, workouts, minutes rowed (per day, week, workout type)
 2. **Intensity:** average watts (per stroke and per workout), average split, average stroke rate
@@ -207,12 +211,22 @@ Done when: a real row on your S4 shows up in BigQuery with every stroke.
 
 Done when: a workout appears in BigQuery within a minute of finishing, with no file to share.
 
-### Phase 4: dbt models (me, 2 to 3 hours)
+### Phase 4: dbt models (built; you, about 15 minutes)
 
-`dbt-bigquery` with dbt Core, models as in section 5, and tests (`unique`, `not_null`, and
-stroke totals that match the workout totals).
+`dbt-bigquery` with dbt Core, models as in section 5, and tests (`unique`, `not_null`,
+`accepted_values`, `relationships`, and stroke totals that match the workout totals).
 
-### Phase 5: semantic layer and dashboard (me, 1 to 2 hours)
+1. Install and set up the profile: [`dbt/README.md`](dbt/README.md#setup-once-about-10-minutes)
+2. `cd warehouse/dbt && dbt build`
 
-MetricFlow semantic models and the five metric groups above, `mf query` examples, and one
-Looker Studio dashboard on the marts.
+Done when: `dbt build` passes and `coxswain_marts.fct_app_sessions` shows the same funnel as
+Phase 1 (3 sessions, 3 connected, 3 started, 2 completed).
+
+### Phase 5: semantic layer and dashboard (semantic layer built; dashboard next)
+
+MetricFlow semantic models on fct_workouts, fct_strokes and fct_app_sessions with the five
+metric groups above (list and `mf query` examples in [`dbt/README.md`](dbt/README.md#metrics-metricflow)).
+Still to do: one Looker Studio dashboard on the marts.
+
+Done when: `mf validate-configs` passes and
+`mf query --metrics meters_rowed,workouts --group-by metric_time__week` returns rows.

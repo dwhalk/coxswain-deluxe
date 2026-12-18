@@ -1,0 +1,259 @@
+version: 2
+
+models:
+  - name: stg_events
+    description: >
+      Raw events with duplicates removed: one row per event_id, keeping the copy the warehouse
+      received first. Commonly used properties are extracted from the JSON into typed columns;
+      the full JSON stays in `properties`.
+    columns:
+      - name: event_id
+        description: Event UUID made on the phone. Primary key.
+        data_tests: [unique, not_null]
+      - name: event_name
+        description: One of the 29 events in warehouse/tracking-plan.yaml.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: &event_names
+                  - Session Started
+                  - Session Ended
+                  - Screen Viewed
+                  - Top Rows Viewed
+                  - Workout History Viewed
+                  - Rower Connected
+                  - Rower Connection Failed
+                  - Rower Connection Lost
+                  - Heart Rate Connected
+                  - Heart Rate Connection Lost
+                  - Just Row Started
+                  - Program Viewed
+                  - Program Selected
+                  - Claude Program Imported
+                  - Program Created
+                  - Stroke Coach Started
+                  - Manual Row Logged
+                  - Workout Repeated
+                  - Workout Started
+                  - Segment Started
+                  - Segment Completed
+                  - Stroke Coach Calibrated
+                  - Stroke Coach Block Completed
+                  - Workout Completed
+                  - Workout Stopped
+                  - Workout Exported
+                  - Backup Created
+                  - Backup Restored
+                  - Setting Changed
+      - name: event_ts
+        description: When it happened, phone clock, UTC.
+        data_tests: [not_null]
+      - name: received_ts
+        description: When the warehouse got the first copy.
+      - name: anonymous_id
+        description: The user (anonymous device ID).
+        data_tests: [not_null]
+      - name: session_id
+        description: App session.
+        data_tests: [not_null]
+      - name: workout_id
+        description: Rowing session, set on events during a workout.
+      - name: workout_type
+        description: From properties.workout_type (Workout Started / Completed / Stopped).
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: &workout_types [just_row, preset, custom, claude, stroke_coach, manual, repeat, challenge]
+      - name: program_name
+        description: From properties.program_name.
+      - name: program_type
+        description: From properties.program_type (preset | custom | claude | duplicate).
+      - name: program_preset
+        description: From properties.program_preset, preset key or null.
+      - name: segment_count
+        description: From properties.segment_count.
+      - name: connection
+        description: From properties.connection (usb | bluetooth), rower events.
+      - name: sensor
+        description: From properties.sensor (bluetooth | ant | rower), heart rate events.
+      - name: device
+        description: From properties.device, advertised device name (never a MAC address).
+      - name: failure_reason
+        description: From properties.reason, Rower Connection Failed.
+      - name: seconds_to_connect
+        description: From properties.seconds_to_connect.
+      - name: during_workout
+        description: From properties.during_workout, connection lost events.
+      - name: reconnected
+        description: From properties.reconnected, Heart Rate Connection Lost.
+      - name: screen
+        description: From properties.screen, Screen Viewed.
+      - name: launch
+        description: From properties.launch (cold | warm), Session Started.
+      - name: score
+        description: From properties.score, Stroke Coach Block Completed (0-100).
+      - name: block_number
+        description: From properties.block_number.
+      - name: block_strokes
+        description: From properties.block_strokes.
+      - name: segment_index
+        description: From properties.segment_index.
+      - name: duration_s
+        description: From properties.duration_s.
+      - name: distance_m
+        description: From properties.distance_m.
+      - name: avg_power_w
+        description: From properties.avg_power_w.
+      - name: personal_best
+        description: From properties.personal_best, Workout Completed.
+      - name: setting
+        description: From properties.setting, Setting Changed (allow-listed names only).
+      - name: properties
+        description: All event properties as JSON.
+      - name: app_version
+        description: App version name.
+      - name: app_build
+        description: App version code.
+      - name: os_version
+        description: Android version.
+      - name: device_model
+        description: Phone model.
+      - name: schema_version
+        description: Tracking plan version.
+
+  - name: stg_workouts
+    description: Raw workout summaries with duplicates removed, one row per workout_id.
+    columns:
+      - name: workout_id
+        description: Rowing session ID. Primary key.
+        data_tests: [unique, not_null]
+      - name: anonymous_id
+        description: The user (anonymous device ID).
+        data_tests: [not_null]
+      - name: session_id
+        description: App session the row happened in.
+        data_tests: [not_null]
+      - name: started_at
+        description: Workout start, UTC (raw start_ts).
+        data_tests: [not_null]
+      - name: ended_at
+        description: Workout end, UTC (raw end_ts).
+      - name: workout_date
+        description: Calendar day of the start in var('reporting_timezone').
+      - name: workout_type
+        description: Kind of workout.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: *workout_types
+      - name: program_name
+        description: Name of the program rowed.
+      - name: program_preset
+        description: Preset key, null for own programs.
+      - name: segment_count
+        description: Number of program segments.
+      - name: completed
+        description: All segments done; false when stopped early.
+      - name: source
+        description: s4_usb | bluetooth | manual | import
+      - name: duration_s
+        description: Duration in seconds.
+      - name: distance_m
+        description: Distance in meters.
+      - name: strokes
+        description: Strokes counted by the app.
+      - name: energy_kcal
+        description: Energy in kcal.
+      - name: avg_power_w
+        description: Average power in watts.
+      - name: max_power_w
+        description: Highest power in watts.
+      - name: avg_split_500m_s
+        description: Average split per 500 m, seconds.
+      - name: best_split_500m_s
+        description: Best split per 500 m, seconds.
+      - name: avg_stroke_rate
+        description: Average stroke rate, spm.
+      - name: avg_pulse_bpm
+        description: Average heart rate.
+      - name: max_pulse_bpm
+        description: Highest heart rate.
+      - name: heart_source
+        description: none | rower | bluetooth
+      - name: stroke_coach_avg_score
+        description: Average Stroke Coach score, null for other workouts.
+      - name: app_version
+        description: App version.
+      - name: received_ts
+        description: When the warehouse got the first copy.
+
+  - name: stg_strokes
+    description: >
+      Raw strokes with duplicates removed, one row per workout_id + stroke_number, plus force
+      curve helpers (peak and peak position).
+    columns:
+      - name: stroke_id
+        description: Surrogate key, workout_id + '-' + stroke_number.
+        data_tests: [unique, not_null]
+      - name: workout_id
+        description: Rowing session ID.
+        data_tests: [not_null]
+      - name: stroke_number
+        description: 1, 2, 3 ... within the workout.
+        data_tests: [not_null]
+      - name: stroke_ts
+        description: When the stroke ended, UTC.
+        data_tests: [not_null]
+      - name: anonymous_id
+        description: The user.
+      - name: session_id
+        description: App session.
+      - name: elapsed_s
+        description: Seconds since the workout started.
+      - name: distance_m
+        description: Total distance when the stroke ended.
+      - name: power_w
+        description: Power of this stroke, watts.
+      - name: stroke_rate_spm
+        description: Stroke rate, strokes per minute.
+      - name: split_500m_s
+        description: Current pace from this stroke, seconds per 500 m.
+      - name: speed_mps
+        description: Speed, m/s.
+      - name: pulse_bpm
+        description: Heart rate.
+      - name: stroke_ratio
+        description: Drive to recovery ratio.
+      - name: drive_ms
+        description: Drive duration, ms.
+      - name: recovery_ms
+        description: Recovery duration, ms.
+      - name: segment_index
+        description: Program segment (0-based).
+      - name: target_stroke_rate
+        description: Segment target stroke rate.
+      - name: target_split_500m_s
+        description: Segment target split.
+      - name: target_power_w
+        description: Segment target power.
+      - name: on_target
+        description: low | ok | high, null without a target.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [low, ok, high]
+      - name: stroke_coach_score
+        description: Stroke Coach score of the stroke.
+      - name: peak_force
+        description: Highest force of the drive as the app reports it.
+      - name: force_curve
+        description: Force samples across the drive, 25 ms apart.
+      - name: force_curve_samples
+        description: Number of samples in force_curve.
+      - name: force_curve_peak
+        description: Highest value in force_curve.
+      - name: force_curve_peak_position
+        description: Where the peak comes in the drive, 0 = catch, 1 = finish.
+      - name: received_ts
+        description: When the warehouse got the first copy.

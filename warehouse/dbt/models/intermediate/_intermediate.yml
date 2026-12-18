@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: int_app_sessions
+    description: >
+      One row per app session (session_id = one app open), built from stg_events. Funnel
+      flags, rowing session counts and connection counts per session.
+    columns:
+      - name: session_id
+        description: App session. Primary key.
+        data_tests: [unique, not_null]
+      - name: anonymous_id
+        description: The user (anonymous device ID).
+        data_tests: [not_null]
+      - name: started_at
+        description: First event of the session, UTC.
+      - name: ended_at
+        description: Last event of the session, UTC.
+      - name: duration_s
+        description: Seconds from first to last event.
+      - name: event_count
+        description: Events in the session (after dedupe).
+      - name: rower_connected
+        description: A Rower Connected event happened in the session.
+      - name: heart_connected
+        description: A Heart Rate Connected event happened in the session.
+      - name: workout_started
+        description: A Workout Started event happened in the session.
+      - name: workout_completed
+        description: A Workout Completed event happened in the session.
+      - name: rowing_sessions
+        description: Distinct workout_ids seen on any event of the session.
+      - name: workouts_started
+        description: Distinct workouts with a Workout Started event.
+      - name: workouts_completed
+        description: Distinct workouts with a Workout Completed event.
+      - name: workouts_stopped
+        description: Distinct workouts with a Workout Stopped event.
+      - name: rower_connections
+        description: Rower Connected events.
+      - name: rower_connection_failures
+        description: Rower Connection Failed events.
+      - name: rower_connection_losses
+        description: Rower Connection Lost events.
+      - name: heart_connections
+        description: Heart Rate Connected events.
+      - name: heart_connection_losses
+        description: Heart Rate Connection Lost events.
+      - name: first_screen
+        description: First screen viewed (Screen Viewed.screen).
+      - name: launch
+        description: cold | warm, from Session Started.
+      - name: app_version
+        description: App version at the start of the session.
