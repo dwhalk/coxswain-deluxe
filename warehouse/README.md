@@ -154,6 +154,12 @@ demo, Looker Studio (free) can read the dbt marts directly.
 Needs: a Google account and the `gcloud`/`bq` CLI (or Cloud Shell in the browser, which has
 both).
 
+**Quick way:** create the project, enable billing, then in Cloud Shell run
+`bash warehouse/setup.sh coxswain-demo --samples`. It does steps 2 to 5 below, plus all of
+Phase 3's Google Cloud steps, and is safe to run again. Then go on with step 6.
+
+The same by hand:
+
 1. Create a project, e.g. `coxswain-demo`, at console.cloud.google.com
 2. Point the CLI at it: `gcloud config set project coxswain-demo`
 3. Create the dataset: `bq --location=US mk --dataset coxswain_raw`
@@ -186,12 +192,18 @@ Done when: a real row on your S4 shows up in BigQuery with every stroke.
 
 ### Phase 3: automatic upload (me, about 2 hours; you, 20 minutes)
 
-1. Collector on Cloud Run (~100 lines): checks a shared ingest token and the schema, then
-   writes to BigQuery with the Storage Write API. It runs as its own service account. Needs
-   billing enabled; usage stays in the free tier.
+1. Collector on Cloud Run ([`collector/`](collector), API contract in its README): checks a
+   shared ingest token and the schema, then streams rows into BigQuery. It runs as its own
+   service account. Needs billing enabled; usage stays in the free tier.
 2. App: internet permission, Settings → Data → **Send usage data** (off by default),
    upload in batches after each workout and at app start, retries with backoff.
-3. You deploy with one `gcloud run deploy` command, and enter the URL and token in the app.
+3. You run `bash warehouse/setup.sh <PROJECT_ID>` in Cloud Shell. It creates the service
+   account (write access to `coxswain_raw` only), the token in Secret Manager, deploys the
+   collector, and prints the URL and token to enter in the app. By hand instead: the steps
+   are numbered in [`setup.sh`](setup.sh), the core one is
+   `gcloud run deploy coxswain-collector --source warehouse/collector --region us-central1
+   --service-account coxswain-collector@<PROJECT_ID>.iam.gserviceaccount.com
+   --set-secrets INGEST_TOKEN=coxswain-ingest-token:latest --allow-unauthenticated`.
 
 Done when: a workout appears in BigQuery within a minute of finishing, with no file to share.
 

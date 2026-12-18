@@ -1,0 +1,9 @@
+# Files gcloud does not upload with `gcloud run deploy --source`.
+.gcloudignore
+.git
+tests/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
