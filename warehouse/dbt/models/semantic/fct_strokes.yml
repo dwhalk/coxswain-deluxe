@@ -1,0 +1,139 @@
+version: 2
+
+models:
+  - name: fct_strokes
+    description: >
+      One row per stroke: the in-app stroke by stroke power data, with the workout's type
+      and program for slicing. Partitioned by stroke_date, clustered by workout_id.
+    semantic_model: true
+    agg_time_dimension: stroke_date
+    columns:
+      - name: stroke_id
+        description: Surrogate key, workout_id + '-' + stroke_number. Primary key.
+        entity:
+          type: primary
+          name: stroke
+        data_tests: [unique, not_null]
+      - name: workout_id
+        description: Rowing session ID.
+        entity:
+          type: foreign
+          name: workout
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_workouts')
+                field: workout_id
+              # Strokes can land before the workout summary (or the app can be killed
+              # mid-row), so an orphan stroke is a warning, not a failed build.
+              config:
+                severity: warn
+      - name: stroke_number
+        description: 1, 2, 3 ... within the workout.
+        data_tests: [not_null]
+      - name: stroke_ts
+        description: When the stroke ended, UTC.
+      - name: stroke_date
+        description: Day of stroke_ts in var('reporting_timezone'). Partition column.
+        granularity: day
+        dimension:
+          type: time
+          label: Stroke date
+      - name: anonymous_id
+        description: The user (anonymous device ID).
+      - name: session_id
+        description: App session.
+      - name: workout_type
+        description: workout_type of the workout (null if its summary has not arrived).
+        dimension:
+          type: categorical
+          name: stroke_workout_type
+          label: Workout type (stroke)
+      - name: program_name
+        description: Program of the workout.
+      - name: elapsed_s
+        description: Seconds since the workout started.
+      - name: workout_minute
+        description: Whole minutes since the workout started (0, 1, 2 ...).
+        dimension:
+          type: categorical
+          label: Minute of workout
+      - name: distance_m
+        description: Total distance when the stroke ended.
+      - name: power_w
+        description: Power of this stroke, watts.
+      - name: stroke_rate_spm
+        description: Stroke rate, strokes per minute.
+      - name: split_500m_s
+        description: Current pace from this stroke, seconds per 500 m.
+      - name: speed_mps
+        description: Speed, m/s.
+      - name: pulse_bpm
+        description: Heart rate.
+      - name: stroke_ratio
+        description: Drive to recovery ratio.
+      - name: drive_ms
+        description: Drive duration, ms.
+      - name: recovery_ms
+        description: Recovery duration, ms.
+      - name: segment_index
+        description: Program segment (0-based).
+        dimension:
+          type: categorical
+          label: Segment
+      - name: target_stroke_rate
+        description: Segment target stroke rate.
+      - name: target_split_500m_s
+        description: Segment target split.
+      - name: target_power_w
+        description: Segment target power.
+      - name: on_target
+        description: low | ok | high compared to the target (same colours as the tiles), null without a target.
+        dimension:
+          type: categorical
+          label: On target
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [low, ok, high]
+      - name: stroke_coach_score
+        description: Stroke Coach score of the stroke.
+      - name: peak_force
+        description: Highest force of the drive as the app reports it.
+      - name: force_curve
+        description: Force samples across the drive, 25 ms apart.
+      - name: force_curve_samples
+        description: Samples in force_curve.
+      - name: force_curve_peak
+        description: Highest value in force_curve.
+      - name: force_curve_peak_position
+        description: Position of the peak in the drive, 0 = catch, 1 = finish.
+
+    metrics:
+      - name: stroke_count
+        label: Strokes
+        description: Stroke rows (stroke by stroke data).
+        type: simple
+        agg: count
+        expr: stroke_id
+      # 2. Intensity
+      - name: avg_watts_per_stroke
+        label: Average watts per stroke
+        description: Mean power over all strokes (long workouts weigh more than short ones).
+        type: simple
+        agg: average
+        expr: power_w
+      # 3. Quality inputs for on_target_share
+      - name: strokes_on_target
+        label: Strokes on target
+        description: Strokes with on_target = ok.
+        type: simple
+        agg: sum
+        expr: "case when on_target = 'ok' then 1 else 0 end"
+      - name: strokes_with_target
+        label: Strokes with a target
+        description: Strokes that had a target (on_target not null).
+        type: simple
+        agg: sum
+        expr: "case when on_target is not null then 1 else 0 end"

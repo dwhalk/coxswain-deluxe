@@ -1,0 +1,155 @@
+version: 2
+
+sources:
+  - name: coxswain_raw
+    description: >
+      Raw landing tables written by the app (file export in Phase 2, Cloud Run collector in
+      Phase 3). Append-only: rows are never updated, and a client retry can send the same row
+      twice. Staging models drop the duplicates. DDL: warehouse/bigquery/001_raw_tables.sql.
+    schema: coxswain_raw
+    config:
+      loaded_at_field: received_ts
+      # Demo with one rower who does not row every day: generous thresholds.
+      freshness:
+        warn_after: {count: 7, period: day}
+        error_after: {count: 30, period: day}
+    tables:
+      - name: events
+        description: >
+          One row per tracked action (Segment-style track call). Event specific properties are
+          in the `properties` JSON column, see warehouse/tracking-plan.yaml.
+        columns:
+          - name: event_id
+            description: UUID made on the phone. The same event resent has the same event_id.
+          - name: event_name
+            description: Object Action in Title Case, one of the 29 events in tracking-plan.yaml.
+          - name: event_ts
+            description: When it happened, phone clock, UTC.
+          - name: received_ts
+            description: When the warehouse got the row (collector or load time).
+          - name: anonymous_id
+            description: The user. Anonymous device ID, a UUID made at the first app start.
+          - name: session_id
+            description: App session. New on every app open (back within 30 minutes counts as the same open).
+          - name: workout_id
+            description: Rowing session. Set on events that happen during a workout, null otherwise.
+          - name: properties
+            description: Event specific properties (JSON), see tracking-plan.yaml.
+          - name: app_version
+            description: App version name, e.g. 9.26.
+          - name: app_build
+            description: App version code.
+          - name: os_version
+            description: Android version.
+          - name: device_model
+            description: Phone model.
+          - name: schema_version
+            description: Version of tracking-plan.yaml the app used.
+
+      - name: workouts
+        description: One row per finished (completed or stopped) workout with its high level stats.
+        columns:
+          - name: workout_id
+            description: Rowing session ID.
+          - name: anonymous_id
+            description: The user (anonymous device ID).
+          - name: session_id
+            description: App session the row happened in.
+          - name: start_ts
+            description: Workout start, UTC.
+          - name: end_ts
+            description: Workout end, UTC.
+          - name: workout_type
+            description: just_row | preset | custom | claude | stroke_coach | manual | repeat | challenge
+          - name: program_name
+            description: Name of the program rowed.
+          - name: program_preset
+            description: Preset key, null for own programs.
+          - name: segment_count
+            description: Number of segments in the program.
+          - name: completed
+            description: True when all segments were done, false when stopped early.
+          - name: source
+            description: s4_usb | bluetooth | manual | import
+          - name: duration_s
+            description: Duration in seconds.
+          - name: distance_m
+            description: Distance in meters.
+          - name: strokes
+            description: Number of strokes the app counted.
+          - name: energy_kcal
+            description: Energy in kcal (only the result; weight is never collected).
+          - name: avg_power_w
+            description: Average power in watts.
+          - name: max_power_w
+            description: Highest power in watts.
+          - name: avg_split_500m_s
+            description: Average split per 500 m in seconds.
+          - name: best_split_500m_s
+            description: Best split per 500 m in seconds.
+          - name: avg_stroke_rate
+            description: Average strokes per minute.
+          - name: avg_pulse_bpm
+            description: Average heart rate.
+          - name: max_pulse_bpm
+            description: Highest heart rate.
+          - name: heart_source
+            description: none | rower | bluetooth
+          - name: stroke_coach_avg_score
+            description: Average Stroke Coach score (0-100), null for other workouts.
+          - name: app_version
+            description: App version that recorded the workout.
+          - name: received_ts
+            description: When the warehouse got the row.
+
+      - name: strokes
+        description: One row per stroke, the in-app stroke by stroke power data.
+        columns:
+          - name: workout_id
+            description: Rowing session ID.
+          - name: stroke_number
+            description: 1, 2, 3 ... within the workout. workout_id + stroke_number is the key.
+          - name: stroke_ts
+            description: When the stroke ended, UTC.
+          - name: anonymous_id
+            description: The user (anonymous device ID).
+          - name: session_id
+            description: App session.
+          - name: elapsed_s
+            description: Seconds since the workout started.
+          - name: distance_m
+            description: Total distance when the stroke ended.
+          - name: power_w
+            description: Power of this stroke in watts.
+          - name: stroke_rate_spm
+            description: Stroke rate in strokes per minute.
+          - name: split_500m_s
+            description: Current pace from this stroke in seconds per 500 m (not the average).
+          - name: speed_mps
+            description: Speed in m/s.
+          - name: pulse_bpm
+            description: Heart rate at this stroke.
+          - name: stroke_ratio
+            description: Drive to recovery ratio, as the S4 reports it.
+          - name: drive_ms
+            description: Drive duration in ms.
+          - name: recovery_ms
+            description: Recovery duration in ms.
+          - name: segment_index
+            description: Program segment the stroke belongs to (0-based).
+          - name: target_stroke_rate
+            description: Target stroke rate of the segment, if any.
+          - name: target_split_500m_s
+            description: Target split of the segment, if any.
+          - name: target_power_w
+            description: Target power of the segment, if any.
+          - name: on_target
+            description: low | ok | high compared to the segment target, null without a target.
+          - name: stroke_coach_score
+            description: Stroke Coach score of this stroke, null outside Stroke Coach.
+          - name: peak_force
+            description: Highest force of the drive.
+          - name: force_curve
+            description: Force samples across the drive, 25 ms apart.
+          - name: received_ts
+            description: When the warehouse got the row.
