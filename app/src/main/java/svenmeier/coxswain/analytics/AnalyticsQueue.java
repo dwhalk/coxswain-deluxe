@@ -14,7 +14,7 @@ import java.util.List;
  * <p>
  * Kept apart from the gym database, so backups and the workout history are not affected.
  */
-public class AnalyticsQueue extends SQLiteOpenHelper {
+public class AnalyticsQueue extends SQLiteOpenHelper implements AnalyticsUpload.Rows {
 
 	public static final String NAME = "analytics";
 
@@ -94,6 +94,70 @@ public class AnalyticsQueue extends SQLiteOpenHelper {
 		getWritableDatabase().update("queue", values, "exported = 0 AND id <= ?", new String[]{String.valueOf(upToId)});
 	}
 
+	/**
+	 * Values of the {@code sent} column.
+	 */
+	static final int SENT_NOT = 0;
+
+	static final int SENT = 1;
+
+	static final int SENT_REJECTED = 2;
+
+	@Override
+	public List<Row> unsent(long afterId, int limit) {
+		List<Row> rows = new ArrayList<>();
+		Cursor cursor = getReadableDatabase().rawQuery(
+				"SELECT id, kind, json FROM queue WHERE sent = 0 AND id > ? ORDER BY id LIMIT ?",
+				new String[]{String.valueOf(afterId), String.valueOf(limit)});
+		try {
+			while (cursor.moveToNext()) {
+				rows.add(new Row(cursor.getLong(0), cursor.getString(1), cursor.getString(2)));
+			}
+		} finally {
+			cursor.close();
+		}
+		return rows;
+	}
+
+	@Override
+	public void sent(List<Long> ids) {
+		mark(ids, SENT);
+	}
+
+	@Override
+	public void rejected(List<Long> ids) {
+		mark(ids, SENT_REJECTED);
+	}
+
+	private void mark(List<Long> ids, int sent) {
+		if (ids.isEmpty()) {
+			return;
+		}
+		SQLiteDatabase db = getWritableDatabase();
+		db.beginTransaction();
+		try {
+			ContentValues values = new ContentValues();
+			values.put("sent", sent);
+			String[] args = new String[1];
+			for (Long id : ids) {
+				args[0] = String.valueOf(id);
+				db.update("queue", values, "id = ?", args);
+			}
+			db.setTransactionSuccessful();
+		} finally {
+			db.endTransaction();
+		}
+	}
+
+	public int countUnsent() {
+		Cursor cursor = getReadableDatabase().rawQuery("SELECT count(*) FROM queue WHERE sent = 0", null);
+		try {
+			return cursor.moveToFirst() ? cursor.getInt(0) : 0;
+		} finally {
+			cursor.close();
+		}
+	}
+
 	public long maxId() {
 		Cursor cursor = getReadableDatabase().rawQuery("SELECT max(id) FROM queue", null);
 		try {
@@ -115,10 +179,13 @@ public class AnalyticsQueue extends SQLiteOpenHelper {
 	}
 
 	/**
-	 * Remove rows that were exported and are older than the given time.
+	 * Remove rows that are done with and older than the given time.
+	 *
+	 * @param uploading rows are sent to the collector, so an export alone is not enough
 	 */
-	public void prune(long before) {
-		getWritableDatabase().delete("queue", "exported = 1 AND created < ?", new String[]{String.valueOf(before)});
+	public void prune(long before, boolean uploading) {
+		String done = uploading ? "sent != 0" : "(exported = 1 OR sent != 0)";
+		getWritableDatabase().delete("queue", done + " AND created < ?", new String[]{String.valueOf(before)});
 	}
 
 	public void clear() {

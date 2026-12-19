@@ -754,4 +754,23 @@
     <string name="analytics_export_running">Exportiere…</string>
     <string name="analytics_export_finished">%1$d Ereignisse, %2$d Einheiten und %3$d Schläge exportiert.</string>
     <string name="analytics_export_failed">Export fehlgeschlagen: %1$s</string>
+    <string name="preference_analytics_upload_title">Nutzungsdaten senden</string>
+    <string name="preference_analytics_upload_summary">Nutzungs- und Schlagdaten nach jedem Training und beim App-Start an den eigenen BigQuery-Collector senden</string>
+    <string name="preference_analytics_upload_url_title">Collector-URL</string>
+    <string name="preference_analytics_upload_url_message">Die von warehouse/setup.sh ausgegebene Adresse, beginnend mit https://</string>
+    <string name="preference_analytics_upload_url_invalid">Die Collector-URL muss mit https:// beginnen</string>
+    <string name="preference_analytics_upload_url_none">Nicht gesetzt</string>
+    <string name="preference_analytics_upload_token_title">Ingest-Token</string>
+    <string name="preference_analytics_upload_token_message">Das von warehouse/setup.sh ausgegebene Token. Wer es kennt, kann in dein Warehouse schreiben, also halte es geheim. Es ist nicht in Sicherungen enthalten.</string>
+    <string name="preference_analytics_upload_token_set">Gesetzt</string>
+    <string name="preference_analytics_upload_token_none">Nicht gesetzt</string>
+    <string name="preference_analytics_upload_now_title">Jetzt senden</string>
+    <string name="analytics_upload_sending">Wird gesendet…</string>
+    <string name="analytics_upload_idle">Noch nichts gesendet. %1$d Zeilen warten.</string>
+    <string name="analytics_upload_ok">Aktuell (%1$s), letzter Stapel %2$d Zeilen</string>
+    <string name="analytics_upload_ok_rejected">Aktuell (%1$s), aber der Collector hat einige Zeilen abgelehnt (%2$s)</string>
+    <string name="analytics_upload_retry">Neuer Versuch folgt (%1$s): %2$s. %3$d Zeilen warten.</string>
+    <string name="analytics_upload_token">Der Collector hat das Token abgelehnt (%1$s). Prüfe das Ingest-Token.</string>
+    <string name="analytics_upload_url">Kein Collector unter dieser URL (%1$s). Prüfe die Collector-URL.</string>
+    <string name="analytics_upload_setup">Gib die Collector-URL und das Ingest-Token ein.</string>
 </resources>

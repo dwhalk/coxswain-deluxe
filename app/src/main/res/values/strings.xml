@@ -864,4 +864,27 @@
     <string name="analytics_export_running">Exporting…</string>
     <string name="analytics_export_finished">Exported %1$d events, %2$d workouts and %3$d strokes.</string>
     <string name="analytics_export_failed">Export failed: %1$s</string>
+    <string name="preference_analytics_upload" translatable="false">preference_analytics_upload</string>
+    <string name="preference_analytics_upload_url" translatable="false">preference_analytics_upload_url</string>
+    <string name="preference_analytics_upload_token" translatable="false">preference_analytics_upload_token</string>
+    <string name="preference_analytics_upload_now" translatable="false">preference_analytics_upload_now</string>
+    <string name="preference_analytics_upload_title">Send usage data</string>
+    <string name="preference_analytics_upload_summary">Upload usage and stroke by stroke data to your own BigQuery collector, after each workout and when the app starts</string>
+    <string name="preference_analytics_upload_url_title">Collector URL</string>
+    <string name="preference_analytics_upload_url_message">The address printed by warehouse/setup.sh, starting with https://</string>
+    <string name="preference_analytics_upload_url_invalid">The collector URL must start with https://</string>
+    <string name="preference_analytics_upload_url_none">Not set</string>
+    <string name="preference_analytics_upload_token_title">Ingest token</string>
+    <string name="preference_analytics_upload_token_message">The token printed by warehouse/setup.sh. Anyone with it can write into your warehouse, so keep it private. It is not included in backups.</string>
+    <string name="preference_analytics_upload_token_set">Set</string>
+    <string name="preference_analytics_upload_token_none">Not set</string>
+    <string name="preference_analytics_upload_now_title">Send now</string>
+    <string name="analytics_upload_sending">Sending…</string>
+    <string name="analytics_upload_idle">Nothing sent yet. %1$d rows waiting.</string>
+    <string name="analytics_upload_ok">Up to date (%1$s), last batch %2$d rows</string>
+    <string name="analytics_upload_ok_rejected">Up to date (%1$s), but the collector refused some rows (%2$s)</string>
+    <string name="analytics_upload_retry">Will try again (%1$s): %2$s. %3$d rows waiting.</string>
+    <string name="analytics_upload_token">The collector refused the token (%1$s). Check the ingest token.</string>
+    <string name="analytics_upload_url">No collector at this URL (%1$s). Check the collector URL.</string>
+    <string name="analytics_upload_setup">Enter the collector URL and the ingest token.</string>
 </resources>

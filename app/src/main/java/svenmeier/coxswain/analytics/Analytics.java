@@ -160,6 +160,16 @@ public class Analytics {
 			@Override public void onActivitySaveInstanceState(Activity activity, Bundle state) { }
 			@Override public void onActivityDestroyed(Activity activity) { }
 		});
+
+		// sends nothing unless "Send usage data" is on
+		AnalyticsUploader.get(application).requestDelayed();
+	}
+
+	/**
+	 * Is the queue sent to the collector.
+	 */
+	public boolean isUploading() {
+		return AnalyticsUploader.isEnabled(preferences);
 	}
 
 	/**
@@ -363,6 +373,13 @@ public class Analytics {
 		return recorder;
 	}
 
+	/**
+	 * A workout ended, its rows are queued: send them if "Send usage data" is on.
+	 */
+	void workoutEnded() {
+		AnalyticsUploader.get(context).request();
+	}
+
 	public synchronized RowRecorder getRecorder() {
 		return recorder;
 	}
@@ -408,6 +425,7 @@ public class Analytics {
 		} catch (JSONException ex) {
 			Diagnostics.log("analytics manual row failed", ex);
 		}
+		workoutEnded();
 	}
 
 	// --- hardware ------------------------------------------------------------------------------

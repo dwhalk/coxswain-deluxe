@@ -106,7 +106,7 @@ public class AnalyticsExport {
 			queue.exported(last);
 		}
 		// keep exported rows a while, e.g. to export again after a failed load
-		queue.prune(Analytics.clock.now() - 30L * 24 * 60 * 60 * 1000);
+		queue.prune(Analytics.clock.now() - 30L * 24 * 60 * 60 * 1000, analytics.isUploading());
 
 		return result;
 	}

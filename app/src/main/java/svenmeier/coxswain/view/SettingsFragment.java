@@ -17,7 +17,9 @@ package svenmeier.coxswain.view;
 
 import android.Manifest;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.text.format.DateUtils;
 import android.util.Log;
 import android.widget.Toast;
 
@@ -36,6 +38,8 @@ import java.util.Map;
 import svenmeier.coxswain.Coxswain;
 import svenmeier.coxswain.Gym;
 import svenmeier.coxswain.R;
+import svenmeier.coxswain.analytics.Analytics;
+import svenmeier.coxswain.analytics.AnalyticsUploader;
 import svenmeier.coxswain.util.PermissionBlock;
 import svenmeier.coxswain.view.preference.ResultPreference;
 
@@ -124,6 +128,8 @@ public class SettingsFragment extends PreferenceFragmentCompat {
             }
         });
 
+        setupUpload();
+
         findPreference(getString(R.string.preference_restore_undo)).setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
             @Override
             public boolean onPreferenceClick(Preference preference) {
@@ -172,6 +178,105 @@ public class SettingsFragment extends PreferenceFragmentCompat {
                 return true;
             }
         });
+    }
+
+    private final SharedPreferences.OnSharedPreferenceChangeListener uploadListener = new SharedPreferences.OnSharedPreferenceChangeListener() {
+        @Override
+        public void onSharedPreferenceChanged(SharedPreferences preferences, String key) {
+            if (key != null && (key.startsWith("analytics_upload_") || key.startsWith(AnalyticsUploader.KEY_ENABLED))) {
+                if (getActivity() != null) {
+                    updateUpload();
+                }
+            }
+        }
+    };
+
+    private void setupUpload() {
+        Preference url = findPreference(getString(R.string.preference_analytics_upload_url));
+        url.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener() {
+            @Override
+            public boolean onPreferenceChange(Preference preference, Object value) {
+                String text = value == null ? "" : value.toString().trim();
+                if (text.length() > 0 && !AnalyticsUploader.isValidUrl(text)) {
+                    Toast.makeText(getContext(), R.string.preference_analytics_upload_url_invalid, Toast.LENGTH_LONG).show();
+                    return false;
+                }
+                return true;
+            }
+        });
+
+        findPreference(getString(R.string.preference_analytics_upload_now)).setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+            @Override
+            public boolean onPreferenceClick(Preference preference) {
+                preference.setSummary(R.string.analytics_upload_sending);
+                AnalyticsUploader.get(getContext()).request();
+                return true;
+            }
+        });
+
+        updateUpload();
+    }
+
+    private void updateUpload() {
+        SharedPreferences preferences = getPreferenceManager().getSharedPreferences();
+
+        String url = preferences.getString(AnalyticsUploader.KEY_URL, null);
+        findPreference(getString(R.string.preference_analytics_upload_url)).setSummary(
+                url == null || url.trim().isEmpty() ? getString(R.string.preference_analytics_upload_url_none) : url.trim());
+
+        // never show the token itself
+        findPreference(getString(R.string.preference_analytics_upload_token)).setSummary(
+                AnalyticsUploader.hasToken(preferences) ? R.string.preference_analytics_upload_token_set : R.string.preference_analytics_upload_token_none);
+
+        findPreference(getString(R.string.preference_analytics_upload_now)).setSummary(uploadStatus(preferences));
+    }
+
+    private String uploadStatus(SharedPreferences preferences) {
+        String state = preferences.getString(AnalyticsUploader.KEY_STATE, null);
+        long time = preferences.getLong(AnalyticsUploader.KEY_TIME, 0);
+        CharSequence when = time == 0 ? "" : DateUtils.getRelativeTimeSpanString(time, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS);
+        String error = preferences.getString(AnalyticsUploader.KEY_ERROR, "");
+        int rows = preferences.getInt(AnalyticsUploader.KEY_ROWS, 0);
+
+        if (!AnalyticsUploader.isValidUrl(preferences.getString(AnalyticsUploader.KEY_URL, null)) || !AnalyticsUploader.hasToken(preferences)) {
+            return getString(R.string.analytics_upload_setup);
+        }
+        if (AnalyticsUploader.STATE_SENDING.equals(state)) {
+            return getString(R.string.analytics_upload_sending);
+        } else if (AnalyticsUploader.STATE_OK.equals(state)) {
+            if (error.length() > 0) {
+                return getString(R.string.analytics_upload_ok_rejected, when, error);
+            }
+            return getString(R.string.analytics_upload_ok, when, rows);
+        } else if (AnalyticsUploader.STATE_RETRY.equals(state)) {
+            return getString(R.string.analytics_upload_retry, when, error, waiting());
+        } else if (AnalyticsUploader.STATE_TOKEN.equals(state)) {
+            return getString(R.string.analytics_upload_token, error);
+        } else if (AnalyticsUploader.STATE_URL.equals(state)) {
+            return getString(R.string.analytics_upload_url, error);
+        }
+        return getString(R.string.analytics_upload_idle, waiting());
+    }
+
+    private int waiting() {
+        try {
+            return Analytics.get(getContext()).getQueue().countUnsent();
+        } catch (RuntimeException ex) {
+            return 0;
+        }
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        getPreferenceManager().getSharedPreferences().registerOnSharedPreferenceChangeListener(uploadListener);
+        updateUpload();
+    }
+
+    @Override
+    public void onPause() {
+        getPreferenceManager().getSharedPreferences().unregisterOnSharedPreferenceChangeListener(uploadListener);
+        super.onPause();
     }
 
     public static final String LOG_FILE = "coxswain.log";

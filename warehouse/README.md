@@ -202,13 +202,20 @@ To load a row from your S4:
 
 Done when: a real row on your S4 shows up in BigQuery with every stroke.
 
-### Phase 3: automatic upload (me, about 2 hours; you, 20 minutes)
+### Phase 3: automatic upload (built in 9.28; you, 20 minutes)
 
 1. Collector on Cloud Run ([`collector/`](collector), API contract in its README): checks a
    shared ingest token and the schema, then streams rows into BigQuery. It runs as its own
    service account. Needs billing enabled; usage stays in the free tier.
-2. App: internet permission, Settings → Data → **Send usage data** (off by default),
-   upload in batches after each workout and at app start, retries with backoff.
+2. App (built: `AnalyticsUpload`, `AnalyticsUploader`): internet permission (HTTPS only,
+   cleartext is off), Settings → Data → **Send usage data** (off by default), **Collector URL**,
+   **Ingest token** and **Send now**, which shows the state of the last upload. Uploads in
+   batches at app start, after each workout (also a manual row) and when these settings
+   change. Rows are marked as sent only after a 200. On no network, 5xx or a timeout it
+   retries with backoff (30 s doubling up to 1 hour, plus jitter). A 400 drops only the rows
+   the collector names, a 413 halves the batch, a 401 or 404 stops until the settings change.
+   The token is never shown in Settings, never logged and never written into a backup.
+   Exporting the zip still works alongside; dbt drops rows that arrive both ways.
 3. You run `bash warehouse/setup.sh <PROJECT_ID>` in Cloud Shell. It creates the service
    account (write access to `coxswain_raw` only), the token in Secret Manager, deploys the
    collector, and prints the URL and token to enter in the app. By hand instead: the steps
@@ -216,6 +223,8 @@ Done when: a real row on your S4 shows up in BigQuery with every stroke.
    `gcloud run deploy coxswain-collector --source warehouse/collector --region us-central1
    --service-account coxswain-collector@<PROJECT_ID>.iam.gserviceaccount.com
    --set-secrets INGEST_TOKEN=coxswain-ingest-token:latest --allow-unauthenticated`.
+4. On the phone: Settings → Data → turn on **Send usage data**, enter the URL and token, tap
+   **Send now**. It should read "Up to date". Everything queued since 9.27 goes up too.
 
 Done when: a workout appears in BigQuery within a minute of finishing, with no file to share.
 

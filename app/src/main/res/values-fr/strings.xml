@@ -754,4 +754,23 @@
     <string name="analytics_export_running">Exportation…</string>
     <string name="analytics_export_finished">%1$d événements, %2$d séances et %3$d coups exportés.</string>
     <string name="analytics_export_failed">Échec de l\'exportation : %1$s</string>
+    <string name="preference_analytics_upload_title">Envoyer les données d\'utilisation</string>
+    <string name="preference_analytics_upload_summary">Envoyer les données d\'utilisation et coup par coup à votre propre collecteur BigQuery, après chaque séance et au démarrage de l\'application</string>
+    <string name="preference_analytics_upload_url_title">URL du collecteur</string>
+    <string name="preference_analytics_upload_url_message">L\'adresse affichée par warehouse/setup.sh, commençant par https://</string>
+    <string name="preference_analytics_upload_url_invalid">L\'URL du collecteur doit commencer par https://</string>
+    <string name="preference_analytics_upload_url_none">Non défini</string>
+    <string name="preference_analytics_upload_token_title">Jeton d\'ingestion</string>
+    <string name="preference_analytics_upload_token_message">Le jeton affiché par warehouse/setup.sh. Quiconque le possède peut écrire dans votre entrepôt, gardez-le privé. Il n\'est pas inclus dans les sauvegardes.</string>
+    <string name="preference_analytics_upload_token_set">Défini</string>
+    <string name="preference_analytics_upload_token_none">Non défini</string>
+    <string name="preference_analytics_upload_now_title">Envoyer maintenant</string>
+    <string name="analytics_upload_sending">Envoi…</string>
+    <string name="analytics_upload_idle">Rien envoyé pour l\'instant. %1$d lignes en attente.</string>
+    <string name="analytics_upload_ok">À jour (%1$s), dernier lot %2$d lignes</string>
+    <string name="analytics_upload_ok_rejected">À jour (%1$s), mais le collecteur a refusé certaines lignes (%2$s)</string>
+    <string name="analytics_upload_retry">Nouvel essai prévu (%1$s) : %2$s. %3$d lignes en attente.</string>
+    <string name="analytics_upload_token">Le collecteur a refusé le jeton (%1$s). Vérifiez le jeton d\'ingestion.</string>
+    <string name="analytics_upload_url">Aucun collecteur à cette URL (%1$s). Vérifiez l\'URL du collecteur.</string>
+    <string name="analytics_upload_setup">Saisissez l\'URL du collecteur et le jeton d\'ingestion.</string>
 </resources>

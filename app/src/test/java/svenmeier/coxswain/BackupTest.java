@@ -180,6 +180,27 @@ public class BackupTest {
 	}
 
 	@Test
+	public void tokenStaysOutOfBackups() throws IOException {
+		program("Steady", 1);
+		PreferenceManager.getDefaultSharedPreferences(context).edit()
+				.putString("preference_analytics_upload_token", "secret-token")
+				.putString("preference_analytics_upload_url", "https://collector.example")
+				.commit();
+
+		byte[] bytes = backup();
+		Backup.Restore restore = read(bytes);
+		assertFalse(restore.preferences.has("preference_analytics_upload_token"));
+		assertTrue(restore.preferences.has("preference_analytics_upload_url"));
+
+		// restoring keeps this phone's token
+		PreferenceManager.getDefaultSharedPreferences(context).edit()
+				.putString("preference_analytics_upload_token", "new-token")
+				.commit();
+		restore(restore);
+		assertEquals("new-token", PreferenceManager.getDefaultSharedPreferences(context).getString("preference_analytics_upload_token", null));
+	}
+
+	@Test
 	public void restoredDataSurvivesReopening() throws IOException {
 		Program program = program("Steady", 1);
 		workout(program, 3000, 30);

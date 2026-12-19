@@ -60,7 +60,20 @@ public class Backup {
 			// the app session belongs to this phone, the anonymous user comes with the backup
 			"analytics_session_id",
 			"analytics_session_start",
-			"analytics_last_active"
+			"analytics_last_active",
+			// the upload state belongs to this phone
+			"analytics_upload_state",
+			"analytics_upload_time",
+			"analytics_upload_rows",
+			"analytics_upload_error",
+			"preference_analytics_upload_token"
+	));
+
+	/**
+	 * Secrets never written into a backup file.
+	 */
+	private static final Set<String> SECRET = new HashSet<>(Arrays.asList(
+			"preference_analytics_upload_token"
 	));
 
 	/**
@@ -356,6 +369,9 @@ public class Backup {
 		JSONObject json = new JSONObject();
 
 		for (Map.Entry<String, ?> entry : PreferenceManager.getDefaultSharedPreferences(context).getAll().entrySet()) {
+			if (SECRET.contains(entry.getKey())) {
+				continue;
+			}
 			Object value = entry.getValue();
 
 			JSONObject item = new JSONObject();

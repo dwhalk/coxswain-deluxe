@@ -380,6 +380,7 @@ public class RowRecorder {
 		}
 
 		analytics.endWorkout(this);
+		analytics.workoutEnded();
 	}
 
 	public synchronized int getStrokes() {
