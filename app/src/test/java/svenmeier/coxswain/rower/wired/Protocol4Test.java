@@ -63,6 +63,10 @@ public class Protocol4Test {
 		Protocol4 protocol = new Protocol4(transfer, new TestTrace());
 		protocol.setThrottle(0);
 
+		protocol.transfer(measurement);
+		transfer.setupInput("_WR_\r\n");
+		protocol.transfer(measurement);
+
 		// averaged register only
 		transfer.setupInput("IDD14A0122\r\n");
 		protocol.transfer(measurement);
