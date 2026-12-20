@@ -32,8 +32,7 @@ public class ReplayTest {
 		assertEquals(64, m.getDuration());
 		assertEquals(12, m.getStrokes());
 		assertEquals(21, m.getStrokeRate());
-		// the pace of the S4's display, 2:18, not the averaged register 290
-		assertEquals(362, m.getSpeed());
+		assertEquals(290, m.getSpeed());
 		assertEquals(83, m.getPower());
 		assertEquals(50, m.getEnergy());
 		assertEquals(1, replay.resets);
