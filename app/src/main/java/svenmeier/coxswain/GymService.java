@@ -111,6 +111,7 @@ public class GymService extends Service implements Gym.Listener, Rower.Callback,
 
         gym.addListener(this);
 
+        gym.connectionType = rower instanceof BluetoothRower ? "bluetooth" : (rower instanceof MockRower ? "mock" : "usb");
         gym.setConnection(null, true);
 
         rower.open();

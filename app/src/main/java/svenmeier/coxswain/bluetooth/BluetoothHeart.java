@@ -267,7 +267,7 @@ public class BluetoothHeart extends Heart {
 
 			String name = context.getString(R.string.bluetooth_heart);
 			IntentFilter filter = BluetoothActivity.start(context, name, BlueWriter.SERVICE_HEART_RATE.toString());
-			context.registerReceiver(this, filter);
+			androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(context).registerReceiver(this, filter);
 			registered = true;
 		}
 
@@ -298,7 +298,7 @@ public class BluetoothHeart extends Heart {
 		public void close()
 		{
 			if (registered) {
-				context.unregisterReceiver(this);
+				androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(context).unregisterReceiver(this);
 				registered = false;
 			}
 

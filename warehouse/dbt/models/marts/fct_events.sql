@@ -1,0 +1,43 @@
+{{ config(
+    partition_by={'field': 'event_date', 'data_type': 'date', 'granularity': 'day'},
+    cluster_by=['event_name', 'session_id']
+) }}
+-- One row per tracked event (deduped), for event exploration and funnels.
+select
+    event_id,
+    event_name,
+    event_ts,
+    date(event_ts, '{{ var("reporting_timezone") }}') as event_date,
+    anonymous_id,
+    session_id,
+    workout_id,
+    workout_type,
+    program_name,
+    program_type,
+    program_preset,
+    segment_count,
+    connection,
+    sensor,
+    device,
+    failure_reason,
+    seconds_to_connect,
+    during_workout,
+    reconnected,
+    screen,
+    launch,
+    score,
+    block_number,
+    block_strokes,
+    segment_index,
+    duration_s,
+    distance_m,
+    avg_power_w,
+    personal_best,
+    setting,
+    properties,
+    app_version,
+    app_build,
+    os_version,
+    device_model,
+    schema_version
+from {{ ref('stg_events') }}

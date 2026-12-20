@@ -171,19 +171,19 @@ public class BindingView extends LinearLayout {
                 target(measurement.getEnergy(), targetEnergy, achieved);
                 break;
             case SPEED:
-                limit(measurement.getSpeed(), limitSpeed);
+                limit(measurement.getSpeed(), limitSpeed, Math.max(1, limitSpeed * SPLIT_TOLERANCE / Math.max(1, splitTarget(limitSpeed))));
                 break;
             case AVERAGE_SPEED:
                 limit((int)(measurement.getDistance() * 1f / measurement.getDuration()), 0);
                 break;
             case PULSE:
-                limit(measurement.getPulse(), limitPulse);
+                limit(measurement.getPulse(), limitPulse, PULSE_TOLERANCE);
                 break;
             case STROKE_RATE:
-                limit(measurement.getStrokeRate(), limitStrokeRate);
+                limit(measurement.getStrokeRate(), limitStrokeRate, STROKE_RATE_TOLERANCE);
                 break;
             case POWER:
-                limit(measurement.getPower(), limitPower);
+                limit(measurement.getPower(), limitPower, Math.max(1, limitPower * POWER_TOLERANCE_PERCENT / 100));
                 break;
             case AVERAGE_POWER:
                 limit(gym.getAveragePower(), 0);
@@ -215,14 +215,20 @@ public class BindingView extends LinearLayout {
      */
     private void split(float inverseSpeed, int speed, int limitSpeed) {
         if (limitSpeed > 0) {
-            changeState(speed < limitSpeed ? R.attr.binding_limit_low : R.attr.binding_limit_high);
+            if (speed <= 0) {
+                changeState(R.attr.binding_limit_low);
+            } else {
+                // a slower split is a higher number of seconds, so compare reversed
+                changeState(judge(splitTarget(limitSpeed), splitTarget(speed), SPLIT_TOLERANCE));
+            }
         } else {
             changeState(R.attr.binding_normal);
         }
 
         float duration = splitDistance * inverseSpeed;
 
-        changeValue((duration == Float.NaN || duration == Float.POSITIVE_INFINITY) ? 0 : (int)(duration), false);
+        // rounded, so a speed taken from a split in whole seconds shows that split again
+        changeValue((Float.isNaN(duration) || Float.isInfinite(duration)) ? 0 : Math.round(duration), false);
     }
 
     private void delta(int delta, boolean positiveIsLow) {
@@ -231,7 +237,7 @@ public class BindingView extends LinearLayout {
         } else if ((delta < 0) ^ positiveIsLow) {
             changeState(R.attr.binding_limit_low);
         } else {
-            changeState(R.attr.binding_limit_high);
+            changeState(R.attr.binding_limit_ok);
         }
         changeValue(delta, false);
     }
@@ -249,20 +255,60 @@ public class BindingView extends LinearLayout {
     }
 
     private void limit(int value, int limit) {
-        if (limit > 0) {
-            int difference = value - limit;
-            if (difference < 0) {
-                changeState(R.attr.binding_limit_low);
-            } else {
-                changeState(R.attr.binding_limit_high);
-            }
+        limit(value, limit, 0);
+    }
 
-            changeValue(difference, true);
+    /**
+     * Show the full value, coloured against the segment's target: green when on it, red when
+     * below and purple when above.
+     */
+    private void limit(int value, int limit, int tolerance) {
+        if (limit > 0) {
+            changeState(judge(value, limit, tolerance));
+
+            changeValue(value, false);
         } else {
             changeState(R.attr.binding_normal);
 
             changeValue(value, false);
         }
+    }
+
+    /**
+     * Stroke rate counts as on target within this many strokes per minute.
+     */
+    public static final int STROKE_RATE_TOLERANCE = 1;
+
+    /**
+     * The split counts as on target within this many seconds.
+     */
+    public static final int SPLIT_TOLERANCE = 2;
+
+    public static final int PULSE_TOLERANCE = 3;
+
+    public static final int POWER_TOLERANCE_PERCENT = 5;
+
+    /**
+     * Judge a value against its target.
+     *
+     * @return {@code binding_limit_low} below, {@code binding_limit_ok} on target,
+     * {@code binding_limit_high} above
+     */
+    static int judge(int value, int target, int tolerance) {
+        if (value < target - tolerance) {
+            return R.attr.binding_limit_low;
+        } else if (value > target + tolerance) {
+            return R.attr.binding_limit_high;
+        } else {
+            return R.attr.binding_limit_ok;
+        }
+    }
+
+    /**
+     * Seconds for the split distance at the given speed.
+     */
+    private int splitTarget(int speed) {
+        return Math.round(splitDistance * 100f / speed);
     }
 
     private void changeValue(int value, boolean signed) {

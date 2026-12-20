@@ -39,7 +39,8 @@ public class PermissionActivity extends Activity implements ActivityCompat.OnReq
 		intent.setAction(ACTION);
 		intent.putExtra(PERMISSIONS, permissions);
 		intent.putExtra(GRANTED, granted);
-		sendBroadcast(intent);
+		// within the app only: other apps must neither see nor fake it
+		androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).sendBroadcast(intent);
 
 		finish();
 	}

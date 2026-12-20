@@ -1,0 +1,3 @@
+# What the Cloud Run job installs (the versions the project is built and checked with).
+dbt-core==1.12.8
+dbt-bigquery==1.12.5

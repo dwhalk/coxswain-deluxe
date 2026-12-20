@@ -1,0 +1,204 @@
+version: 2
+
+models:
+  - name: fct_workouts
+    description: >
+      One row per rowing session (finished workout, completed or stopped early) with its
+      high level stats from coxswain_raw.workouts, stroke by stroke aggregates from
+      coxswain_raw.strokes and connection problems from the events. Partitioned by
+      workout_date, clustered by workout_type.
+    semantic_model: true
+    agg_time_dimension: workout_date
+    columns:
+      - name: workout_id
+        description: Rowing session ID. Primary key.
+        entity:
+          type: primary
+          name: workout
+        data_tests: [unique, not_null]
+      - name: anonymous_id
+        description: The user (anonymous device ID).
+        entity:
+          type: foreign
+          name: user
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_users')
+                field: anonymous_id
+      - name: session_id
+        description: App session the row happened in.
+        entity:
+          type: foreign
+          name: app_session
+        data_tests: [not_null]
+      - name: started_at
+        description: Workout start, UTC.
+        data_tests: [not_null]
+      - name: ended_at
+        description: Workout end, UTC.
+      - name: workout_date
+        description: Calendar day of the start in var('reporting_timezone'). Partition column.
+        granularity: day
+        dimension:
+          type: time
+          label: Workout date
+      - name: workout_type
+        description: just_row | preset | custom | claude | stroke_coach | manual | repeat | challenge
+        dimension:
+          type: categorical
+          label: Workout type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [just_row, preset, custom, claude, stroke_coach, manual, repeat, challenge]
+      - name: program_name
+        description: Name of the program rowed.
+        dimension:
+          type: categorical
+          label: Program
+      - name: program_preset
+        description: Preset key, null for own programs.
+      - name: segment_count
+        description: Segments in the program.
+      - name: completed
+        description: All segments done; false when stopped early.
+        dimension:
+          type: categorical
+          label: Completed
+      - name: source
+        description: s4_usb | bluetooth | manual | import
+        dimension:
+          type: categorical
+          label: Data source
+      - name: duration_s
+        description: Duration in seconds.
+      - name: minutes_rowed
+        description: Duration in minutes.
+      - name: distance_m
+        description: Distance in meters.
+      - name: strokes
+        description: Strokes counted by the app (workout summary).
+      - name: energy_kcal
+        description: Energy in kcal.
+      - name: avg_power_w
+        description: Average power in watts (workout summary).
+      - name: max_power_w
+        description: Highest power in watts.
+      - name: avg_split_500m_s
+        description: Average split per 500 m, seconds.
+      - name: best_split_500m_s
+        description: Best split per 500 m, seconds.
+      - name: avg_stroke_rate
+        description: Average stroke rate, spm (workout summary).
+      - name: avg_pulse_bpm
+        description: Average heart rate.
+      - name: max_pulse_bpm
+        description: Highest heart rate.
+      - name: heart_source
+        description: none | rower | bluetooth
+        dimension:
+          type: categorical
+          label: Heart rate source
+      - name: stroke_coach_avg_score
+        description: Average Stroke Coach score (0-100), null for other workouts.
+      - name: app_version
+        description: App version that recorded the workout.
+        dimension:
+          type: categorical
+          label: App version
+      - name: stroke_rows
+        description: Rows in coxswain_raw.strokes for this workout (0 for manual rows).
+      - name: strokes_with_target
+        description: Stroke rows with a target (on_target not null).
+      - name: strokes_on_target
+        description: Stroke rows on target (on_target = ok).
+      - name: on_target_share
+        description: strokes_on_target / strokes_with_target, null without targets.
+      - name: avg_watts_per_stroke
+        description: Average power over the stroke rows.
+      - name: watts_first_5_min
+        description: Average stroke power in the first 5 minutes.
+      - name: watts_last_5_min
+        description: Average stroke power in the last 5 minutes.
+      - name: avg_force_curve_peak
+        description: Average peak force per stroke (peak_force, else max of force_curve).
+      - name: avg_force_curve_peak_position
+        description: Average position of the force peak in the drive (0 = catch, 1 = finish).
+      - name: avg_stroke_rate_per_stroke
+        description: Average stroke rate over the stroke rows.
+      - name: heart_rate_dropouts
+        description: Heart Rate Connection Lost events during the workout.
+      - name: rower_dropouts
+        description: Rower Connection Lost events during the workout.
+      - name: segments_completed
+        description: Segment Completed events.
+      - name: stroke_coach_blocks
+        description: Stroke Coach Block Completed events.
+      - name: personal_best
+        description: Workout Completed reported a personal best.
+        dimension:
+          type: categorical
+          label: Personal best
+
+    metrics:
+      # 1. Volume
+      - name: meters_rowed
+        label: Meters rowed
+        description: Total distance of finished workouts.
+        type: simple
+        agg: sum
+        expr: distance_m
+      - name: workouts
+        label: Workouts
+        description: Finished workouts (rowing sessions).
+        type: simple
+        agg: count
+        expr: workout_id
+      - name: minutes_rowed
+        label: Minutes rowed
+        description: Total duration of finished workouts in minutes.
+        type: simple
+        agg: sum
+        expr: minutes_rowed
+      # 2. Intensity
+      - name: avg_watts_per_workout
+        label: Average watts per workout
+        description: Mean of the workouts' average power (every workout counts once).
+        type: simple
+        agg: average
+        expr: avg_power_w
+      - name: avg_split_500m_s
+        label: Average split (s/500 m)
+        description: Mean of the workouts' average split per 500 m, seconds.
+        type: simple
+        agg: average
+        expr: avg_split_500m_s
+      - name: avg_stroke_rate
+        label: Average stroke rate (spm)
+        description: Mean of the workouts' average stroke rate.
+        type: simple
+        agg: average
+        expr: avg_stroke_rate
+      # 3. Quality
+      - name: avg_stroke_coach_score
+        label: Average Stroke Coach score
+        description: Mean Stroke Coach score of Stroke Coach workouts (others are null and ignored).
+        type: simple
+        agg: average
+        expr: stroke_coach_avg_score
+      # 4. Funnel input
+      - name: workouts_completed
+        label: Workouts completed
+        description: Finished workouts with all segments done.
+        type: simple
+        agg: sum
+        expr: "case when completed then 1 else 0 end"
+      # 5. Reliability
+      - name: heart_rate_dropouts
+        label: Heart rate drop-outs
+        description: Heart Rate Connection Lost events during workouts.
+        type: simple
+        agg: sum
+        expr: heart_rate_dropouts

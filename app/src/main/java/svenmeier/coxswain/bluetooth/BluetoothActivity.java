@@ -145,7 +145,8 @@ public class BluetoothActivity extends AppCompatActivity implements CompoundButt
 		intent.putExtra(SERVICE_FILTER, serviceFilter);
 		intent.putExtra(DEVICE_ADDRESS, address);
 		intent.putExtra(DEVICE_REMEMBER, rememberCheckBox.isChecked());
-		sendBroadcast(intent);
+		// within the app only: other apps must neither see the device nor fake a selection
+		androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(this).sendBroadcast(intent);
 	}
 
 	private class DevicesAdapter extends GenericRecyclerAdapter<ScannedDevice> {
@@ -288,8 +289,9 @@ public class BluetoothActivity extends AppCompatActivity implements CompoundButt
 			IntentFilter filter = new IntentFilter();
 			filter.addAction(BluetoothAdapter.ACTION_STATE_CHANGED);
 			filter.addAction(LocationManager.MODE_CHANGED_ACTION);
-			filter.addAction(ACTION_CANCEL);
 			registerReceiver(this, filter);
+
+			androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(BluetoothActivity.this).registerReceiver(this, new IntentFilter(ACTION_CANCEL));
 		}
 
 		@Override
@@ -306,6 +308,7 @@ public class BluetoothActivity extends AppCompatActivity implements CompoundButt
 
 		public void unregister() {
 			unregisterReceiver(this);
+			androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(BluetoothActivity.this).unregisterReceiver(this);
 		}
 	}
 
@@ -372,7 +375,7 @@ public class BluetoothActivity extends AppCompatActivity implements CompoundButt
 	public static void cancel(Context context) {
 		Intent intent = new Intent();
 		intent.setAction(ACTION_CANCEL);
-		context.sendBroadcast(intent);
+		androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(context).sendBroadcast(intent);
 
 	}
 }

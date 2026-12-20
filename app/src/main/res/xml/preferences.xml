@@ -254,6 +254,57 @@
             android:defaultValue="false"
         />
 
+        <Preference
+            android:key="@string/preference_backup"
+            android:title="@string/preference_backup_title"
+            android:summary="@string/preference_backup_summary"
+            />
+
+        <Preference
+            android:key="@string/preference_restore"
+            android:title="@string/preference_restore_title"
+            android:summary="@string/preference_restore_summary"
+            />
+
+        <Preference
+            android:key="@string/preference_restore_undo"
+            android:title="@string/preference_restore_undo_title"
+            android:summary="@string/preference_restore_undo_summary"
+            />
+
+        <Preference
+            android:key="@string/preference_analytics_export"
+            android:title="@string/preference_analytics_export_title"
+            android:summary="@string/preference_analytics_export_summary"
+            />
+
+        <CheckBoxPreference
+            android:key="@string/preference_analytics_upload"
+            android:title="@string/preference_analytics_upload_title"
+            android:summary="@string/preference_analytics_upload_summary"
+            android:defaultValue="false"
+            />
+
+        <androidx.preference.EditTextPreference
+            android:key="@string/preference_analytics_upload_url"
+            android:title="@string/preference_analytics_upload_url_title"
+            android:dialogMessage="@string/preference_analytics_upload_url_message"
+            android:dependency="@string/preference_analytics_upload"
+            />
+
+        <androidx.preference.EditTextPreference
+            android:key="@string/preference_analytics_upload_token"
+            android:title="@string/preference_analytics_upload_token_title"
+            android:dialogMessage="@string/preference_analytics_upload_token_message"
+            android:dependency="@string/preference_analytics_upload"
+            />
+
+        <Preference
+            android:key="@string/preference_analytics_upload_now"
+            android:title="@string/preference_analytics_upload_now_title"
+            android:dependency="@string/preference_analytics_upload"
+            />
+
     </PreferenceCategory>
 
     <PreferenceCategory

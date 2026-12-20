@@ -51,6 +51,10 @@ public class PersonalBestsActivity extends AbstractActivity {
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 
+		if (savedInstanceState == null) {
+			svenmeier.coxswain.analytics.Analytics.get(this).track("Top Rows Viewed");
+		}
+
 		gym = Gym.instance(this);
 
 		setContentView(R.layout.layout_bests);

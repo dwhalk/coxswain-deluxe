@@ -62,6 +62,11 @@ public abstract class Export<T> {
 
 		last.set(export.getClass().getName());
 
+		String name = export.getClass().getSimpleName().toLowerCase();
+		svenmeier.coxswain.analytics.Analytics.get(context).track("Workout Exported", svenmeier.coxswain.analytics.Analytics.props(
+				"format", name.contains("tcx") ? "tcx" : (name.contains("fit") ? "fit" : (name.contains("calendar") ? "calendar" : name)),
+				"share", name.contains("share")));
+
 		export.start(workout, false);
 	}
 

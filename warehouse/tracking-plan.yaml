@@ -1,0 +1,99 @@
+# Coxswain Deluxe tracking plan, schema_version 1
+#
+# Naming: "Object Action" in Title Case (Segment spec), properties in snake_case.
+# Every event also carries the common fields below; they are columns in coxswain_raw.events,
+# event specific properties go into the `properties` JSON column.
+#
+# Events with no properties send an empty object.
+# During a workout every event carries its workout_id (e.g. Rower Connection Lost).
+#
+# Never tracked: GPS location, weight, sex, age, Bluetooth MAC addresses, file names.
+
+schema_version: 1
+
+common:
+  event_id: UUID made on the phone, used to drop duplicates
+  event_name: name from this file
+  event_ts: phone clock, UTC, milliseconds
+  anonymous_id: the user - anonymous device ID, a UUID made at the first app start and kept
+  session_id: app session - new UUID on every app open (back within 30 minutes counts as the same open)
+  workout_id: rowing session - UUID of the running workout, null otherwise
+  app_version / app_build / os_version / device_model: from the phone
+
+events:
+
+  # --- Sessions and screens -------------------------------------------------------------
+  Session Started:
+    properties: {launch: "cold | warm"}
+  Session Ended:
+    properties: {duration_s: int}
+  Screen Viewed:
+    properties: {screen: "home | workouts | performance | profile | settings | coach | program_detail | program_edit | workout_detail | countdown | rowing"}
+  Top Rows Viewed:
+    description: Personal bests screen opened
+  Workout History Viewed:
+
+  # --- Hardware -------------------------------------------------------------------------
+  Rower Connected:
+    properties: {connection: "usb | bluetooth | mock", device: "WaterRower S4 | ...", seconds_to_connect: "float, optional"}
+  Rower Connection Failed:
+    properties: {connection: "usb | bluetooth", reason: string}
+  Rower Connection Lost:
+    properties: {connection: "usb | bluetooth", during_workout: bool}
+  Heart Rate Connected:
+    properties: {sensor: "bluetooth | ant | sensors | rower"}
+    description: First pulse of a source; the device name is not sent, it can contain a person's name
+  Heart Rate Connection Lost:
+    properties: {sensor: string, during_workout: bool, reconnected: bool}
+
+  # --- Choosing what to row -------------------------------------------------------------
+  Just Row Started:
+    description: Free row from Home
+  Program Viewed:
+    properties: {program_name: string, program_type: "preset | custom | claude"}
+  Program Selected:
+    properties: {program_name: string, program_type: "preset | custom | claude", program_preset: string, segment_count: int}
+  Claude Program Imported:
+    description: Programs from Claude pasted or shared into the Coach screen and accepted
+    properties: {programs: int, segments: int}
+  Program Created:
+    properties: {program_type: "custom | duplicate", segment_count: int}
+  Stroke Coach Started:
+    properties: {block_strokes: "int: 10 | 20 | 30 | 40 | 50"}
+  Manual Row Logged:
+    properties: {duration_s: int, distance_m: int}
+  Workout Repeated:
+    description: Row against an earlier workout (pace boat)
+    properties: {program_name: string, mode: "repeat | challenge"}
+
+  # --- Rowing ---------------------------------------------------------------------------
+  Workout Started:
+    description: Not sent for rows logged by hand, those come as Manual Row Logged (and workout_type manual in the workouts table)
+    properties: {workout_type: "just_row | preset | custom | claude | stroke_coach | repeat | challenge", program_name: string, program_preset: string, segment_count: int}
+  Segment Started:
+    properties: {segment_index: int, target: "e.g. 500 m", limit: "e.g. 24 spm", difficulty: "easy | medium | hard"}
+  Segment Completed:
+    properties: {segment_index: int, duration_s: int, distance_m: int, avg_power_w: float, on_target_share: "0..1"}
+  Stroke Coach Calibrated:
+    properties: {ideal_power_w: int, ideal_rate_spm: int, ideal_length_m: float}
+  Stroke Coach Block Completed:
+    properties: {block_number: int, block_strokes: int, score: float, weakest_stage: "catch | legs | body | finish", tip: string}
+  Workout Completed:
+    properties: {workout_type: string, program_name: string, duration_s: int, distance_m: int, strokes: int, avg_power_w: float, personal_best: "bool, planned: not sent yet, dbt reads missing as false"}
+  Workout Stopped:
+    description: Ended before the program was finished
+    properties: {workout_type: string, program_name: string, duration_s: int, distance_m: int, strokes: int, avg_power_w: float}
+
+  # --- Data -----------------------------------------------------------------------------
+  Workout Exported:
+    properties: {format: "tcx | fit | calendar", share: bool}
+  Backup Created:
+    properties: {workouts: int, programs: int}
+  Backup Restored:
+    properties: {workouts: int, programs: int, undo: bool}
+  Setting Changed:
+    description: Only for settings on this allow-list, never free text
+    properties: {setting: "voice | coach_cues | split_distance | theme | force_curve | stroke_coach_block", value: string}
+
+# Not events: the stroke by stroke data goes to coxswain_raw.strokes and the workout summary
+# to coxswain_raw.workouts, see bigquery/001_raw_tables.sql.

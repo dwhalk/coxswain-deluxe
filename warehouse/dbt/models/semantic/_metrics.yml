@@ -1,0 +1,57 @@
+version: 2
+
+# Ratio and derived metrics. Simple metrics (sums, counts, averages) are defined with their
+# semantic model in fct_workouts.yml, fct_strokes.yml and fct_app_sessions.yml.
+#
+# The five metric groups (warehouse/README.md section 5):
+#   1. Volume:      meters_rowed, workouts, minutes_rowed
+#   2. Intensity:   avg_watts_per_stroke, avg_watts_per_workout, avg_split_500m_s, avg_stroke_rate
+#   3. Quality:     on_target_share, avg_stroke_coach_score
+#   4. Funnel:      app_sessions, sessions_with_rower_connected, workout_start_rate, workout_completion_rate
+#   5. Reliability: rower_connection_success_rate, heart_rate_dropouts_per_workout
+
+metrics:
+  # 3. Quality
+  - name: on_target_share
+    label: On-target share
+    description: Share of strokes with a target that were on target (green tile).
+    type: ratio
+    numerator: strokes_on_target
+    denominator: strokes_with_target
+
+  # 4. Product funnel
+  - name: workout_start_rate
+    label: Workout start rate
+    description: Share of app sessions in which a workout started.
+    type: ratio
+    numerator: sessions_with_workout_started
+    denominator: app_sessions
+
+  - name: workout_completion_rate
+    label: Workout completion rate
+    description: Of the app sessions with a workout started, the share with a workout completed.
+    type: ratio
+    numerator: sessions_with_workout_completed
+    denominator: sessions_with_workout_started
+
+  - name: rower_connect_rate
+    label: Rower connect rate
+    description: Share of app sessions in which the rower connected.
+    type: ratio
+    numerator: sessions_with_rower_connected
+    denominator: app_sessions
+
+  # 5. Reliability
+  - name: rower_connection_success_rate
+    label: Rower connection success rate
+    description: Rower Connected / (Rower Connected + Rower Connection Failed).
+    type: ratio
+    numerator: rower_connection_successes
+    denominator: rower_connection_attempts
+
+  - name: heart_rate_dropouts_per_workout
+    label: Heart rate drop-outs per workout
+    description: Heart Rate Connection Lost events during workouts per finished workout.
+    type: ratio
+    numerator: heart_rate_dropouts
+    denominator: workouts

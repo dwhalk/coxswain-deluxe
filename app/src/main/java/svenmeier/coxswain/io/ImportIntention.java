@@ -33,7 +33,38 @@ public class ImportIntention {
 			return false;
 		}
 
-		return importFrom(uri);
+		if (uri == null || !"content".equals(uri.getScheme())) {
+			// plain file paths could point into the app's own private files
+			Toast.makeText(activity, R.string.import_unknown, Toast.LENGTH_LONG).show();
+			return false;
+		}
+
+		confirm(uri);
+		return true;
+	}
+
+	/**
+	 * Another app sent the file: ask before anything is added.
+	 */
+	private void confirm(final Uri uri) {
+		String name;
+		try {
+			name = getFileName(uri);
+		} catch (Exception ex) {
+			name = String.valueOf(uri.getLastPathSegment());
+		}
+
+		new androidx.appcompat.app.AlertDialog.Builder(activity)
+				.setTitle(R.string.import_confirm_title)
+				.setMessage(activity.getString(R.string.import_confirm_message, name))
+				.setPositiveButton(R.string.import_confirm_ok, new android.content.DialogInterface.OnClickListener() {
+					@Override
+					public void onClick(android.content.DialogInterface dialog, int which) {
+						importFrom(uri);
+					}
+				})
+				.setNegativeButton(android.R.string.cancel, null)
+				.show();
 	}
 
 	public boolean importFrom(Uri uri) {

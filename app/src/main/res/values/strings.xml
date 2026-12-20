@@ -829,4 +829,67 @@
         <item>Same shape, less power. Push harder through the whole drive.</item>
     </string-array>
     <string name="stroke_coach_said_start">Stroke coach. Row %1$d strong, natural strokes so I can find your ideal stroke.</string>
+    <string name="import_confirm_title">Import file?</string>
+    <string name="import_confirm_message">%1$s was shared with Coxswain Deluxe. Add it to your workouts or programs?</string>
+    <string name="import_confirm_ok">Import</string>
+    <string name="preference_backup" translatable="false">preference_backup</string>
+    <string name="preference_restore" translatable="false">preference_restore</string>
+    <string name="preference_restore_undo" translatable="false">preference_restore_undo</string>
+    <string name="preference_backup_title">Back up data</string>
+    <string name="preference_backup_summary">Save all workouts, programs and settings to a file of your choice, e.g. in Downloads or Google Drive</string>
+    <string name="preference_restore_title">Restore data</string>
+    <string name="preference_restore_summary">Replace all workouts, programs and settings with a backup file</string>
+    <string name="preference_restore_undo_title">Undo last restore</string>
+    <string name="preference_restore_undo_summary">Bring back the data you had before the last restore</string>
+    <string name="backup_title">Backup</string>
+    <string name="backup_running">Backing up…</string>
+    <string name="backup_finished">Backup saved with %1$d workouts and %2$d programs.</string>
+    <string name="backup_failed">Backup failed: %1$s</string>
+    <string name="backup_busy">Finish your workout first</string>
+    <string name="restore_title">Restore</string>
+    <string name="restore_reading">Checking backup…</string>
+    <string name="restore_running">Restoring…</string>
+    <string name="restore_confirm_message">This backup from %1$s holds %2$d workouts and %3$d programs.\n\nIt replaces your current %4$d workouts and %5$d programs and your settings. A copy of your current data is kept, so you can undo this in the settings.</string>
+    <string name="restore_undo_message">Bring back the data from before the last restore (%1$s), with %2$d workouts and %3$d programs?\n\nIt replaces your current %4$d workouts and %5$d programs.</string>
+    <string name="restore_confirm_ok">Restore</string>
+    <string name="restore_finished">Restored %1$d workouts and %2$d programs. The app starts over now.</string>
+    <string name="restore_failed">Restore failed: %1$s. Your data was not changed.</string>
+    <string name="restore_invalid">this is not a Coxswain Deluxe backup</string>
+    <string name="restore_newer">the backup comes from a newer version of the app, please update first</string>
+    <string name="restore_undo_none">There is no restore to undo</string>
+    <string name="preference_analytics_export" translatable="false">preference_analytics_export</string>
+    <string name="preference_analytics_export_title">Export analytics data</string>
+    <string name="preference_analytics_export_summary">Save the usage and stroke by stroke data not exported yet, as files for BigQuery</string>
+    <string name="analytics_export_title">Analytics</string>
+    <string name="analytics_export_running">Exporting…</string>
+    <string name="analytics_export_finished">Exported %1$d events, %2$d workouts and %3$d strokes.</string>
+    <string name="analytics_export_failed">Export failed: %1$s</string>
+    <string name="preference_analytics_upload" translatable="false">preference_analytics_upload</string>
+    <string name="preference_analytics_upload_url" translatable="false">preference_analytics_upload_url</string>
+    <string name="preference_analytics_upload_token" translatable="false">preference_analytics_upload_token</string>
+    <string name="preference_analytics_upload_now" translatable="false">preference_analytics_upload_now</string>
+    <string name="preference_analytics_upload_title">Send usage data</string>
+    <string name="preference_analytics_upload_summary">Upload usage and stroke by stroke data to your own BigQuery collector, after each workout and when the app starts</string>
+    <string name="preference_analytics_upload_url_title">Collector URL</string>
+    <string name="preference_analytics_upload_url_message">The address printed by warehouse/setup.sh, starting with https://</string>
+    <string name="preference_analytics_upload_url_invalid">The collector URL must start with https://</string>
+    <string name="preference_analytics_upload_url_none">Not set</string>
+    <string name="preference_analytics_upload_token_title">Ingest token</string>
+    <string name="preference_analytics_upload_token_message">The token printed by warehouse/setup.sh. Anyone with it can write into your warehouse, so keep it private. It is not included in backups.</string>
+    <string name="preference_analytics_upload_token_set">Set</string>
+    <string name="preference_analytics_upload_token_none">Not set</string>
+    <string name="preference_analytics_upload_now_title">Send now</string>
+    <string name="analytics_upload_sending">Sending…</string>
+    <string name="analytics_upload_idle">Nothing sent yet. %1$d rows waiting.</string>
+    <string name="analytics_upload_ok">Up to date (%1$s), last batch %2$d rows</string>
+    <string name="analytics_upload_ok_rejected">Up to date (%1$s), but the collector refused some rows (%2$s)</string>
+    <string name="analytics_upload_retry">Will try again (%1$s): %2$s. %3$d rows waiting.</string>
+    <string name="analytics_upload_token">The collector refused the token (%1$s). Check the ingest token.</string>
+    <string name="analytics_upload_url">No collector at this URL (%1$s). Check the collector URL.</string>
+    <string name="analytics_upload_setup">Enter the collector URL and the ingest token.</string>
+    <string name="splits_title">Splits</string>
+    <string name="splits_meters">Meters</string>
+    <string name="splits_strokeRate">SPM</string>
+    <string name="splits_pulse_max">Max</string>
+    <string name="splits_empty">No split details are kept for this workout.</string>
 </resources>

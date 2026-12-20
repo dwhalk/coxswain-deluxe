@@ -1,0 +1,220 @@
+version: 2
+
+# fct_workouts, fct_strokes and fct_app_sessions are documented and tested in
+# models/semantic/, together with their semantic models (dbt 1.12 semantic YAML attaches a
+# semantic model to the model's own properties, so they can only be described in one place).
+
+models:
+  - name: dim_users
+    description: >
+      One row per user. The user is the device: anonymous_id is a random UUID made at the
+      first app start (no login). Built from app sessions and workouts.
+    columns:
+      - name: anonymous_id
+        description: The user (anonymous device ID). Primary key.
+        data_tests: [unique, not_null]
+      - name: first_seen_at
+        description: First event or workout start, UTC.
+      - name: last_seen_at
+        description: Last event or workout end, UTC.
+      - name: app_sessions
+        description: App opens.
+      - name: rowing_sessions
+        description: Finished workouts (rows in coxswain_raw.workouts).
+      - name: total_meters
+        description: Meters rowed in all workouts.
+      - name: total_minutes
+        description: Minutes rowed in all workouts.
+      - name: first_workout_at
+        description: Start of the first workout.
+      - name: last_workout_at
+        description: End of the last workout.
+
+  - name: fct_events
+    description: >
+      One row per tracked event after dedupe, with the common properties as typed columns.
+      Partitioned by event_date, clustered by event_name and session_id.
+    columns:
+      - name: event_id
+        description: Event UUID. Primary key.
+        data_tests: [unique, not_null]
+      - name: event_name
+        description: One of the 29 events in warehouse/tracking-plan.yaml.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - Session Started
+                  - Session Ended
+                  - Screen Viewed
+                  - Top Rows Viewed
+                  - Workout History Viewed
+                  - Rower Connected
+                  - Rower Connection Failed
+                  - Rower Connection Lost
+                  - Heart Rate Connected
+                  - Heart Rate Connection Lost
+                  - Just Row Started
+                  - Program Viewed
+                  - Program Selected
+                  - Claude Program Imported
+                  - Program Created
+                  - Stroke Coach Started
+                  - Manual Row Logged
+                  - Workout Repeated
+                  - Workout Started
+                  - Segment Started
+                  - Segment Completed
+                  - Stroke Coach Calibrated
+                  - Stroke Coach Block Completed
+                  - Workout Completed
+                  - Workout Stopped
+                  - Workout Exported
+                  - Backup Created
+                  - Backup Restored
+                  - Setting Changed
+      - name: event_ts
+        description: When it happened, UTC.
+        data_tests: [not_null]
+      - name: event_date
+        description: Day of event_ts in var('reporting_timezone'). Partition column.
+      - name: anonymous_id
+        description: The user.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_users')
+                field: anonymous_id
+      - name: session_id
+        description: App session.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_app_sessions')
+                field: session_id
+      - name: workout_id
+        description: Rowing session, set on events during a workout.
+      - name: workout_type
+        description: properties.workout_type.
+      - name: program_name
+        description: properties.program_name.
+      - name: program_type
+        description: properties.program_type.
+      - name: program_preset
+        description: properties.program_preset.
+      - name: segment_count
+        description: properties.segment_count.
+      - name: connection
+        description: properties.connection (usb | bluetooth).
+      - name: sensor
+        description: properties.sensor (bluetooth | ant | rower).
+      - name: device
+        description: properties.device (advertised name).
+      - name: failure_reason
+        description: properties.reason.
+      - name: seconds_to_connect
+        description: properties.seconds_to_connect.
+      - name: during_workout
+        description: properties.during_workout.
+      - name: reconnected
+        description: properties.reconnected.
+      - name: screen
+        description: properties.screen.
+      - name: launch
+        description: properties.launch.
+      - name: score
+        description: properties.score (Stroke Coach block score).
+      - name: block_number
+        description: properties.block_number.
+      - name: block_strokes
+        description: properties.block_strokes.
+      - name: segment_index
+        description: properties.segment_index.
+      - name: duration_s
+        description: properties.duration_s.
+      - name: distance_m
+        description: properties.distance_m.
+      - name: avg_power_w
+        description: properties.avg_power_w.
+      - name: personal_best
+        description: properties.personal_best.
+      - name: setting
+        description: properties.setting.
+      - name: properties
+        description: All event properties as JSON.
+      - name: app_version
+        description: App version name.
+      - name: app_build
+        description: App version code.
+      - name: os_version
+        description: Android version.
+      - name: device_model
+        description: Phone model.
+      - name: schema_version
+        description: Tracking plan version.
+
+  - name: fct_daily_rowing
+    description: >
+      One row per calendar day (var('reporting_timezone')) and workout type: meters, minutes,
+      workouts and average watts. Ready for a Looker Studio time series.
+    columns:
+      - name: daily_rowing_id
+        description: Surrogate key, workout_date + '|' + workout_type.
+        data_tests: [unique, not_null]
+      - name: workout_date
+        description: Calendar day of the workout start.
+        data_tests: [not_null]
+      - name: workout_type
+        description: Kind of workout.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [just_row, preset, custom, claude, stroke_coach, manual, repeat, challenge]
+      - name: workouts
+        description: Finished workouts.
+      - name: meters_rowed
+        description: Meters rowed.
+      - name: minutes_rowed
+        description: Minutes rowed.
+      - name: strokes
+        description: Strokes counted by the app.
+      - name: avg_watts
+        description: Average power, weighted by workout duration.
+      - name: workouts_completed
+        description: Workouts with all segments done.
+
+  - name: dim_programs
+    description: >
+      One row per program name (presets, own programs, Claude programs, plus Just Row and
+      Stroke Coach): its type and how often it was viewed, selected and rowed.
+    columns:
+      - name: program_name
+        description: Program name. Primary key.
+        data_tests: [unique, not_null]
+      - name: program_type
+        description: >
+          preset | custom | claude from Program Viewed/Selected; for programs without those
+          events (Just Row, Stroke Coach) the workout_type it was rowed as.
+      - name: last_workout_type
+        description: workout_type of the latest workout with this program.
+      - name: program_preset
+        description: Preset key, null for own programs.
+      - name: segment_count
+        description: Segments in the program (latest known).
+      - name: times_viewed
+        description: Program Viewed events.
+      - name: times_selected
+        description: Program Selected events.
+      - name: times_used
+        description: Finished workouts with this program.
+      - name: times_completed
+        description: Of those, completed (all segments done).
+      - name: total_meters
+        description: Meters rowed with this program.
+      - name: first_used_at
+        description: First workout start with this program.
+      - name: last_used_at
+        description: Latest workout start with this program.

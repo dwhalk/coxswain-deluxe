@@ -1,0 +1,39 @@
+# Coxswain Deluxe analytics warehouse: dbt Core + dbt-bigquery.
+# Raw tables (coxswain_raw) -> staging/intermediate views (coxswain_staging)
+# -> marts tables (coxswain_marts) -> MetricFlow semantic layer.
+name: coxswain
+version: "1.0.0"
+config-version: 2
+
+profile: coxswain
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
+
+clean-targets: ["target", "dbt_packages", "logs"]
+
+vars:
+  # Time zone used for calendar days (workout_date, fct_daily_rowing). Raw timestamps stay UTC.
+  reporting_timezone: "UTC"
+
+models:
+  coxswain:
+    +persist_docs:
+      relation: true
+      columns: true
+    staging:
+      +schema: coxswain_staging
+      +materialized: view
+    intermediate:
+      +schema: coxswain_staging
+      +materialized: view
+    marts:
+      +schema: coxswain_marts
+      +materialized: table
+    semantic:
+      +schema: coxswain_marts
+      +materialized: table

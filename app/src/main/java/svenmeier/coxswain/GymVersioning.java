@@ -14,6 +14,11 @@ import propoid.db.version.Upgrade;
  */
 class GymVersioning extends DefaultVersioning {
 
+	/**
+	 * The database version after all upgrades - raise with each new upgrade.
+	 */
+	static final int VERSION = 1;
+
 	GymVersioning() {
 		add(new WrongIndices());
 	}

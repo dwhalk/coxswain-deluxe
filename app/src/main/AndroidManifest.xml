@@ -17,6 +17,7 @@
         android:name="android.hardware.location"
         android:required="false"/> <!-- notifications -->
     <uses-permission android:name="android.permission.VIBRATE"/> <!-- service -->
+    <uses-permission android:name="android.permission.INTERNET"/> <!-- only for "Send usage data", off by default -->
     <uses-permission
         android:name="android.permission.FOREGROUND_SERVICE"/>
     <!-- location & bluetooth -->
@@ -38,6 +39,7 @@
     <application
         android:name=".Coxswain"
         android:allowBackup="true"
+        android:usesCleartextTraffic="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:theme="@style/LightTheme"
