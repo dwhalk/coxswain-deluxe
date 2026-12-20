@@ -227,7 +227,8 @@ public class BindingView extends LinearLayout {
 
         float duration = splitDistance * inverseSpeed;
 
-        changeValue((duration == Float.NaN || duration == Float.POSITIVE_INFINITY) ? 0 : (int)(duration), false);
+        // rounded, so a speed taken from a split in whole seconds shows that split again
+        changeValue((Float.isNaN(duration) || Float.isInfinite(duration)) ? 0 : Math.round(duration), false);
     }
 
     private void delta(int delta, boolean positiveIsLow) {

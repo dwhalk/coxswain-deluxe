@@ -64,7 +64,7 @@ public class Protocol4 implements IProtocol {
      * Extra registers read while recording: three fast ones, then a slow one.
      */
     private static final String[] PROBE_FAST = {
-            "IRS054", "IRD055", "IRS142", "IRS143", "IRD1A5", "IRD148", "IRD1A1"
+            "IRS054", "IRD055", "IRS142", "IRS143", "IRD148", "IRD1A1"
     };
 
     private static final String[] PROBE_SLOW = {
@@ -72,6 +72,23 @@ public class Protocol4 implements IProtocol {
             "IRS03E", "IRS040", "IRS041", "IRS042", "IRS047", "IRS049", "IRS00D", "IRS00F",
             "IRD1A3", "IRD1A7", "IRS14C", "IRD14D", "IRS1F9", "IRD1E2"
     };
+
+    /**
+     * The split shown on the S4's display in seconds, {@code 0} if none, and when it was read.
+     */
+    private int monitorSplit;
+
+    private long monitorSplitTime;
+
+    /**
+     * Splits the S4 shows beyond this many seconds are not taken for a pace.
+     */
+    private static final int MAX_SPLIT = 20 * 60;
+
+    /**
+     * The speed register, an average in cm per second.
+     */
+    private int registerSpeed;
 
     private S4Probe probe;
 
@@ -203,20 +220,26 @@ public class Protocol4 implements IProtocol {
             }
         });
 
+        fields.add(new NumberField(0x1A5, NumberField.DOUBLE_BYTE) {
+            /**
+             * The 500 m split the S4 shows on its display, in seconds. Unlike the other double
+             * registers the S4 keeps the high byte first, i.e. at the lower address.
+             */
+            @Override
+            protected void onUpdate(int value, Measurement measurement) {
+                monitorSplit = ((value & 0xFF) << 8) | (value >> 8);
+                monitorSplitTime = now();
+
+                updateSpeed(measurement);
+            }
+        });
+
         fields.add(new NumberField(0x14A, NumberField.DOUBLE_BYTE) {
             @Override
             protected void onUpdate(int value, Measurement measurement) {
-                if (isIdleNotPaused(value)) {
-                    value = 0;
-                } else {
-                    // the register is an average, the pulses give the pace of the last stroke
-                    int current = forceCurve.getSpeed(now());
-                    if (current >= 0) {
-                        value = current;
-                    }
-                }
+                registerSpeed = value;
 
-                measurement.setSpeed(value);
+                updateSpeed(measurement);
             }
         });
 
@@ -306,6 +329,28 @@ public class Protocol4 implements IProtocol {
                 fields.add(new ProbeField());
             }
         }
+    }
+
+    /**
+     * The current speed: the pace of the S4's display, so the split matches the monitor. If the S4
+     * shows none, the flywheel's pulses over the last stroke, and last the averaged speed register.
+     */
+    private void updateSpeed(Measurement measurement) {
+        long now = now();
+
+        int speed;
+        if (isIdleNotPaused(0)) {
+            speed = 0;
+        } else if (monitorSplit > 0 && monitorSplit <= MAX_SPLIT && now - monitorSplitTime <= 2000) {
+            speed = Math.round(50000f / monitorSplit);
+        } else {
+            speed = forceCurve.getSpeed(now);
+            if (speed < 0) {
+                speed = registerSpeed;
+            }
+        }
+
+        measurement.setSpeed(speed);
     }
 
     /**
@@ -441,6 +486,8 @@ public class Protocol4 implements IProtocol {
 
         ratioCalculator.clear(now());
         forceCurve.reset();
+        monitorSplit = 0;
+        registerSpeed = 0;
 
         if (probe != null) {
             probe.onReset();
