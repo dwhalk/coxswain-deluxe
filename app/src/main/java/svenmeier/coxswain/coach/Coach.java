@@ -720,7 +720,7 @@ public class Coach {
 
 		appendBests(text, workouts, Bests.since(context), date);
 		appendWeeks(text, workouts, now);
-		appendRecent(text, workouts, now, date);
+		appendRecent(text, gym, workouts, now, date);
 
 		text.append("WHAT I NEED\n");
 		int weeks = getWeeks();
@@ -851,7 +851,7 @@ public class Coach {
 		}
 	}
 
-	private void appendRecent(StringBuilder text, List<Workout> workouts, long now, SimpleDateFormat date) {
+	private void appendRecent(StringBuilder text, Gym gym, List<Workout> workouts, long now, SimpleDateFormat date) {
 		long from = now - 42L * 24 * 60 * 60 * 1000;
 
 		StringBuilder lines = new StringBuilder();
@@ -871,19 +871,45 @@ public class Coach {
 			if (workout.energy.get() > 0) {
 				lines.append(" | ").append(workout.energy.get()).append(" kcal");
 			}
+			int[] pulse = pulse(gym, workout);
+			if (pulse != null) {
+				lines.append(" | HR avg ").append(pulse[0]).append(" max ").append(pulse[1]).append(" bpm");
+			}
 			lines.append("\n");
 			if (++count == 60) {
 				break;
 			}
 		}
 
-		text.append("RECENT ROWS (last 6 weeks, newest first: date | program | distance | time | split per 500 m | stroke rate | energy)\n");
+		text.append("RECENT ROWS (last 6 weeks, newest first: date | program | distance | time | split per 500 m | stroke rate | energy | heart rate average and max, if a heart rate monitor was worn)\n");
 		if (count == 0) {
 			text.append("(none)\n");
 		} else {
 			text.append(lines);
 		}
 		text.append("\n");
+	}
+
+	/**
+	 * Average and max heart rate of a workout from its snapshots, {@code null} if no pulse was measured.
+	 */
+	private static int[] pulse(Gym gym, Workout workout) {
+		long sum = 0;
+		int count = 0;
+		int max = 0;
+		try {
+			for (svenmeier.coxswain.gym.Snapshot snapshot : gym.getSnapshots(workout).list()) {
+				Integer pulse = snapshot.pulse.get();
+				if (pulse != null && pulse > 0) {
+					sum += pulse;
+					count++;
+					max = Math.max(max, pulse);
+				}
+			}
+		} catch (RuntimeException ex) {
+			return null;
+		}
+		return count == 0 ? null : new int[]{Math.round((float) sum / count), max};
 	}
 
 	private static String time(int seconds) {
