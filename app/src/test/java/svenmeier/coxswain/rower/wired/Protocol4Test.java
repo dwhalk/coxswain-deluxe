@@ -54,6 +54,33 @@ public class Protocol4Test {
 		transfer.setupInput("IDT08A0003");
 		protocol.transfer(measurement);
 
-		assertEquals("#protocol 4>USB<_WR_#handshake complete>IV?<IV42020#version 42020>IRD140<IDT1E1151515>IRD057<IDT08A0003E8>IRD14A>IRS1A9", trace.toString());
+		assertEquals("#protocol 4>USB<_WR_#handshake complete>IV?<IV42020#version 42020>IRD140<IDT1E1151515>IRD057<IDT08A0003E8>IRD1A5>IRD14A", trace.toString());
+	}
+
+	@Test
+	public void speedFollowsTheMonitorSplit() throws Exception {
+		TestTransfer transfer = new TestTransfer();
+		Protocol4 protocol = new Protocol4(transfer, new TestTrace());
+		protocol.setThrottle(0);
+
+		// averaged register only
+		transfer.setupInput("IDD14A0122\r\n");
+		protocol.transfer(measurement);
+		assertEquals(290, measurement.getSpeed());
+
+		// the display shows 2:05, high byte first
+		transfer.setupInput("IDD1A57D00\r\n");
+		protocol.transfer(measurement);
+		assertEquals(400, measurement.getSpeed());
+
+		// the register changes, the display still wins
+		transfer.setupInput("IDD14A0100\r\n");
+		protocol.transfer(measurement);
+		assertEquals(400, measurement.getSpeed());
+
+		// no split on the display
+		transfer.setupInput("IDD1A50000\r\n");
+		protocol.transfer(measurement);
+		assertEquals(256, measurement.getSpeed());
 	}
 }
