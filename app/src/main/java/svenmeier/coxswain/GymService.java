@@ -186,7 +186,12 @@ public class GymService extends Service implements Gym.Listener, Rower.Callback,
         }
 
         Event event = gym.onMeasured(measurement);
-        motivator.onEvent(event, rower.getMeasurement(), gym.progress);
+        try {
+            motivator.onEvent(event, rower.getMeasurement(), gym.progress);
+        } catch (RuntimeException ex) {
+            // never let a cue stop the workout, the log tells what went wrong
+            svenmeier.coxswain.Diagnostics.log("motivator failed", ex);
+        }
 
         if (event == Event.REJECTED) {
             Toast.makeText(this, R.string.rowing_measurement_rejected, Toast.LENGTH_LONG).show();

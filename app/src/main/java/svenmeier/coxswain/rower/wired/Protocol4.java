@@ -64,7 +64,7 @@ public class Protocol4 implements IProtocol {
      * Extra registers read while recording: three fast ones, then a slow one.
      */
     private static final String[] PROBE_FAST = {
-            "IRS054", "IRD055", "IRS142", "IRS143", "IRD148", "IRD1A1"
+            "IRS054", "IRD055", "IRS142", "IRS143", "IRD1A5", "IRD148", "IRD1A1"
     };
 
     private static final String[] PROBE_SLOW = {
@@ -74,16 +74,9 @@ public class Protocol4 implements IProtocol {
     };
 
     /**
-     * The split shown on the S4's display in seconds, {@code 0} if none, and when it was read.
+     * The pace from the S4's distance, over the last strokes.
      */
-    private int monitorSplit;
-
-    private long monitorSplitTime;
-
-    /**
-     * Splits the S4 shows beyond this many seconds are not taken for a pace.
-     */
-    private static final int MAX_SPLIT = 20 * 60;
+    private final svenmeier.coxswain.rower.DistancePace distancePace = new svenmeier.coxswain.rower.DistancePace();
 
     /**
      * The speed register, an average in cm per second.
@@ -189,6 +182,7 @@ public class Protocol4 implements IProtocol {
                 lastStroke = now();
 
                 forceCurve.onStrokeStart(lastStroke);
+                distancePace.onCatch(lastStroke);
                 ratioCalculator.strokeStart(measurement, lastStroke);
                 powerCalculator.strokeStart(measurement, lastStroke);
             }
@@ -220,15 +214,16 @@ public class Protocol4 implements IProtocol {
             }
         });
 
-        fields.add(new NumberField(0x1A5, NumberField.DOUBLE_BYTE) {
+        fields.add(new NumberField(0x054, NumberField.TRIPLE_BYTE) {
             /**
-             * The 500 m split the S4 shows on its display, in seconds. Unlike the other double
-             * registers the S4 keeps the high byte first, i.e. at the lower address.
+             * The S4's fine distance: meters high and low byte, then tenths of a meter, for the pace.
              */
             @Override
             protected void onUpdate(int value, Measurement measurement) {
-                monitorSplit = ((value & 0xFF) << 8) | (value >> 8);
-                monitorSplitTime = now();
+                if (resetting) {
+                    return;
+                }
+                distancePace.onDistance(now(), (value >> 8) * 10 + Math.min(9, value & 0xFF));
 
                 updateSpeed(measurement);
             }
@@ -332,8 +327,9 @@ public class Protocol4 implements IProtocol {
     }
 
     /**
-     * The current speed: the pace of the S4's display, so the split matches the monitor. If the S4
-     * shows none, the flywheel's pulses over the last stroke, and last the averaged speed register.
+     * The current speed: how fast the S4's own distance went up over the last strokes, so the split
+     * agrees with the monitor's meters. Without distances yet the flywheel's pulses over the last
+     * stroke, and last the averaged speed register.
      */
     private void updateSpeed(Measurement measurement) {
         long now = now();
@@ -341,10 +337,11 @@ public class Protocol4 implements IProtocol {
         int speed;
         if (isIdleNotPaused(0)) {
             speed = 0;
-        } else if (monitorSplit > 0 && monitorSplit <= MAX_SPLIT && now - monitorSplitTime <= 2000) {
-            speed = Math.round(50000f / monitorSplit);
         } else {
-            speed = forceCurve.getSpeed(now);
+            speed = distancePace.getSpeed(now);
+            if (speed < 0) {
+                speed = forceCurve.getSpeed(now);
+            }
             if (speed < 0) {
                 speed = registerSpeed;
             }
@@ -486,7 +483,7 @@ public class Protocol4 implements IProtocol {
 
         ratioCalculator.clear(now());
         forceCurve.reset();
-        monitorSplit = 0;
+        distancePace.reset();
         registerSpeed = 0;
 
         if (probe != null) {
