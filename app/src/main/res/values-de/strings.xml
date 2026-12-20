@@ -773,4 +773,9 @@
     <string name="analytics_upload_token">Der Collector hat das Token abgelehnt (%1$s). Prüfe das Ingest-Token.</string>
     <string name="analytics_upload_url">Kein Collector unter dieser URL (%1$s). Prüfe die Collector-URL.</string>
     <string name="analytics_upload_setup">Gib die Collector-URL und das Ingest-Token ein.</string>
+    <string name="splits_title">Zwischenzeiten</string>
+    <string name="splits_meters">Meter</string>
+    <string name="splits_strokeRate">SPM</string>
+    <string name="splits_pulse_max">Max</string>
+    <string name="splits_empty">Für dieses Training sind keine Details gespeichert.</string>
 </resources>

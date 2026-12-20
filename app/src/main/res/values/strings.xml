@@ -887,4 +887,9 @@
     <string name="analytics_upload_token">The collector refused the token (%1$s). Check the ingest token.</string>
     <string name="analytics_upload_url">No collector at this URL (%1$s). Check the collector URL.</string>
     <string name="analytics_upload_setup">Enter the collector URL and the ingest token.</string>
+    <string name="splits_title">Splits</string>
+    <string name="splits_meters">Meters</string>
+    <string name="splits_strokeRate">SPM</string>
+    <string name="splits_pulse_max">Max</string>
+    <string name="splits_empty">No split details are kept for this workout.</string>
 </resources>

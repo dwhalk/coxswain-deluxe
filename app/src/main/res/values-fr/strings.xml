@@ -773,4 +773,9 @@
     <string name="analytics_upload_token">Le collecteur a refusé le jeton (%1$s). Vérifiez le jeton d\'ingestion.</string>
     <string name="analytics_upload_url">Aucun collecteur à cette URL (%1$s). Vérifiez l\'URL du collecteur.</string>
     <string name="analytics_upload_setup">Saisissez l\'URL du collecteur et le jeton d\'ingestion.</string>
+    <string name="splits_title">Temps intermédiaires</string>
+    <string name="splits_meters">Mètres</string>
+    <string name="splits_strokeRate">CPM</string>
+    <string name="splits_pulse_max">Max</string>
+    <string name="splits_empty">Aucun détail n\'est conservé pour cet entraînement.</string>
 </resources>

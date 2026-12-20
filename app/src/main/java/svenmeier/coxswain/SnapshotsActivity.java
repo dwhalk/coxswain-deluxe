@@ -18,9 +18,14 @@ package svenmeier.coxswain;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.graphics.Typeface;
 import android.text.format.DateUtils;
+import android.view.Gravity;
+import android.view.View;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
+import android.widget.TableLayout;
+import android.widget.TableRow;
 import android.widget.TextView;
 
 import androidx.core.content.ContextCompat;
@@ -44,6 +49,7 @@ import propoid.ui.list.MatchLookup;
 import propoid.util.content.Preference;
 import svenmeier.coxswain.gym.Difficulty;
 import svenmeier.coxswain.gym.Snapshot;
+import svenmeier.coxswain.gym.Splits;
 import svenmeier.coxswain.gym.Workout;
 import svenmeier.coxswain.rower.Distance;
 import svenmeier.coxswain.rower.Duration;
@@ -206,6 +212,8 @@ public class SnapshotsActivity extends AbstractActivity implements CompoundButto
             chartView.invalidate();
 
             summary(duration, distance, powerSum, strokeRateSum);
+
+            splits(lookup);
         }
 
         private void addRest(int restStart, int second, boolean showRests) {
@@ -240,6 +248,63 @@ public class SnapshotsActivity extends AbstractActivity implements CompoundButto
         this.<TextView>findViewById(R.id.snapshots_average_split).setText(Duration.seconds(this, devide(splitDistance.get() * duration, distance)).formatted());
         this.<TextView>findViewById(R.id.snapshots_average_power).setText(String.format(getString(R.string.power_watts_abbr), devide(powerSum,  duration)));
         this.<TextView>findViewById(R.id.snapshots_average_strokerate).setText(String.format(getString(R.string.strokeRate_strokesPerMinute_abbr), devide(strokeRateSum, duration)));
+    }
+
+    private void splits(List<Snapshot> snapshots) {
+        int splitDistance = this.splitDistance.get();
+        List<Splits.Split> splits = Splits.of(snapshots, splitDistance);
+
+        TableLayout table = findViewById(R.id.snapshots_splits);
+        table.removeAllViews();
+
+        this.<View>findViewById(R.id.snapshots_splits_empty).setVisibility(splits.isEmpty() ? View.VISIBLE : View.GONE);
+        if (splits.isEmpty()) {
+            return;
+        }
+
+        table.addView(splitRow(true,
+                getString(R.string.splits_meters),
+                getString(R.string.split_label) + " /" + splitDistance + " m",
+                getString(R.string.splits_strokeRate),
+                getString(R.string.pulse_label),
+                getString(R.string.splits_pulse_max)));
+
+        for (Splits.Split split : splits) {
+            table.addView(splitRow(false,
+                    String.valueOf(split.distance),
+                    Splits.format(split.pace(splitDistance)),
+                    orDash(split.strokeRate),
+                    orDash(split.pulse),
+                    orDash(split.maxPulse)));
+        }
+    }
+
+    private String orDash(int value) {
+        return value > 0 ? String.valueOf(value) : "–";
+    }
+
+    private TableRow splitRow(boolean header, String... cells) {
+        TableRow row = new TableRow(this);
+        int padding = Math.round(4 * getResources().getDisplayMetrics().density);
+        for (int c = 0; c < cells.length; c++) {
+            TextView text = new TextView(this);
+            text.setText(cells[c]);
+            text.setPadding(padding, padding, padding, padding);
+            text.setGravity(c == 0 ? Gravity.START : Gravity.END);
+            text.setSingleLine(true);
+            if (header) {
+                text.setTextSize(12);
+                text.setTextColor(svenmeier.coxswain.view.Ui.color(this, R.attr.cx_muted));
+            } else {
+                text.setTextSize(16);
+                text.setTextColor(svenmeier.coxswain.view.Ui.color(this, R.attr.cx_text));
+                if (c == 1) {
+                    text.setTypeface(Typeface.DEFAULT_BOLD);
+                }
+            }
+            row.addView(text);
+        }
+        return row;
     }
 
     private int devide(int dividend, int divisor) {

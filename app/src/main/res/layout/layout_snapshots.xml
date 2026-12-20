@@ -7,6 +7,17 @@
 >
     <include layout="@layout/layout_appbar" />
 
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0px"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        >
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        >
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -73,9 +84,10 @@
 
     <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="0px"
-        android:layout_weight="1"
-        android:layout_margin="16dp"
+        android:layout_height="300dp"
+        android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp"
+        android:layout_marginTop="16dp"
         android:background="@drawable/bg_card"
         android:padding="8dp"
         >
@@ -85,4 +97,41 @@
             android:layout_height="match_parent"
         />
     </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:background="@drawable/bg_card"
+        android:orientation="vertical"
+        android:paddingLeft="14dp"
+        android:paddingRight="14dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        >
+        <TextView
+            style="@style/Cx.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/splits_title"
+            />
+        <TextView
+            android:id="@+id/snapshots_splits_empty"
+            style="@style/Cx.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="6dp"
+            android:visibility="gone"
+            android:text="@string/splits_empty"
+            />
+        <TableLayout
+            android:id="@+id/snapshots_splits"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="6dp"
+            android:stretchColumns="*"
+            />
+    </LinearLayout>
+    </LinearLayout>
+    </ScrollView>
 </LinearLayout>
