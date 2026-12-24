@@ -24,6 +24,11 @@ public class DistancePace {
 	static final long MIN_CYCLE = 800;
 
 	/**
+	 * Milliseconds after the last distance that it still counts as current.
+	 */
+	private static final long STALE = 1500;
+
+	/**
 	 * Milliseconds of distances kept.
 	 */
 	private static final long HISTORY = 20000;
@@ -100,7 +105,8 @@ public class DistancePace {
 		}
 
 		// no strokes to go by: over the last seconds up to now
-		long to = Math.max(now, last);
+		// up to the last distance while it is recent, so time past it does not count as standing still
+		long to = now - last <= STALE ? last : now;
 		long from = to - WINDOW;
 		if (from < first) {
 			if (to - first < WINDOW / 2) {
@@ -109,6 +115,15 @@ public class DistancePace {
 			from = first;
 		}
 		return speed(from, to);
+	}
+
+	/**
+	 * What the pace goes by, for the diagnostic log.
+	 */
+	public synchronized String describe() {
+		long[] last = samples.peekLast();
+		return String.format(java.util.Locale.US, "%d distances (last %s dm), %d catches",
+				samples.size(), last == null ? "-" : Long.toString(last[1]), catches.size());
 	}
 
 	private int speed(long from, long to) {

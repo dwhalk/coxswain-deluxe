@@ -159,6 +159,7 @@ public class Protocol4 implements IProtocol {
         fields.add(new Field(null, "ERROR") {
             @Override
             protected void onInput(String message, Measurement measurement) {
+                errors++;
             }
         });
 
@@ -334,21 +335,43 @@ public class Protocol4 implements IProtocol {
     private void updateSpeed(Measurement measurement) {
         long now = now();
 
+        int fromDistance = distancePace.getSpeed(now);
+        int fromPulses = forceCurve.getSpeed(now);
+
         int speed;
+        String source;
         if (isIdleNotPaused(0)) {
             speed = 0;
+            source = "idle";
+        } else if (fromDistance >= 0) {
+            speed = fromDistance;
+            source = "distance";
+        } else if (fromPulses >= 0) {
+            speed = fromPulses;
+            source = "pulses";
         } else {
-            speed = distancePace.getSpeed(now);
-            if (speed < 0) {
-                speed = forceCurve.getSpeed(now);
-            }
-            if (speed < 0) {
-                speed = registerSpeed;
-            }
+            speed = registerSpeed;
+            source = "register";
         }
 
         measurement.setSpeed(speed);
+
+        if (now - lastSpeedLog >= 10000) {
+            // where the split comes from, to check it against the monitor in the diagnostic log
+            lastSpeedLog = now;
+            String text = String.format(java.util.Locale.US, "speed %d from %s: distance %d, pulses %d, register %d, %s, S4 errors %d",
+                    speed, source, fromDistance, fromPulses, registerSpeed, distancePace.describe(), errors);
+            trace.comment(text);
+            svenmeier.coxswain.Diagnostics.log(text);
+        }
     }
+
+    private long lastSpeedLog;
+
+    /**
+     * Requests the S4 answered with an error, for the diagnostic log.
+     */
+    private int errors;
 
     /**
      * When the rower is idle (i.e. no rudder movement) and not paused - used to clear
