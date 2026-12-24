@@ -62,7 +62,11 @@ public class Diagnostics {
 	}
 
 	public static void log(String message) {
-		Log.i(Coxswain.TAG, message);
+		try {
+			Log.i(Coxswain.TAG, message);
+		} catch (RuntimeException notOnAndroid) {
+			// unit tests
+		}
 
 		String line = new SimpleDateFormat("MM-dd HH:mm:ss.SSS", Locale.US).format(new Date())
 				+ " [" + Thread.currentThread().getName() + "] " + message + "\n";
